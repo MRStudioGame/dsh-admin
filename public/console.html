@@ -332,7 +332,7 @@ async function loadStore(){
         }));
       }
     }catch(e){}
-    db.users=users; return;
+    db.users=users; await mergeAccountQueue(); return;
   }
   // 1) 公告 / 日志
   const f=await ghGet(STORE_PATH);
@@ -352,6 +352,7 @@ async function loadStore(){
     }catch(e){}
   }));
   db.users=users;
+  await mergeAccountQueue();
 }
 async function saveStore(msg){
   db.updated=Date.now();
@@ -399,6 +400,7 @@ async function pullQueue(){
       if(m.event!=='message') return;
       if(m.id) lastId=m.id;
       let p; try{ p=JSON.parse(m.message); }catch(e){ return; }
+      if(p.type==='account') return;   // 账号事件走 mergeAccountQueue，不进客服线程
       if(!p.uid) return;
       let c=cs.list.find(x=>x.uid===p.uid);
       if(!c){ c={uid:p.uid,nickname:p.nick||'',updatedAt:0,messages:[],sha:null}; cs.list.push(c); }
@@ -411,8 +413,68 @@ async function pullQueue(){
     cs.list.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
   }catch(e){ /* 队列不可达就静默，GitHub 里已有的会话照常显示 */ }
 }
-async function loadSupport(){
-  const out=[];
+// ===== v3.4.1：客户端上报的「这台设备当前账号」 =====
+// release 包没有 GitHub 写令牌，data/users/*.json 不会自己长出来，
+// 管理端只能靠客户端在登录/注册时把 uid→账号 投到同一条公共队列（type='account'）。
+// 一机一号生效后同一 uid（Android ID）只会留下最新账号，历史账号记在 acctHistory 里备查。
+const ACCT_KEY='acctEvents.v1';
+const ACCT_HIS_KEY='acctHistory.v1';
+let acctEvents=null;
+function loadAcctEvents(){
+  if(acctEvents) return acctEvents;
+  try{ acctEvents=JSON.parse(localStorage.getItem(ACCT_KEY)||'{}')||{}; }catch(e){ acctEvents={}; }
+  return acctEvents;
+}
+async function mergeAccountQueue(){
+  const ev=loadAcctEvents();
+  try{
+    const since=localStorage.getItem('acctSinceId')||'all';
+    const res=await fetch(`https://ntfy.sh/${CS_TOPIC}/json?poll=1&since=${encodeURIComponent(since)}`,{cache:'no-store'});
+    if(res.ok){
+      let lastId='';
+      const txt=await res.text();
+      txt.split('\n').forEach(line=>{
+        if(!line.trim()) return;
+        let m; try{ m=JSON.parse(line); }catch(e){ return; }
+        if(m.event!=='message') return;
+        if(m.id) lastId=m.id;
+        let p; try{ p=JSON.parse(m.message); }catch(e){ return; }
+        if(p.type!=='account'||!p.uid) return;
+        ev[p.uid]={uid:p.uid,username:p.username||'',points:p.points||0,
+          model:p.model||'',version:p.version||'',event:p.event||'',
+          at:p.at||((m.time||0)*1000)||Date.now()};
+        // 历史留痕：同一设备换过的旧账号名，便于核对「是否在刷号」
+        try{
+          const his=JSON.parse(localStorage.getItem(ACCT_HIS_KEY)||'[]');
+          const prev=(his[0]||{});
+          if(!prev.uid||prev.uid!==p.uid||prev.username!==p.username){
+            his.unshift({uid:p.uid,username:p.username||'',at:ev[p.uid].at,event:p.event||''});
+            localStorage.setItem(ACCT_HIS_KEY,JSON.stringify(his.slice(0,200)));
+          }
+        }catch(e){}
+      });
+      if(lastId) localStorage.setItem('acctSinceId',lastId);
+      localStorage.setItem(ACCT_KEY,JSON.stringify(ev));
+    }
+  }catch(e){ /* 队列不可达就静默，已有数据照常显示 */ }
+  Object.values(ev).forEach(e=>{
+    const u=db.users[e.uid];
+    if(u){
+      if(e.username) u.nickname=e.username;
+      if(e.points!==undefined) u.points=e.points;
+      if(e.at&&(!u.lastSeenAt||e.at>u.lastSeenAt)) u.lastSeenAt=e.at;
+      if(e.model) u.model=e.model;
+      if(e.version) u.version=e.version;
+      if(!u.deviceId) u.deviceId=e.uid;
+      u._fromQueue=true;
+    }else{
+      db.users[e.uid]={id:e.uid,nickname:e.username||'(未命名)',deviceId:e.uid,
+        model:e.model||'',version:e.version||'',points:e.points||0,
+        createdAt:e.at,lastSeenAt:e.at,status:'active',_fromQueue:true};
+    }
+  });
+}
+async function loadSupport(){  const out=[];
   try{
     const dir=await ghGet(SUPPORT_DIR);
     const files=(Array.isArray(dir)?dir:[]).filter(x=>x.name&&x.name.endsWith('.json'));
@@ -639,7 +701,7 @@ function renderUsers(){
   $('#userTable tbody').innerHTML=list.length?list.map(u=>{
     const st=statusOf(u);
     return `<tr>
-      <td><div>${esc(u.nickname||'(未命名)')}</div><div class="mono">${esc(u.id)}</div></td>
+      <td><div>${esc(u.nickname||'(未命名)')}${u._fromQueue?' <span class="pill">客户端上报</span>':''}</div><div class="mono">${esc(u.id)}</div></td>
       <td class="mono">${esc((u.deviceId||'-').slice(-10))}<div class="mono" style="color:var(--dim)">${esc(u.model||'')}</div></td>
       <td class="desk-only">${esc(u.version||'-')}</td>
       <td style="font-weight:700">${(u.points||0).toLocaleString()}</td>
