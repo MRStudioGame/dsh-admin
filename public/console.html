@@ -132,6 +132,7 @@ svg{display:block;width:100%;height:auto}
       <button data-tab="users">用户</button>
       <button data-tab="ban">封禁</button>
       <button data-tab="notice">公告</button>
+      <button data-tab="support">客服<span id="csBadge" class="hide" style="display:inline-block;min-width:16px;padding:0 4px;margin-left:5px;border-radius:8px;background:#ef4444;color:#fff;font-size:10px;line-height:16px;text-align:center"></span></button>
       <button data-tab="log">操作日志</button>
     </nav>
     <div class="spacer"></div>
@@ -217,6 +218,28 @@ svg{display:block;width:100%;height:auto}
     </div>
   </section>
 
+  <section id="tab-support" class="hide">
+    <h2>客服会话 <span style="font-size:12px;font-weight:400;color:#888">按最后消息时间排序 · 一个用户一个会话</span></h2>
+    <div class="grid2" style="align-items:start">
+      <div class="card" style="padding:0;overflow:auto;max-height:640px">
+        <div id="csList" style="padding:8px 12px"></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;min-height:520px">
+        <div style="display:flex;align-items:center;gap:8px;padding:4px 6px 10px;border-bottom:1px solid #eee">
+          <h3 style="margin:0" id="csTitle">选择左侧对话</h3>
+          <span class="spacer"></span>
+          <button class="btn ghost sm" id="csRefresh">刷新会话</button>
+        </div>
+        <div id="csThread" style="flex:1;overflow:auto;padding:12px 6px;background:#f7f8fa;min-height:300px"></div>
+        <div style="display:flex;gap:8px;padding-top:10px">
+          <input id="csInput" placeholder="回复这个用户…（Enter 发送）" style="flex:1;padding:10px 12px;border:1px solid #e5e7eb;border-radius:10px;font-size:14px" />
+          <button class="btn" id="csSend">发送</button>
+        </div>
+        <p style="font-size:12px;color:#888;margin:8px 0 0">用户端会在 20 秒内轮询到这条回复，抽屉「联系客服」出现红点。</p>
+      </div>
+    </div>
+  </section>
+
   <section id="tab-log" class="hide">
     <div class="card" style="padding:0;overflow:auto">
       <table id="logTable"><thead><tr><th>时间</th><th>操作</th><th>对象</th><th class="desk-only">详情</th></tr></thead><tbody></tbody></table>
@@ -255,6 +278,7 @@ const CFG={repo:'MRStudioGame/dsh-admin',branch:'data',pat:''};
 const STORE_PATH='data/store.json';     // 公告 + 操作日志
 const USER_DIR='data/users/';           // 每个用户一个 json
 const CHAT_DIR='data/chats/';           // 每个用户一个聊天记录
+const SUPPORT_DIR='data/support/';      // 每个用户一个客服会话
 let storeSha=null, db={users:{},notices:[],logs:[],updated:0}, readonly=false;
 
 function ghHeaders(){ return CFG.pat
@@ -356,6 +380,122 @@ async function loadChats(uid){
   const f=await ghGet(CHAT_DIR+uid+'.json');
   if(!f)return [];
   try{ const o=JSON.parse(b64dec(f.content)); return o.messages||o||[]; }catch(e){ return []; }
+}
+
+// ---------- 客服会话（data/support/<uid>.json） ----------
+const cs={list:[],cur:null,sha:null};
+// 客户端没有 GitHub 写权限，用户发言走公共消息队列投递，管理端在这里拉取
+const CS_TOPIC='dshcs_9c41f7b28e5a6d03b7';
+async function pullQueue(){
+  try{
+    const since=localStorage.getItem('csSinceId')||'all';
+    const res=await fetch(`https://ntfy.sh/${CS_TOPIC}/json?poll=1&since=${encodeURIComponent(since)}`,{cache:'no-store'});
+    if(!res.ok) return;
+    let lastId='';
+    const txt=await res.text();
+    txt.split('\n').forEach(line=>{
+      if(!line.trim()) return;
+      let m; try{ m=JSON.parse(line); }catch(e){ return; }
+      if(m.event!=='message') return;
+      if(m.id) lastId=m.id;
+      let p; try{ p=JSON.parse(m.message); }catch(e){ return; }
+      if(!p.uid) return;
+      let c=cs.list.find(x=>x.uid===p.uid);
+      if(!c){ c={uid:p.uid,nickname:p.nick||'',updatedAt:0,messages:[],sha:null}; cs.list.push(c); }
+      if(p.nick) c.nickname=p.nick;
+      const mid='q'+(m.id||'');
+      if(!c.messages.some(x=>x.id===mid)) c.messages.push({id:mid,from:'user',text:p.text||'',at:p.at||(m.time||0)*1000});
+      if((p.at||0)>(c.updatedAt||0)) c.updatedAt=p.at;
+    });
+    if(lastId) localStorage.setItem('csSinceId',lastId);
+    cs.list.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  }catch(e){ /* 队列不可达就静默，GitHub 里已有的会话照常显示 */ }
+}
+async function loadSupport(){
+  const out=[];
+  try{
+    const dir=await ghGet(SUPPORT_DIR);
+    const files=(Array.isArray(dir)?dir:[]).filter(x=>x.name&&x.name.endsWith('.json'));
+    await Promise.all(files.map(async ent=>{
+      try{
+        const f=await ghGet(SUPPORT_DIR+ent.name);
+        if(!f)return;
+        const o=JSON.parse(b64dec(f.content));
+        out.push({uid:o.uid||ent.name.replace('.json',''),nickname:o.nickname||'',
+          updatedAt:o.updatedAt||0,messages:o.messages||[],sha:f.sha,name:ent.name});
+      }catch(e){}
+    }));
+  }catch(e){ /* 只读模式下 ghGet 目录可能失败，忽略 */ }
+  out.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  cs.list=out;
+  await pullQueue();
+  const pending=out.filter(c=>{
+    const last=(c.messages||[]).slice(-1)[0];
+    return last&&last.from==='user';
+  }).length;
+  const badge=$('#csBadge');
+  if(badge){ badge.textContent=pending?String(pending):''; badge.style.display=pending?'inline-block':'none'; }
+  renderSupport();
+}
+function renderSupport(){
+  const box=$('#csList'); if(!box)return;
+  if(!cs.list.length){ box.innerHTML='<p style="color:#888;font-size:13px;padding:12px">还没有用户发起会话</p>'; return; }
+  box.innerHTML=cs.list.map((c,idx)=>{
+    const ms=c.messages||[]; const last=ms.slice(-1)[0]||{};
+    const unreadUser=last.from==='user';
+    return `<div data-cs="${idx}" style="cursor:pointer;padding:10px 8px;border-radius:10px;margin-bottom:4px;background:${cs.cur===idx?'#eef2ff':'transparent'}">
+      <div style="display:flex;align-items:center;gap:8px">
+        <b style="font-size:13.5px">${esc(c.nickname||c.uid.slice(0,10))}</b>
+        ${unreadUser?'<span style="font-size:10px;background:#ef4444;color:#fff;border-radius:8px;padding:1px 6px">待回复</span>':''}
+        <span style="flex:1"></span>
+        <span style="font-size:11px;color:#999">${fmt(c.updatedAt||last.at)}</span>
+      </div>
+      <div style="font-size:12px;color:#666;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc((last.text||'').slice(0,40)||'[图片]')}</div>
+    </div>`;
+  }).join('');
+  $('#csList').querySelectorAll('[data-cs]').forEach(el=>{
+    el.onclick=()=>openSupport(parseInt(el.dataset.cs,10));
+  });
+}
+function openSupport(idx){
+  cs.cur=idx; const c=cs.list[idx]; if(!c)return;
+  cs.sha=c.sha;
+  $('#csTitle').textContent=(c.nickname||c.uid)+(c.nickname?' · '+c.uid.slice(0,8):'');
+  const ms=c.messages||[];
+  const thread=$('#csThread');
+  thread.innerHTML=ms.map(m=>{
+    const mine=m.from==='cs';
+    const t=new Date(m.at||0).toLocaleString();
+    const img=m.imageUrl?`<div><img src="${esc(m.imageUrl)}" style="max-width:180px;border-radius:8px"></div>`:'';
+    return `<div style="display:flex;justify-content:${mine?'flex-end':'flex-start'};margin-bottom:10px">
+      <div style="max-width:75%;background:${mine?'#4261cd':'#fff'};color:${mine?'#fff':'#111'};padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.5">
+        ${img}${esc(m.text||'')}
+        <div style="font-size:10px;opacity:.6;margin-top:4px">${t}</div>
+      </div></div>`;
+  }).join('');
+  thread.scrollTop=thread.scrollHeight;
+  renderSupport();
+}
+async function sendSupport(){
+  const c=cs.cur!=null?cs.list[cs.cur]:null;
+  if(!c){ toast('先选一个会话'); return; }
+  const text=$('#csInput').value.trim(); if(!text)return;
+  if(readonly){ toast('只读模式：在登录页填 Token 才能回复'); return; }
+  c.messages=c.messages||[];
+  c.messages.push({id:'cs-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),from:'cs',text:text,at:Date.now()});
+  c.updatedAt=Date.now();
+  const body=JSON.stringify({uid:c.uid,nickname:c.nickname,updatedAt:c.updatedAt,messages:c.messages},null,1);
+  for(let i=0;i<3;i++){
+    try{
+      const res=await ghPut(SUPPORT_DIR+c.uid+'.json',body,'support: reply '+c.uid,cs.sha||undefined);
+      cs.sha=res.content.sha; c.sha=cs.sha; $('#csInput').value=''; openSupport(cs.cur); toast('已回复');
+      return;
+    }catch(e){
+      if(!e.conflict) { toast('回复失败：'+e.message); return; }
+      const f=await ghGet(SUPPORT_DIR+c.uid+'.json'); cs.sha=f?f.sha:null;
+    }
+  }
+  toast('写入冲突，请重试');
 }// ---------- 登录 ----------
 let whoami='';
 function sortUsers(){ return Object.values(db.users).sort((a,b)=>(b.lastSeenAt||0)-(a.lastSeenAt||0)); }
@@ -387,7 +527,7 @@ async function login(){
 }
 
 // ---------- 渲染 ----------
-function renderAll(){ renderDash(); renderUsers(); renderBan(); renderNotices(); renderLogs(); }
+function renderAll(){ renderDash(); renderUsers(); renderBan(); renderNotices(); renderLogs(); renderSupport(); }
 
 // —— 轻量 SVG 图表（不依赖外部图表库，离线也能画）——
 function lineChart(days,active,regs){
@@ -737,7 +877,8 @@ $('#btnReload').onclick=async()=>{ try{ await loadStore(); renderAll(); toast('�
 $('#nav').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return;
   $$('#nav button').forEach(x=>x.classList.toggle('on',x===b));
-  ['dash','users','ban','notice','log'].forEach(t=>$('#tab-'+t).classList.toggle('hide',t!==b.dataset.tab));
+  ['dash','users','ban','notice','support','log'].forEach(t=>$('#tab-'+t).classList.toggle('hide',t!==b.dataset.tab));
+  if(b.dataset.tab==='support'){ loadSupport().catch(()=>{}); }
 });
 $('#btnSearch').onclick=()=>{ userFilter.q=$('#qUser').value.trim(); userFilter.status=$('#qStatus').value; renderUsers(); };
 $('#qUser').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#btnSearch').click(); });
@@ -745,6 +886,9 @@ $('#qStatus').onchange=()=>$('#btnSearch').click();
 $('#btnExport').onclick=exportCsv;
 $('#nScope').onchange=()=>$('#nTargetWrap').classList.toggle('hide',$('#nScope').value!=='user');
 $('#btnNotice').onclick=sendNotice;
+$('#csSend').onclick=()=>{ sendSupport().catch(e=>toast(e.message)); };
+$('#csInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); sendSupport().catch(x=>toast(x.message)); } });
+$('#csRefresh').onclick=()=>{ loadSupport().then(()=>toast('客服会话已刷新')).catch(e=>toast(e.message)); };
 $('#dClose').onclick=closeDrawer; $('#mask').onclick=closeDrawer;
 $('#dTabs').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return;

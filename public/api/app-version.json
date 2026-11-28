@@ -2,28 +2,30 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.3.4",
-  "build": 33400,
+  "version": "3.4.0",
+  "build": 34000,
   "minSdk": 26,
   "date": "2026-11-28",
-  "notes": "v3.3.4：管理端公告支持预定发布（设定发布时间）、自动停用时间、停用/启用、删除、改时间；客户端按时间与启用状态过滤，停用或到期后不再弹。含 3.3.3 全部改动。",
+  "notes": "v3.4.0：新增站内客服会话（类微信单聊，可发文字与截图、保留全部历史与时间，客服回复会在抽屉「联系客服」上打红点）；新增活动中心与「发宣传视频领 10 万积分」活动（列表页 + 详情页，含开发者抖音号跳转）；新用户累计使用满 10 分钟且真正空闲时弹出一次活动弹窗，7 天内不再重复；破甲插件注入对原生均衡通道与自填 key 通道同时生效，启用期间最后一条回复带「回退」；修复内置账号令牌刷新挂起导致均衡发送无响应、插件安装重启丢失。含 3.3.4 全部改动。",
   "changelog": [
-    "公告可预定：设定未来发布时间，到点客户端才弹",
-    "公告可定时停用：设定停用时间，过期自动不弹",
-    "公告可手动停用/启用，状态实时可见（生效中 / 待发布 / 已停用 / 已到期）",
-    "公告可删除，删除后客户端不会再看到；支持改发布时间与停用时间",
-    "管理端概览新增可视化图表：7 日活跃折线、账号状态环图、积分分布、版本分布",
-    "管理端控制台新增密码门（进入需输入管理密码）",
-    "安装包 arm64-v8a 44.6 MB，覆盖 3.3.3 直接升级，数据保留"
+    "新增站内客服会话：抽屉「新任务」上方入口，类微信单聊，可发文字与截图",
+    "客服会话保留全部历史与时间，客服回复到达时入口出现红点",
+    "新增「活动」入口与活动列表页，点开进入活动详情而非弹窗",
+    "活动「发宣传视频领 10 万积分」：抖音发布宣传视频、点赞过 40 领奖，须 @ 开发者抖音号并已关注",
+    "活动详情页可直接跳转开发者抖音主页，发布后点「我已发布视频，联系客服提交链接」",
+    "新用户累计使用满 10 分钟且空闲（没打字、Agent 没在跑）时弹一次活动弹窗，7 天不再重复",
+    "破甲插件注入对「均衡」通道与自填 key 通道同时生效，启用期间最后一条回复带「回退」",
+    "修复内置账号令牌刷新挂起导致「均衡」发送后无气泡；修复插件安装重启丢失",
+    "安装包 arm64-v8a 46.9 MB，覆盖 3.3.4 直接升级，数据保留"
   ],
-  "apkUrl": "https://ghfast.top/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.3.4-arm64.apk",
+  "apkUrl": "https://ghfast.top/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.4.0-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.3.4-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.3.4-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.4.0-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.4.0-arm64.apk"
   ],
-  "md5": "8a881a5d8d637414bfa9cf264c6ef4d5",
-  "sha256": "6cef99da65f3867dd8e6df0228c1db8f2018fcf30442478fa1cd60b1fb77a6e2",
-  "size": 46770844,
+  "md5": "55e32d14551aed5c9aa426eb9561d43f",
+  "sha256": "1ea3428c722b246bdee73c4cc38373d806cbb44ef3ea2358c40930642d64e3fb",
+  "size": 49141834,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
