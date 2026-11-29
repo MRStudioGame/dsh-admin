@@ -2,7 +2,7 @@
 import { reactive, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { User, Lock } from '@element-plus/icons-vue'
+import { Lock } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/store/auth'
 
 const router = useRouter()
@@ -13,8 +13,8 @@ const form = reactive({ username: 'admin', password: '201301' })
 const loading = ref(false)
 
 async function onLogin() {
-  if (!form.username || !form.password) {
-    ElMessage.warning('请输入账号和密码')
+  if (!form.password) {
+    ElMessage.warning('请输入管理密码')
     return
   }
   loading.value = true
@@ -43,13 +43,10 @@ async function onLogin() {
       </div>
       <el-form @submit.prevent="onLogin">
         <el-form-item>
-          <el-input v-model="form.username" placeholder="管理员账号" size="large" :prefix-icon="User" />
-        </el-form-item>
-        <el-form-item>
           <el-input
             v-model="form.password"
             type="password"
-            placeholder="密码"
+            placeholder="管理密码"
             size="large"
             :prefix-icon="Lock"
             show-password
@@ -63,7 +60,7 @@ async function onLogin() {
       <div class="beta-entry"><a href="beta.html" target="_blank">下载测试版</a><span>仅管理员测试通道</span></div>
       <div class="beta-entry"><a href="points.html" target="_blank">积分模块</a><span>预留界面，待接后端</span></div>
       <div class="login-hint">
-        演示账号：admin / operator / viewer（密码均为 201301）
+        只需密码即可进入，账号与令牌不再暴露在登录页
       </div>
     </div>
   </div>
