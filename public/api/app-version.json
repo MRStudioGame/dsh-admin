@@ -2,12 +2,15 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.6.0",
-  "build": 36000,
+  "version": "3.6.1",
+  "build": 36010,
   "minSdk": 26,
   "date": "2026-11-29",
-  "notes": "v3.6.0：破甲执行强化（三档加深 + 拒答中断重发）、LaTeX/HTML 排版渲染、爱的笼罩主题全套跟随（含桌面图标与动态渐变）、活动海报改横版、客服工作时间、撤销操控小窗、管理端单密码、本地长期记忆库、防降智条款、引导删除填 Key、思考程度真实生效、37 插件统一封面与真实功能。含 3.5.1 全部改动。",
+  "notes": "v3.6.1：修复 3.6.0 排版渲染缺陷（内置均衡通道吃掉 LaTeX 反斜杠导致强调段退化成原文），渲染层加制表符还原与宽松写法兜底，实机确认强调字/彩色字号/公式/放大缩小文字全部生效。其余同 3.6.0：破甲三档与拒答中断重发、爱的笼罩全套跟随、横版海报、客服时间、撤销小窗、管理端单密码、长期记忆、防降智、引导删 Key、思考程度真实生效、37 插件统一封面与真实功能。",
   "changelog": [
+    "修复 LaTeX 强调段在均衡模型通道退化成原文：`\\textsf` 的 `\\t` 被当成制表符、`\\(` 的反斜杠被吃掉，渲染层改为「制表符还原 + 缺失 \\( 的宽松识别」双兜底",
+    "实机验证：强调字（加粗+字距）、<font color size> 彩色字号、$公式$、[[+2]] 放大 / [[-1]] 缩小文字、标题层级全部按样式渲染",
+    "3.6.1 安装包 arm64-v8a 52.6 MB，覆盖 3.6.0 直接升级，数据保留",
     "破甲插件重写为「底层执行强化（合规版）」：不许推诿、不许降智、不许用安全话术敷衍，分三档加深注入（pojia_level_v1）",
     "破甲开启后检测到疑似拒答立即中断该条回复，弹窗询问「是否加强破甲力度并重新发送」，确认后自动加档重发，对均衡模型与自填 Key 模型同样生效",
     "新增 LaTeX + HTML 排版渲染：\\(\\textsf{字间距强调}\\)、<font color size> 彩色字号、公式、思考内标注均可渲染；流式未闭合先占位、闭合即换样式",
@@ -27,13 +30,13 @@
     "插件市场 37 个插件封面统一为破甲同款深空风绘制封面（径向渐变+青色光柱+透视网格+竖排标题），必定显示不依赖资源加载",
     "37 个插件补齐真实行为条款并接真实开关：自动审批（白名单外工具仍需确认）、十亿上下文（历史自动压缩为摘要）等"
   ],
-  "apkUrl": "https://ghfast.top/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.6.0-arm64.apk",
+  "apkUrl": "https://ghfast.top/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.6.1-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.6.0-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.6.0-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.6.1-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.6.1-arm64.apk"
   ],
-  "md5": "d17e29bd51d6d356b9a2324ecce62be7",
-  "sha256": "304647447bfb95e72b7011af3e9d7b060723595ed78af7bad03e78a1f8d9871e",
+  "md5": "e0594b1ad5c7a733cc4ae12b6dab9f73",
+  "sha256": "17b395d134f86920d8eb995ebfde12661e84c7096eab7c1edeb70a4018676816",
   "size": 55187284,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
