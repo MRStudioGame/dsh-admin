@@ -286,7 +286,7 @@ function ghHeaders(){ return CFG.pat
   : {Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}; }
 async function rawJson(path){
   const bases=[
-    `https://ghfast.top/https://raw.githubusercontent.com/${CFG.repo}/${CFG.branch}/`,
+    `https://gh-proxy.com/https://raw.githubusercontent.com/${CFG.repo}/${CFG.branch}/`,
     `https://raw.githubusercontent.com/${CFG.repo}/${CFG.branch}/`,
     `https://cdn.jsdelivr.net/gh/${CFG.repo}@${CFG.branch}/`
   ];

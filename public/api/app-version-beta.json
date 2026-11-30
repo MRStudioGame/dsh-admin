@@ -16,7 +16,7 @@
     "后台积分查询/补发预留页，未接后端不写余额",
     "静态分析 No issues found；证书与 v2.10.3 一致，可覆盖安装"
   ],
-  "apkUrl": "https://ghfast.top/https://github.com/MRStudioGame/dsh-move/releases/download/v2.11.0-beta.1/DSH-Move-2.11.0-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://github.com/MRStudioGame/dsh-move/releases/download/v2.11.0-beta.1/DSH-Move-2.11.0-arm64.apk",
   "apkFallbackUrls": [
     "https://github.com/MRStudioGame/dsh-move/releases/download/v2.11.0-beta.1/DSH-Move-2.11.0-arm64.apk"
   ],
