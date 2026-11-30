@@ -19,7 +19,7 @@
     "首启新增使用须知与免责确认页：阅读并勾选同意后才能进入主页，不同意可退出应用",
     "安装包 arm64-v8a 53.3 MB（55859175 字节），SHA-256 827ebdf9…093dd6，覆盖 3.6.3 直接升级，数据保留"
   ],
-  "apkUrl": "https://ghfast.top/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.6.4-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.6.4-arm64.apk",
   "apkFallbackUrls": [
     "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.6.4-arm64.apk",
     "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.6.4-arm64.apk"
