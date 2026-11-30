@@ -22,11 +22,12 @@
     "官网下载页点按钮同样先测线路再开始，避免撞上已失效镜像；微信内置浏览器改为引导右上角在浏览器打开",
     "安装包 arm64-v8a 53.6 MB（56252391 字节），SHA-256 b1ca1f8a…c923aaf，覆盖 3.6.4 直接升级，数据保留"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.0-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.0-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.0-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.0-arm64.apk",
-    "https://ghproxy.net/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.0-arm64.apk"
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.0-arm64.apk",
+    "https://ghfast.top/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.0-arm64.apk",
+    "https://ghproxy.net/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.0-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.0-arm64.apk"
   ],
   "md5": "05620f04441083c3d677f5e1579888fa",
   "sha256": "b1ca1f8ada5c54d14edbdab5a940139d815df2188a7131dbddf7790c6c923aaf",
