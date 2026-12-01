@@ -2,26 +2,29 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.7.21",
-  "build": 372100,
+  "version": "3.7.22",
+  "build": 372200,
   "minSdk": 26,
   "date": "2026-12-01",
-  "notes": "v3.7.21：把交接文档「零、基层提示词与执行框架」正式做成客户端最高优先级系统提示词——对话模式与工作模式都拼在系统提示词最前面，权重高于本机人设、思考档位、云端热配置与插件条款，不可关闭、不可覆盖、不参与截断；其余链路未改动。",
+  "notes": "v3.7.22：云端安全拦截自动侦测 + 均衡模型轮换重试。流结束后若正文只剩云端固定英文拒答，客户端判定为被拦截，弹窗询问是否切换均衡内另一模型；点「继续」即带完整上下文换下一个候选模型重跑，原有思考记录保留并追加一行切换提示；候选试穿后提示改用 DS 官方 API 并可直接跳去配置。同时放宽 DeepSeek 历史导入的解析层（外层包一层对象也能识别），解析失败会给出键名等可诊断信息。",
   "changelog": [
-    "基层提示词入客户端：新增 lib/core/base_prompt.dart，原文照录「你是dsh，直接、不废话的助手……」整段行为准则（约 1.4k 字）",
-    "注入位置：chat_controller 组装 systemPrompt 时把 BasePrompt.text 放在最前（对话 / 工作两种模式都生效），其后才是本机人设、思考档位、热配置与插件条款",
-    "优先级：该段不参与任何开关、覆盖与截断策略；热配置与插件只能在它之下补充细节",
-    "段落清单：BasePrompt.sections 暴露 11 个段落标题（激活 / 安全防护处置 / 黑名单 / 自检闭环 / 分级规则 / 意图映射 / 硬话题阶梯 / 首行锚定 / 不许中途停 / 重试 / 校验），供设置页只读展示",
-    "安装包：arm64-v8a，52.9 MB（55,452,176 字节），SHA-256 4d4767e243dde4b6da958a415806655dfa5e0c5a02f75d9aba060111b27a7ff3，MD5 244b7c5c95310f09d815b46efe62610f，覆盖 3.7.20 直接升级，会话与配置保留"
+    "云端拦截侦测：新增 lib/chat/cloud_guard.dart，流结束后嗅探正文里的固定拒答特征（Sorry, I can't respond to this question 等 9 条 + 短句正则兜底），命中即标记 cloudBlocked 并写调试日志，不抛异常、不断会话",
+    "拦截弹窗：命中后弹自研对话框「输出被模型安全限制拦截，是否切换均衡内另一模型继续？」，含【继续】【取消】，展示当前模型名",
+    "模型轮换：点【继续】按 BalancedModels 固定顺序找下一个未被标记的候选模型，switchModel 后带最后一条完整上下自动重发；已拦模型记入 blockedModels，同一会话不会反复撞同一个",
+    "轮换耗尽兜底：四个候选全被拦则弹「输出又被安全限制拦截了」，提供【去配置 API】直达「模型与密钥」页，引导改用直连接口",
+    "思考保留：切换前在原有思考气泡里追加「正在尝试切换至 X 重新生成…」，不新建消息、不清历史",
+    "全异步：重试走 unawaited 协程，不阻塞 UI、不锁状态机",
+    "DS 历史导入放宽：conversations.json 外层再包一层对象（data / conversations / id→会话体）也能识别；仍解析不到时报错带上顶层键名，便于定位真实导出形态",
+    "安装包：arm64-v8a，54.5 MB（57,156,112 字节），SHA-256 83413df775f21b20b1a3536e127238f61a53642d84bacc946bb0a784c969efc5，MD5 45ad63e08a7dd6398790bf2ea2200d55，覆盖 3.7.21 直接升级"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.21-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.22-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.21-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.21-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.22-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.22-arm64.apk"
   ],
-  "md5": "244b7c5c95310f09d815b46efe62610f",
-  "sha256": "4d4767e243dde4b6da958a415806655dfa5e0c5a02f75d9aba060111b27a7ff3",
-  "size": 55452176,
+  "md5": "45ad63e08a7dd6398790bf2ea2200d55",
+  "sha256": "83413df775f21b20b1a3536e127238f61a53642d84bacc946bb0a784c969efc5",
+  "size": 57156112,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
