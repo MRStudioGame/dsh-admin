@@ -17,13 +17,13 @@
     "删除角色模式：模型列表的「角色模式 / 自定义人设」入口、设定面板、胶囊人设名与开机预读全部移除，系统提示词恢复单一装配链路",
     "删除破甲插件：插件市场条目、底层注入文档与资源、疑似拒答守卫弹窗、消息「回退」按钮、诊断字段一并移除；市场由 30 项降为 29 项",
     "安装包：arm64-v8a，52.9 MB（55,452,176 字节），SHA-256 d78159ac21b7bd1393b80856959a335b750c819ed6f4cf30afbdf1a9fa47a24e，MD5 c7f2cee779b83662b425d2f234f41b97，覆盖 3.7.19 直接升级，会话与配置保留",
-    "下载线路：ghfast / moeyy 已于 12-01 下线，回退链改为 gh-proxy → ghproxy.net → raw"
+    "下载线路：ghfast / moeyy 已于 12-01 下线，回退链改为 gh-proxy → ghproxy.net → raw",
+    "下载线路按 2026-12-01 实测重排：Pages（7.1~11.6 MB/s）→ raw（8.2~10.3 MB/s）→ gh-proxy（0.6~1.7 MB/s）；ghproxy.net 已无法建连、ghfast / moeyy 停服，全部移除"
   ],
   "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.20-arm64.apk",
   "apkFallbackUrls": [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.20-arm64.apk",
-    "https://ghproxy.net/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.20-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.20-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.20-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.20-arm64.apk"
   ],
   "md5": "c7f2cee779b83662b425d2f234f41b97",
   "sha256": "d78159ac21b7bd1393b80856959a335b750c819ed6f4cf30afbdf1a9fa47a24e",
