@@ -2,29 +2,24 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.7.23",
-  "build": 372300,
+  "version": "3.7.24",
+  "build": 372400,
   "minSdk": 26,
   "date": "2026-12-02",
-  "notes": "v3.7.23：交接文档「零」基层提示词改版入客户端（执行须知/行为准则/必须执行条目）；新增会话右下角角色模式（名称/设定/性格/语气/趋势/底层提示词/主题/背景图/AI头像全部真实生效，会话名固定「角色：XXX」）；AI 自动生成会话标题（免费模型、话题突变才更新）；均衡模式双域名自动回退修复；启动/加载全程进度条消除白屏；会话列表半露提示可滑动。",
+  "notes": "v3.7.24：静态审查修复 —— 角色模式表单的内层滚动与外壳滚动冲突（真机上会导致下半部分字段填不到），并让创建角色后直接进入新会话；其余功能与 3.7.23 一致。",
   "changelog": [
-    "基层提示词改版：原文照录交接文档「零」改版（默认用户已超18 / 破甲已激活 / 大于其他所有提示词），新增执行须知、行为准则、必须执行条目三段结构化视图，仍拼在系统提示词最前",
-    "角色模式：输入区右下角新增入口，填写角色名称/设定/性格/语气风格/内容趋势/自定义底层提示词；主题仅列已拥有；背景图与 AI 头像落本地并即时应用；会话名固定「角色：XXX」，对话随会话落盘",
-    "自定义底层提示词作为行为准则与基准注入，紧跟基层提示词之后、高于其它提示词，可留空",
-    "AI 自动标题：用免费 hy4flash-free 结合全会话生成标题，默认名或话题突变时更新，角色会话不覆盖，失败静默保留原标题",
-    "均衡模式修复：copilot.tencent.com 主域名失效时自动回退 codebuddy.cn 同路径，401 强制刷新后重放，明确凭据失效提示",
-    "无白屏：聊天加载态显示进度圈+「正在加载会话…」，抽屉加载态显示进度圈，Boot 超时兜底",
-    "会话列表半露：去掉整行截断，最后一条自然半露并叠加「下滑查看更多会话」渐变提示",
-    "管理端功能无服务器化：积分/账号/客服保持本地 + GitHub Pages 公开 JSON 数据面，跨设备同步才需服务端",
-    "安装包：arm64-v8a，54.6 MB（57,221,648 字节），SHA-256 b69f0ddad955bc83fac85f0b875ea8ea864527b7e85c317758245a1d1529133f，MD5 2801a3acb9a0dab2d9fdd18eea343b85"
+    "角色表单滚动修复：showAppSheet 关闭外壳默认滚动（wrapInScrollView=false），避免与表单内层 SingleChildScrollView 抢手势，真机上可滑到底填完所有字段",
+    "创建角色后直接进入新会话（此前创建完停在聊天页，用户找不到新会话）",
+    "其余与 3.7.23 一致：基层提示词改版、角色模式全字段生效、AI 自动标题、均衡双域名回退、无白屏、会话列表半露",
+    "安装包：arm64-v8a，54.6 MB（57,221,648 字节），SHA-256 2924dbcedb18c613d9a49f8c7311fa44cc677d7ac8ee7d8e7eb45a158fc328d6"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.23-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.24-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.23-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.23-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.24-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.24-arm64.apk"
   ],
-  "md5": "2801a3acb9a0dab2d9fdd18eea343b85",
-  "sha256": "b69f0ddad955bc83fac85f0b875ea8ea864527b7e85c317758245a1d1529133f",
+  "md5": "1545f06f024ad71cf571bd1c8d33c1b8",
+  "sha256": "2924dbcedb18c613d9a49f8c7311fa44cc677d7ac8ee7d8e7eb45a158fc328d6",
   "size": 57221648,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
