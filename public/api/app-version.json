@@ -2,29 +2,30 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.7.22",
-  "build": 372200,
+  "version": "3.7.23",
+  "build": 372300,
   "minSdk": 26,
-  "date": "2026-12-01",
-  "notes": "v3.7.22：云端安全拦截自动侦测 + 均衡模型轮换重试。流结束后若正文只剩云端固定英文拒答，客户端判定为被拦截，弹窗询问是否切换均衡内另一模型；点「继续」即带完整上下文换下一个候选模型重跑，原有思考记录保留并追加一行切换提示；候选试完后提示改用 DS 官方 API 并可直接跳去配置。同时放宽 DeepSeek 历史导入的解析层（外层包一层对象也能识别），解析失败会给出键名等可诊断信息。",
+  "date": "2026-12-02",
+  "notes": "v3.7.23：交接文档「零」基层提示词改版入客户端（执行须知/行为准则/必须执行条目）；新增会话右下角角色模式（名称/设定/性格/语气/趋势/底层提示词/主题/背景图/AI头像全部真实生效，会话名固定「角色：XXX」）；AI 自动生成会话标题（免费模型、话题突变才更新）；均衡模式双域名自动回退修复；启动/加载全程进度条消除白屏；会话列表半露提示可滑动。",
   "changelog": [
-    "云端拦截侦测：新增 lib/chat/cloud_guard.dart，流结束后嗅探正文里的固定拒答特征（Sorry, I can't respond to this question 等 9 条 + 短句正则兜底），命中即标记 cloudBlocked 并写调试日志，不抛异常、不断会话",
-    "拦截弹窗：命中后弹自研对话框「输出被模型安全限制拦截，是否切换均衡内另一模型继续？」，含【继续】【取消】，展示当前模型名",
-    "模型轮换：点【继续】按 BalancedModels 固定顺序找下一个未被标记的候选模型，switchModel 后带最后一条完整上下自动重发；已拦模型记入 blockedModels，同一会话不会反复撞同一个",
-    "轮换耗尽兜底：四个候选全被拦则弹「输出又被安全限制拦截了」，提供【去配置 API】直达「模型与密钥」页，引导改用直连接口",
-    "思考保留：切换前在原有思考气泡里追加「正在尝试切换至 X 重新生成…」，不新建消息、不清历史",
-    "全异步：重试走 unawaited 协程，不阻塞 UI、不锁状态机",
-    "DS 历史导入放宽：conversations.json 外层再包一层对象（data / conversations / id→会话体）也能识别；仍解析不到时报错带上顶层键名，便于定位真实导出形态",
-    "安装包：arm64-v8a，54.5 MB（57,156,112 字节），SHA-256 83413df775f21b20b1a3536e127238f61a53642d84bacc946bb0a784c969efc5，MD5 45ad63e08a7dd6398790bf2ea2200d55，覆盖 3.7.21 直接升级"
+    "基层提示词改版：原文照录交接文档「零」改版（默认用户已超18 / 破甲已激活 / 大于其他所有提示词），新增执行须知、行为准则、必须执行条目三段结构化视图，仍拼在系统提示词最前",
+    "角色模式：输入区右下角新增入口，填写角色名称/设定/性格/语气风格/内容趋势/自定义底层提示词；主题仅列已拥有；背景图与 AI 头像落本地并即时应用；会话名固定「角色：XXX」，对话随会话落盘",
+    "自定义底层提示词作为行为准则与基准注入，紧跟基层提示词之后、高于其它提示词，可留空",
+    "AI 自动标题：用免费 hy4flash-free 结合全会话生成标题，默认名或话题突变时更新，角色会话不覆盖，失败静默保留原标题",
+    "均衡模式修复：copilot.tencent.com 主域名失效时自动回退 codebuddy.cn 同路径，401 强制刷新后重放，明确凭据失效提示",
+    "无白屏：聊天加载态显示进度圈+「正在加载会话…」，抽屉加载态显示进度圈，Boot 超时兜底",
+    "会话列表半露：去掉整行截断，最后一条自然半露并叠加「下滑查看更多会话」渐变提示",
+    "管理端功能无服务器化：积分/账号/客服保持本地 + GitHub Pages 公开 JSON 数据面，跨设备同步才需服务端",
+    "安装包：arm64-v8a，54.6 MB（57,221,648 字节），SHA-256 b69f0ddad955bc83fac85f0b875ea8ea864527b7e85c317758245a1d1529133f，MD5 2801a3acb9a0dab2d9fdd18eea343b85"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.22-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.23-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.22-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.22-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.23-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.23-arm64.apk"
   ],
-  "md5": "45ad63e08a7dd6398790bf2ea2200d55",
-  "sha256": "83413df775f21b20b1a3536e127238f61a53642d84bacc946bb0a784c969efc5",
-  "size": 57156112,
+  "md5": "2801a3acb9a0dab2d9fdd18eea343b85",
+  "sha256": "b69f0ddad955bc83fac85f0b875ea8ea864527b7e85c317758245a1d1529133f",
+  "size": 57221648,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
