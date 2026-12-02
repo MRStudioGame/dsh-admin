@@ -2,25 +2,33 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.7.24",
-  "build": 372400,
+  "version": "3.7.25",
+  "build": 372500,
   "minSdk": 26,
   "date": "2026-12-02",
-  "notes": "v3.7.24：静态审查修复 —— 角色模式表单的内层滚动与外壳滚动冲突（真机上会导致下半部分字段填不到），并让创建角色后直接进入新会话；其余功能与 3.7.23 一致。",
+  "notes": "v3.7.25：本次更新修复了一些已知问题。",
   "changelog": [
-    "角色表单滚动修复：showAppSheet 关闭外壳默认滚动（wrapInScrollView=false），避免与表单内层 SingleChildScrollView 抢手势，真机上可滑到底填完所有字段",
-    "创建角色后直接进入新会话（此前创建完停在聊天页，用户找不到新会话）",
-    "其余与 3.7.23 一致：基层提示词改版、角色模式全字段生效、AI 自动标题、均衡双域名回退、无白屏、会话列表半露",
-    "安装包：arm64-v8a，54.6 MB（57,221,648 字节），SHA-256 2924dbcedb18c613d9a49f8c7311fa44cc677d7ac8ee7d8e7eb45a158fc328d6"
+    "下载提速：软件内更新改为多线路并行分段聚合（各线路限速时速度叠加），并保留断点续传与整包哈希校验",
+    "均衡通道改用你自己的登录态：四个候选模型全部走本人账号，不再强制走共享内置账号",
+    "游客门禁：游客态点任何功能键都会弹注册 / 登录，登录成功自动继续原操作",
+    "角色模式：入口移到抽屉菜单（粉色「新角色对话」），表单加叉号退出；AI 头像改为先选图再拖动截取圆形；自定义底层提示词作为行为准则注入",
+    "对话模式顶部显示当前积分，工作模式显示权限提示",
+    "富文本引擎升级：AI 输出的 HTML / 内联样式 / 表格 / 图片 / 链接可正常渲染，并做安全清洗",
+    "代码预览：txt 直接预览，python 通过 Pyodide 真运行并回显输出",
+    "工作模式文件能力补全：新增移动 / 重命名与精确编辑工具",
+    "一机一号：账号表残留多账号时也会提示换号；新注册账号赠送 10 万积分",
+    "官网改版：仿一线大厂下载站风格，新增制作人名单与 MR 工作室标识",
+    "积分 SVG 图标：新增积分专属图标",
+    "安装包：arm64-v8a，54.6 MB（57,287,683 字节），SHA-256 fec5f6a1266ee680a03da8fbaea6a7222b332b39d88d0d9344e03cd6d4effa69"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.24-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.25-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.24-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.24-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.25-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.25-arm64.apk"
   ],
-  "md5": "1545f06f024ad71cf571bd1c8d33c1b8",
-  "sha256": "2924dbcedb18c613d9a49f8c7311fa44cc677d7ac8ee7d8e7eb45a158fc328d6",
-  "size": 57221648,
+  "md5": "87830f23d977e1400483c27d16a90d2c",
+  "sha256": "fec5f6a1266ee680a03da8fbaea6a7222b332b39d88d0d9344e03cd6d4effa69",
+  "size": 57287683,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
