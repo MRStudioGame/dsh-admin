@@ -6,6 +6,8 @@
 // 仅保留 3 个管理员登录凭证（删除会导致网站无法登录）。
 // 所有业务数据统一落在 localStorage（v2 版本化 key），刷新不丢失、可审计、可清空。
 
+import { putStoreFile, putUserFile, hasGitHubToken } from './ghStore'
+
 import type {
   AdminUser,
   AlertItem,
@@ -49,6 +51,9 @@ function saveRows<T>(key: string, rows: T[]): void {
   } catch {
     // 存储配额不足或隐私模式：内存态仍可用，不影响本次操作
   }
+  // v3.7.25：真实落库 —— 同步到 GitHub data 分支（客户端可读、跨设备可见）。
+  // 未配置 token 时静默跳过，本机 localStorage 仍然有效。
+  void syncToCloud()
 }
 
 function loadObject<T>(key: string, fallback: T): T {
@@ -66,6 +71,7 @@ function saveObject<T>(key: string, value: T): void {
   } catch {
     // 同上
   }
+  void syncToCloud()
 }
 
 // ─────────── 管理员登录凭证（非机器人账号，保留）───────────
@@ -95,6 +101,32 @@ const defaultConfig: SystemConfig = {
   allowRemoteLogout: true,
 }
 let systemConfig: SystemConfig = loadObject<SystemConfig>('config', defaultConfig)
+
+/**
+ * v3.7.25：把当前全量数据推到 GitHub data 分支。
+ * 写操作（积分发放 / 账号管理 / 客服私信 / 配置保存…）因此是**真实落库**的，
+ * 换一台电脑打开管理端也能看到，客户端 App 也能读到。
+ */
+async function syncToCloud(): Promise<void> {
+  if (!hasGitHubToken()) return
+  try {
+    await putStoreFile({
+      updatedAt: new Date().toISOString(),
+      users,
+      devices,
+      tasks,
+      audits,
+      alerts,
+      config: systemConfig,
+    })
+    for (const u of users) {
+      const uid = String(u.uid || u.id || '')
+      if (uid) await putUserFile(uid, u)
+    }
+  } catch {
+    // 云端写失败不影响本机操作
+  }
+}
 
 /** 审计留痕：所有管理动作写入真实日志并持久化 */
 function audit(action: string, target: string, detail = ''): void {
