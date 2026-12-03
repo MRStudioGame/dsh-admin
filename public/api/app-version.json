@@ -8,20 +8,19 @@
   "date": "2026-12-03",
   "notes": "v3.7.27：本次更新修复了一些已知问题。",
   "changelog": [
-    "均衡模式修复：内置访问令牌此前已被 WorkBuddy 服务端撤销（所有域名 401），已换上有效凭据；实测 HTTP 200 + 正常 SSE 推理流",
-    "积分图标统一：菜单积分分组与「兑换码 / 签到 / 充值 / 流水」以及积分页标题全部改用同一枚积分徽章",
-    "角色会话新增粉色「角色模式」入口：位于输入框下方，点开即可编辑当前角色的名称 / 设定 / 性格 / 语气 / 趋势 / 底层提示词 / 主题 / 背景图 / AI 头像",
-    "关于页：制作人与鸣谢不再直接铺开，改为「制作团队与鸣谢」折叠项（与其它条目一致），展开后双列卡片排版",
-    "鸣谢名单新增 慰来、鈺，共 8 位",
-    "安装包：arm64-v8a，54.7 MB（57,353,219 字节），SHA-256 7d73ba14bbaf8f442acda49f9767ed4216ecb014de92c106328d0b91b7c07d14"
+    "均衡模式修复：内置访问令牌此前已被 WorkBuddy 服务端撤销（所有域名 401），已换上有效凭据；真机自检 HTTP 200 · 1.1 秒 · 已收到回复",
+    "积分图标统一：菜单积分分组与「兑换码 / 签到 / 充值 / 流水」及积分页标题全部改用同一枚积分徽章",
+    "角色会话新增粉色「角色模式」入口（输入框下方），点开即可编辑当前角色设定",
+    "关于页：制作人与鸣谢改为「制作团队与鸣谢」折叠项，双列卡片排版；鸣谢新增 慰来、鈺（共 8 位）",
+    "安装包：arm64-v8a，54.7 MB（57,353,219 字节），SHA-256 4c6cc199505bb610109de78d54eaa90cf22a0392481c236558bae90af72decd4"
   ],
   "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.27-arm64.apk",
   "apkFallbackUrls": [
     "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.27-arm64.apk",
     "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.27-arm64.apk"
   ],
-  "md5": "ab7c1389a0cbcc347b0a49b0c42bd7d1",
-  "sha256": "7d73ba14bbaf8f442acda49f9767ed4216ecb014de92c106328d0b91b7c07d14",
+  "md5": "3b3851826d7bcdbcdcbb8430541311d6",
+  "sha256": "4c6cc199505bb610109de78d54eaa90cf22a0392481c236558bae90af72decd4",
   "size": 57353219,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
