@@ -2,25 +2,27 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.7.26",
-  "build": 372600,
+  "version": "3.7.27",
+  "build": 372700,
   "minSdk": 26,
   "date": "2026-12-03",
-  "notes": "v3.7.26：本次更新修复了一些已知问题。",
+  "notes": "v3.7.27：本次更新修复了一些已知问题。",
   "changelog": [
-    "新增真机自检通道：adb shell am start -n com.dshmove.app/.MainActivity --ez selfcheck true 可在真机上免点击跑完 17 项核心业务自检，结果写入 app 外部 files/selfcheck.json",
-    "真机自检覆盖：存储加载、中文名注册、一机一号拦截、新账号送 10 万积分、登录态、角色会话名、角色底层提示词注入、角色会话落盘、云端拦截识别、正常回复不误判、富文本安全清洗、富文本内联样式、文件写入、文件读取/编辑、文件移动重命名、AI 自动标题判定、制作人名单",
-    "上一版功能全部保留：多线路并行下载、均衡改用本人账号、游客门禁、角色模式、python 真运行预览、工作模式文件工具、背景图原图、积分 SVG、管理端 GitHub 数据面",
-    "安装包：arm64-v8a，54.6 MB（57,287,683 字节），SHA-256 3ebf126138518e261918f2aa7a9543be84ef31a9285f32f121394221e1ac244d"
+    "均衡模式修复：内置访问令牌此前已被 WorkBuddy 服务端撤销（所有域名 401），已换上有效凭据；实测 HTTP 200 + 正常 SSE 推理流",
+    "积分图标统一：菜单积分分组与「兑换码 / 签到 / 充值 / 流水」以及积分页标题全部改用同一枚积分徽章",
+    "角色会话新增粉色「角色模式」入口：位于输入框下方，点开即可编辑当前角色的名称 / 设定 / 性格 / 语气 / 趋势 / 底层提示词 / 主题 / 背景图 / AI 头像",
+    "关于页：制作人与鸣谢不再直接铺开，改为「制作团队与鸣谢」折叠项（与其它条目一致），展开后双列卡片排版",
+    "鸣谢名单新增 慰来、鈺，共 8 位",
+    "安装包：arm64-v8a，54.7 MB（57,353,219 字节），SHA-256 7d73ba14bbaf8f442acda49f9767ed4216ecb014de92c106328d0b91b7c07d14"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.26-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.27-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.26-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.26-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.27-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.27-arm64.apk"
   ],
-  "md5": "b5976cb19675060e4218084d233123cf",
-  "sha256": "3ebf126138518e261918f2aa7a9543be84ef31a9285f32f121394221e1ac244d",
-  "size": 57287683,
+  "md5": "ab7c1389a0cbcc347b0a49b0c42bd7d1",
+  "sha256": "7d73ba14bbaf8f442acda49f9767ed4216ecb014de92c106328d0b91b7c07d14",
+  "size": 57353219,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
