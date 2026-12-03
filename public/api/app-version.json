@@ -2,26 +2,27 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.7.27",
-  "build": 372700,
+  "version": "3.8.0",
+  "build": 380000,
   "minSdk": 26,
   "date": "2026-12-03",
-  "notes": "v3.7.27：本次更新修复了一些已知问题。",
+  "notes": "v3.8.0：本次更新修复了一些已知问题。",
   "changelog": [
-    "均衡模式修复：内置访问令牌此前已被 WorkBuddy 服务端撤销（所有域名 401），已换上有效凭据；真机自检 HTTP 200 · 1.1 秒 · 已收到回复",
-    "积分图标统一：菜单积分分组与「兑换码 / 签到 / 充值 / 流水」及积分页标题全部改用同一枚积分徽章",
-    "角色会话新增粉色「角色模式」入口（输入框下方），点开即可编辑当前角色设定",
-    "关于页：制作人与鸣谢改为「制作团队与鸣谢」折叠项，双列卡片排版；鸣谢新增 慰来、鈺（共 8 位）",
-    "安装包：arm64-v8a，54.7 MB（57,353,219 字节），SHA-256 4c6cc199505bb610109de78d54eaa90cf22a0392481c236558bae90af72decd4"
+    "工作模式新增命令执行工具（run_command）：「始终允许」档位免确认，其它档位必须用户确认；高危命令额外白名单保护",
+    "每轮对话/工作开始前注入整轮会话完整上下文，防止切换模型或长会话「失忆」",
+    "鸣谢名单按贡献分类展示（宣传协助 / 鼓励支持），新增 可可西里、眼涙，共 10 位",
+    "均衡模型版本门控：低于最低版本的客户端使用时直接提示「请更新最新版本 才能正常使用」",
+    "角色设定输入 UI 改版：卡片式分组、图标标题、字段说明，更清晰美观",
+    "安装包：arm64-v8a，54.6 MB（57,222,147 字节），SHA-256 e04b987a2c343674ef49538f5afe4119da6b33cb679b9f19b0eaffa82bf3af2b"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.27-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.8.0-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.27-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.27-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.8.0-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.8.0-arm64.apk"
   ],
-  "md5": "3b3851826d7bcdbcdcbb8430541311d6",
-  "sha256": "4c6cc199505bb610109de78d54eaa90cf22a0392481c236558bae90af72decd4",
-  "size": 57353219,
+  "md5": "a5e5f90ad64a197c57a3581f2d2e0067",
+  "sha256": "e04b987a2c343674ef49538f5afe4119da6b33cb679b9f19b0eaffa82bf3af2b",
+  "size": 57222147,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
