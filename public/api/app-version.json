@@ -2,28 +2,27 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.9.0",
-  "build": 390000,
+  "version": "3.9.1",
+  "build": 390100,
   "minSdk": 26,
-  "date": "2026-12-04",
-  "notes": "v3.9.0：本次更新修复了一些已知问题。",
+  "date": "2026-12-05",
+  "notes": "v3.9.1：本次更新修复了一些已知问题。",
   "changelog": [
-    "对话与工作模型分离：新增内置对话模型（两路 DeepSeek flash 自动轮换、固定 low 思考并显示过程、用户不可改），工作模型保持原均衡",
-    "基层提示词更新为交接文档最新版",
-    "新用户 10 万积分改为限时 7 天，注册新增礼物开启动画「开心领取」",
-    "积分按 1 token = 1.7 积分实时扣费；所有积分变动写入明细；每日签到 5000 次日 04:00 清零",
-    "换号注销旧账号时继承原积分（不再发 10 万），确认时明确告知；新增邀请码体系（满 24h 可参与、6 位码、一次性、50k/200）",
-    "老版本未更新时均衡模型提示「当前版本低 请更新后再试」；积分图标分组多样化；新增邀请活动公告位",
-    "安装包：arm64-v8a，58.4 MB（61,249,971 字节），SHA-256 7f8df01718896ba77ffc74b9c6cd9bb2e80353ef5a4f15ac0daae3311fa1b6ec"
+    "充值四档价格调整为 ¥7.99 / ¥12.99 / ¥35.99 / ¥70.99，套餐保留流光粒子动画，页面标注充值的积分无时间限制",
+    "新增「积分明细」：总余额 / 总消耗 / 充值余额 / 本月 / 本周 / 今日消耗，以及限时积分清零时间与剩余",
+    "会话列表底部提示简化为一个轻量向下箭头（半显示会话仍保留提醒作用）",
+    "修复工作模式权限确认弹窗卡顿：不再对无需拖拽的弹窗做逐帧 setState 全树重建",
+    "同设备换号时完整继承积分 / 邀请码 / 签到 / 限时状态，防止注销老号后注册新号重复参加活动",
+    "安装包：arm64-v8a，58.4 MB（61,249,967 字节），SHA-256 f505f0f8a2cd80bc0508fefcf74e5d5486d5f3936acb0851b53906f7bb25b7ca"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.9.0-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.9.1-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.9.0-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.9.0-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.9.1-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.9.1-arm64.apk"
   ],
-  "md5": "304ff55ab394a2eeeb459c18e2620b07",
-  "sha256": "7f8df01718896ba77ffc74b9c6cd9bb2e80353ef5a4f15ac0daae3311fa1b6ec",
-  "size": 61249971,
+  "md5": "8d731981e41dd27ed7fd53065443a7db",
+  "sha256": "f505f0f8a2cd80bc0508fefcf74e5d5486d5f3936acb0851b53906f7bb25b7ca",
+  "size": 61249967,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
