@@ -2,27 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.8.0",
-  "build": 380000,
+  "version": "3.8.1",
+  "build": 380100,
   "minSdk": 26,
-  "date": "2026-12-03",
-  "notes": "v3.8.0：本次更新修复了一些已知问题。",
+  "date": "2026-12-04",
+  "notes": "v3.8.1：本次更新修复了一些已知问题。",
   "changelog": [
-    "工作模式新增命令执行工具（run_command）：「始终允许」档位免确认，其它档位必须用户确认；高危命令额外白名单保护",
-    "每轮对话/工作开始前注入整轮会话完整上下文，防止切换模型或长会话「失忆」",
-    "鸣谢名单按贡献分类展示（宣传协助 / 鼓励支持），新增 可可西里、眼涙，共 10 位",
-    "均衡模型版本门控：低于最低版本的客户端使用时直接提示「请更新最新版本 才能正常使用」",
-    "角色设定输入 UI 改版：卡片式分组、图标标题、字段说明，更清晰美观",
-    "安装包：arm64-v8a，54.6 MB（57,222,147 字节），SHA-256 e04b987a2c343674ef49538f5afe4119da6b33cb679b9f19b0eaffa82bf3af2b"
+    "角色模式会话同样支持切换模型：输入框下方同时显示模型胶囊与粉色「角色模式」入口",
+    "真机自检通道重构：均衡连通检查支持候选模型自动轮换（429 限流时切下一个），自检结果写入更稳定",
+    "修复自检代码的作用域问题，保证 18 项检查全部可执行",
+    "安装包：arm64-v8a，54.6 MB（57,222,143 字节），SHA-256 103d8278711590c0d1c4ad4cb34a0629f6c8c8f147df96d5a5ae71238cf7b024"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.8.0-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.8.1-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.8.0-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.8.0-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.8.1-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.8.1-arm64.apk"
   ],
-  "md5": "395de8ae5b98bc6c5aa84556e2447e92",
-  "sha256": "ee4259a65d0d20c0112ed36d8cc9815b2196ba375d8e88b57f272d538e863109",
-  "size": 57222147,
+  "md5": "8b9de02fdeaaade0e9842ff3192e5acf",
+  "sha256": "103d8278711590c0d1c4ad4cb34a0629f6c8c8f147df96d5a5ae71238cf7b024",
+  "size": 57222143,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
