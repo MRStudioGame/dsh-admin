@@ -2,25 +2,28 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.8.1",
-  "build": 380100,
+  "version": "3.9.0",
+  "build": 390000,
   "minSdk": 26,
   "date": "2026-12-04",
-  "notes": "v3.8.1：本次更新修复了一些已知问题。",
+  "notes": "v3.9.0：本次更新修复了一些已知问题。",
   "changelog": [
-    "角色模式会话同样支持切换模型：输入框下方同时显示模型胶囊与粉色「角色模式」入口",
-    "真机自检通道重构：均衡连通检查支持候选模型自动轮换（429 限流时切下一个），自检结果写入更稳定",
-    "修复自检代码的作用域问题，保证 18 项检查全部可执行",
-    "安装包：arm64-v8a，54.6 MB（57,222,143 字节），SHA-256 103d8278711590c0d1c4ad4cb34a0629f6c8c8f147df96d5a5ae71238cf7b024"
+    "对话与工作模型分离：新增内置对话模型（两路 DeepSeek flash 自动轮换、固定 low 思考并显示过程、用户不可改），工作模型保持原均衡",
+    "基层提示词更新为交接文档最新版",
+    "新用户 10 万积分改为限时 7 天，注册新增礼物开启动画「开心领取」",
+    "积分按 1 token = 1.7 积分实时扣费；所有积分变动写入明细；每日签到 5000 次日 04:00 清零",
+    "换号注销旧账号时继承原积分（不再发 10 万），确认时明确告知；新增邀请码体系（满 24h 可参与、6 位码、一次性、50k/200）",
+    "老版本未更新时均衡模型提示「当前版本低 请更新后再试」；积分图标分组多样化；新增邀请活动公告位",
+    "安装包：arm64-v8a，58.4 MB（61,249,971 字节），SHA-256 7f8df01718896ba77ffc74b9c6cd9bb2e80353ef5a4f15ac0daae3311fa1b6ec"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.8.1-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.9.0-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.8.1-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.8.1-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.9.0-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.9.0-arm64.apk"
   ],
-  "md5": "8b9de02fdeaaade0e9842ff3192e5acf",
-  "sha256": "103d8278711590c0d1c4ad4cb34a0629f6c8c8f147df96d5a5ae71238cf7b024",
-  "size": 57222143,
+  "md5": "304ff55ab394a2eeeb459c18e2620b07",
+  "sha256": "7f8df01718896ba77ffc74b9c6cd9bb2e80353ef5a4f15ac0daae3311fa1b6ec",
+  "size": 61249971,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
