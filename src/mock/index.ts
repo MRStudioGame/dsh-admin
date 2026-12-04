@@ -7,6 +7,7 @@
 // 所有业务数据统一落在 localStorage（v2 版本化 key），刷新不丢失、可审计、可清空。
 
 import { putStoreFile, putUserFile, hasGitHubToken } from './ghStore'
+import { fetchAccountEvents, mergeAccountEvents } from './accountSync'
 
 import type {
   AdminUser,
@@ -101,6 +102,28 @@ const defaultConfig: SystemConfig = {
   allowRemoteLogout: true,
 }
 let systemConfig: SystemConfig = loadObject<SystemConfig>('config', defaultConfig)
+
+/**
+ * v3.8.2：从 ntfy 账号上行队列同步真实注册账号。
+ * 不用 token / 不等后端；队列里 type=account 的事件按 uid 覆盖合并。
+ */
+let _syncing: Promise<{ added: number; updated: number }> | null = null
+async function syncAccountsFromQueue(): Promise<{ added: number; updated: number }> {
+  if (_syncing) return _syncing
+  _syncing = (async () => {
+    const events = await fetchAccountEvents()
+    if (!events.length) return { added: 0, updated: 0 }
+    const merged = mergeAccountEvents(users, events)
+    if (merged.added || merged.updated) {
+      users = merged.users
+      saveRows('users', users)
+      audit('同步客户端账号', '账号上行队列',
+        '新增 ' + merged.added + ' / 更新 ' + merged.updated)
+    }
+    return { added: merged.added, updated: merged.updated }
+  })().finally(() => { _syncing = null })
+  return _syncing
+}
 
 /**
  * v3.7.25：把当前全量数据推到 GitHub data 分支。
@@ -296,6 +319,8 @@ export const mockApi = {
   // 用户账号（空库起步，支持真实账号写入）
   async users(query: Record<string, unknown>): Promise<PageResult<UserAccount>> {
     await sleep(300)
+    // v3.8.2：先看客户端上行队列，把新注册/登录的账号合并进来
+    await syncAccountsFromQueue()
     let list = [...users]
     if (query.username) list = list.filter((u) => u.username.includes(String(query.username)))
     if (query.status) list = list.filter((u) => u.status === query.status)
@@ -398,6 +423,12 @@ export const mockApi = {
     const total = list.length
     const start = (page - 1) * pageSize
     return { list: list.slice(start, start + pageSize), total, page, pageSize }
+  },
+
+  /** 手动/自动从 ntfy 队列同步客户端账号，返回新增与更新数。 */
+  async syncAccounts(): Promise<{ added: number; updated: number; total: number }> {
+    const r = await syncAccountsFromQueue()
+    return { ...r, total: users.length }
   },
 
   async getConfig(): Promise<SystemConfig> {

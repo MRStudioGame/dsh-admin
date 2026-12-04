@@ -40,6 +40,7 @@ export interface Api {
   onlineUsers(): Promise<OnlineUser[]>
   forceLogout(sessionId: string): Promise<boolean>
   users(query: Record<string, unknown>): Promise<PageResult<UserAccount>>
+  syncAccounts(): Promise<{ added: number; updated: number; total: number }>
   freezeUser(id: string, freeze: boolean): Promise<boolean>
   resetPassword(id: string): Promise<{ newPassword: string }>
   setUserPoints(id: string, points: number): Promise<{ points: number }>
@@ -88,6 +89,7 @@ const realImpl: Api = {
   onlineUsers: () => http.get('/dashboard/online'),
   forceLogout: (sessionId) => http.post(`/dashboard/online/${sessionId}/logout`),
   users: (q) => http.get('/users', { params: q }),
+  syncAccounts: () => http.post('/users/sync'),
   freezeUser: (id, freeze) => http.post(`/users/${id}/freeze`, { freeze }),
   resetPassword: (id) => http.post(`/users/${id}/reset-password`),
   setUserPoints: (id, points) => http.put(`/users/${id}/points`, { points }),

@@ -20,6 +20,20 @@ const query = reactive({
 
 const regions = ['广东·深圳', '北京', '上海', '浙江·杭州', '四川·成都', '湖北·武汉', '江苏·南京', '海外']
 
+const syncing = ref(false)
+async function syncAccounts() {
+  syncing.value = true
+  try {
+    const r = await api.syncAccounts()
+    ElMessage.success(`同步完成：新增 ${r.added}，更新 ${r.updated}，当前共 ${r.total} 个账号`)
+    await load()
+  } catch (e) {
+    ElMessage.error('同步失败：' + (e as any)?.message || '请稍后重试')
+  } finally {
+    syncing.value = false
+  }
+}
+
 async function load() {
   loading.value = true
   try {
@@ -125,6 +139,7 @@ onMounted(load)
         <el-button type="primary" @click="search">查询</el-button>
         <el-button @click="reset">重置</el-button>
         <div class="spacer" />
+        <el-button type="success" plain :loading="syncing" @click="syncAccounts">同步客户端账号</el-button>
         <el-button v-perm="'user:batch'" type="danger" plain @click="batchFreeze">批量冻结</el-button>
         <el-button v-perm="'user:export'" @click="exportCsvFile">导出</el-button>
       </div>
