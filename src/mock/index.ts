@@ -337,7 +337,18 @@ export const mockApi = {
     const u = users.find((x) => x.id === id)
     if (u) u.status = freeze ? 'frozen' : 'active'
     saveRows('users', users)
-    audit(freeze ? '冻结账号' : '解封账号', u?.username || id)
+    if (u) {
+      const okCloud = await putUserFile(u.id, {
+        uid: u.id,
+        username: u.username,
+        points: u.points,
+        pointsAt: new Date().toISOString(),
+        frozen: freeze,
+        updatedAt: new Date().toISOString(),
+      })
+      audit(freeze ? '冻结账号' : '解封账号', u.username,
+        okCloud ? '已同步云端' : '仅本地，未配置 GitHub token')
+    }
     return true
   },
 
@@ -355,8 +366,18 @@ export const mockApi = {
     const before = u.points || 0
     u.points = next
     saveRows('users', users)
-    audit('调整积分', u.username, `${before} → ${next}`)
-    return { points: next }
+    // v3.8.2：写进 GitHub data/users/<uid>.json，客户端 adoptRemotePoints 才能读到。
+    // 没有 token 时 putUserFile 返回 false（本地仍生效），UI 会提示。
+    const okCloud = await putUserFile(u.id, {
+      uid: u.id,
+      username: u.username,
+      points: next,
+      pointsAt: new Date().toISOString(),
+      frozen: u.status === 'frozen',
+      updatedAt: new Date().toISOString(),
+    })
+    audit('调整积分', u.username, `${before} → ${next}${okCloud ? '（已同步云端）' : '（仅本地，未配置 GitHub token）'}`)
+    return { points: next, cloudSynced: okCloud }
   },
 
   async batchFreeze(ids: string[], freeze: boolean) {

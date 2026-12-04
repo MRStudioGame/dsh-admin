@@ -89,7 +89,11 @@ async function adjustPoints(row: UserAccount) {
     ? Number(row.points ?? 0) + Number(raw)
     : Number(raw)
   const r = await api.setUserPoints(row.id, next)
-  ElMessage.success(`已调整为 ${r.points} 积分`)
+  const cloud = (r as any).cloudSynced
+  ElMessage.success(
+    `已调整为 ${r.points} 积分` +
+    (cloud ? '（已同步到客户端）' : '（仅本地：请到「系统配置 → GitHub 数据面」填写 token 后才会同步到客户端）')
+  )
   load()
 }
 
