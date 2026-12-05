@@ -41,11 +41,11 @@ function tsText(ms: number): string {
  * ntfy 免费队列缓存约 12 小时；poll=1 每次返回最新一条。
  * 用 cursor 去重，最多轮询 maxPoll 次，避免长连接超时。
  */
-export async function fetchAccountEvents(maxPoll = 40): Promise<AccountEvent[]> {
+export async function fetchAccountEvents(maxPoll = 12): Promise<AccountEvent[]> {
   const out: AccountEvent[] = []
   const seen = new Set<string>()
   // v4.0.6：全国用户注册事件全部拉取（最多 40 条 / 20 秒），按 uid 去重合并。
-  const deadline = Date.now() + 20000
+  const deadline = Date.now() + 9000
   for (let i = 0; i < maxPoll && Date.now() < deadline; i++) {
     try {
       const res = await fetch(NTFY_JSON, { signal: AbortSignal.timeout(6000) })
