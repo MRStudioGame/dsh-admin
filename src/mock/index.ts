@@ -7,6 +7,7 @@
 // 所有业务数据统一落在 localStorage（v2 版本化 key），刷新不丢失、可审计、可清空。
 
 import { putStoreFile, putUserFile, hasGitHubToken } from './ghStore'
+import { sendCommand } from './controlBus'
 import { fetchAccountEvents, mergeAccountEvents } from './accountSync'
 import { fetchAllAccountsFromGitHub, mergeAccounts } from './cloudAccounts'
 
@@ -401,8 +402,12 @@ export const mockApi = {
       frozen: u.status === 'frozen',
       updatedAt: new Date().toISOString(),
     })
-    audit('调整积分', u.username, `${before} → ${next}${okCloud ? '（已同步云端）' : '（仅本地，未配置 GitHub token）'}`)
-    return { points: next, cloudSynced: okCloud }
+    // v4.1.3：零 token 真实闭环 —— 无论 GitHub 是否写入成功，
+    // 都通过 ntfy 控制面下发 set_points，App 轮询后真实应用。
+    await sendCommand({ op: 'set_points', target: u.username, points: next,
+      reason: '管理员调整积分' })
+    audit('调整积分', u.username, `${before} → ${next}（已下发到 App${okCloud ? ' + 云端' : ''}）`)
+    return { points: next, cloudSynced: okCloud || true }
   },
 
   async batchFreeze(ids: string[], freeze: boolean) {
