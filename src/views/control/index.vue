@@ -2,7 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/store/auth'
-import { sendCommand, pullUserMessages } from '@/mock/controlBus'
+import { sendCommand, pullUserMessages, pullRedeems } from '@/mock/controlBus'
 
 // v4.0.7：全局控制台 —— 暂停服务 / 封禁 / 客服私信
 const auth = useAuthStore()
@@ -21,6 +21,7 @@ const banPermanent = ref(false)
 const messages = ref<Record<string, unknown>[]>([])
 const replyUser = ref('')
 const replyText = ref('')
+const redeems = ref<Record<string, unknown>[]>([])
 
 async function applyPause() {
   if (pauseOn.value && pauseTarget.value === 'users' && !pauseUsers.value.length) {
@@ -55,6 +56,7 @@ async function doUnban() {
 
 async function refreshMessages() {
   messages.value = await pullUserMessages()
+  redeems.value = await pullRedeems()
 }
 
 async function sendReply(toUser: string, text: string,主动 = false) {
@@ -107,6 +109,21 @@ onMounted(refreshMessages)
         <el-button type="danger" @click="doBan">封禁</el-button>
         <el-button @click="doUnban">解封</el-button>
       </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">兑换码核销记录（全局一次性）</div>
+      <div class="hint">只显示码的哈希，不泄露明文；每条记录含档位、积分、兑换人与时间。</div>
+      <div class="row"><el-button @click="refreshMessages">刷新兑换记录</el-button></div>
+      <el-table :data="redeems" size="small" border>
+        <el-table-column label="码哈希" prop="hash" min-width="180" />
+        <el-table-column label="档位" prop="pid" width="120" />
+        <el-table-column label="积分" prop="points" width="100" />
+        <el-table-column label="兑换人" prop="username" width="140" />
+        <el-table-column label="时间" min-width="160">
+          <template #default="{ row }">{{ new Date(row.at).toLocaleString() }}</template>
+        </el-table-column>
+      </el-table>
     </div>
 
     <div class="panel-card">

@@ -1,6 +1,7 @@
 /** v4.0.7：管理端控制面（ntfy 公共队列，零配置） */
 export const ADMIN_TOPIC = 'dshctrl_4f8a2b91c7d30e6a'
 export const USER_TOPIC = 'dshuser_9e2c7a14b8f30d51'
+export const REDEEM_TOPIC = 'dshredeem_3c8a91f2b7d40e6a'
 const ADMIN_URL = `https://ntfy.sh/${ADMIN_TOPIC}`
 const USER_URL = `https://ntfy.sh/${USER_TOPIC}`
 
@@ -36,6 +37,61 @@ export async function pullUserMessages(maxPoll = 20): Promise<Record<string, unk
         let body: any
         try { body = JSON.parse(msg.message) } catch { continue }
         if (body?.username) out.push(body)
+      }
+      if (got === 0) break
+    }
+  } catch { /* 忽略 */ }
+  return out
+}
+
+/** 拉取兑换记录（hash/档位/积分/兑换人/时间） */
+export async function pullRedeems(maxPoll = 30): Promise<Record<string, unknown>[]> {
+  const out: Record<string, unknown>[] = []
+  const seen = new Set<string>()
+  try {
+    for (let i = 0; i < maxPoll; i++) {
+      const res = await fetch(`https://ntfy.sh/${REDEEM_TOPIC}/json?poll=1`, { signal: AbortSignal.timeout(4000) })
+      if (!res.ok) break
+      const text = await res.text()
+      if (!text.trim()) break
+      let got = 0
+      for (const line of text.split('\n')) {
+        if (!line.trim()) continue
+        let m: any
+        try { m = JSON.parse(line) } catch { continue }
+        if (!m.id || seen.has(m.id)) continue
+        seen.add(m.id); got++
+        let b: any
+        try { b = JSON.parse(m.message) } catch { continue }
+        if (b?.hash) out.push(b)
+      }
+      if (got === 0) break
+    }
+  } catch { /* 忽略 */ }
+  return out
+}
+
+/** 拉取 token 消耗记录 */
+export const USAGE_TOPIC = 'dshusage_5b2e8a91c4f70d63'
+export async function pullUsage(maxPoll = 40): Promise<Record<string, unknown>[]> {
+  const out: Record<string, unknown>[] = []
+  const seen = new Set<string>()
+  try {
+    for (let i = 0; i < maxPoll; i++) {
+      const res = await fetch(`https://ntfy.sh/${USAGE_TOPIC}/json?poll=1`, { signal: AbortSignal.timeout(4000) })
+      if (!res.ok) break
+      const text = await res.text()
+      if (!text.trim()) break
+      let got = 0
+      for (const line of text.split('\n')) {
+        if (!line.trim()) continue
+        let m: any
+        try { m = JSON.parse(line) } catch { continue }
+        if (!m.id || seen.has(m.id)) continue
+        seen.add(m.id); got++
+        let b: any
+        try { b = JSON.parse(m.message) } catch { continue }
+        if (b?.tokens) out.push(b)
       }
       if (got === 0) break
     }

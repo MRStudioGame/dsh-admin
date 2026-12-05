@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, computed, nextTick } from 'vue'
+import { pullUsage } from '@/mock/controlBus'
 import * as echarts from 'echarts'
 import { ElMessage } from 'element-plus'
 import { api } from '@/api'
@@ -204,7 +205,7 @@ function renderCharts() {
 // ── 实时订阅 ──
 let unsubs: (() => void)[] = []
 
-onMounted(async () => {
+onMounted(async () => { usage.value = await pullUsage(); loadDashboard(); }) || onMounted(async () => {
   await loadDashboard()
   // 启动模拟推送（真实后端时由 WebSocket 客户端替代）
   startRealtime()
@@ -271,6 +272,17 @@ function exportKpiCsv() {
 function trendClass(t: number) {
   return t >= 0 ? 'up' : 'down'
 }
+const usageOpen = ref(false)
+const usage = ref<Record<string, unknown>[]>([])
+const totalTokens = computed(() => usage.value.reduce((n, u) => n + Number(u.tokens || 0), 0))
+const usageByDay = computed(() => {
+  const m = new Map<string, number>()
+  for (const u of usage.value) {
+    const d = new Date(Number(u.at)).toLocaleDateString('zh-CN', { month: 'numeric', day: 'numeric' })
+    m.set(d, (m.get(d) || 0) + Number(u.tokens || 0))
+  }
+  return [...m.entries()].sort((a, b) => b[0].localeCompare(a[0]))
+})
 </script>
 
 <template>
