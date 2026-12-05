@@ -2,27 +2,26 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.9.1",
-  "build": 390100,
+  "version": "4.0.0",
+  "build": 400000,
   "minSdk": 26,
   "date": "2026-12-05",
-  "notes": "v3.9.1：本次更新修复了一些已知问题。",
+  "notes": "v4.0.0：本次更新修复了一些已知问题。",
   "changelog": [
-    "充值四档价格调整为 ¥7.99 / ¥12.99 / ¥35.99 / ¥70.99，套餐保留流光粒子动画，页面标注充值的积分无时间限制",
-    "新增「积分明细」：总余额 / 总消耗 / 充值余额 / 本月 / 本周 / 今日消耗，以及限时积分清零时间与剩余",
-    "会话列表底部提示简化为一个轻量向下箭头（半显示会话仍保留提醒作用）",
-    "修复工作模式权限确认弹窗卡顿：不再对无需拖拽的弹窗做逐帧 setState 全树重建",
-    "同设备换号时完整继承积分 / 邀请码 / 签到 / 限时状态，防止注销老号后注册新号重复参加活动",
-    "安装包：arm64-v8a，58.4 MB（61,249,967 字节），SHA-256 f505f0f8a2cd80bc0508fefcf74e5d5486d5f3936acb0851b53906f7bb25b7ca"
+    "每日签到全新阶梯：首发周 10 万（工作日 1 万 / 周末 2.5 万）、第二周 8 万（8 千 / 2 万）、第三周起 7 万（按星期固定循环）",
+    "签到积分当天 24:00 清零、绝不累积到第二天、漏签不补；连续签到 6 天周六额外弹窗祝贺",
+    "签到页新增周末狂欢高亮、阶段标签、强制提示语与高级领取动画（粒子爆散 + 数字放大）",
+    "「每日签到」与「邀请好友领积分」两个活动统一放入原有的活动入口；积分组每个入口都有独立 SVG 图标",
+    "安装包：arm64-v8a，58.4 MB（61,249,963 字节），SHA-256 d5b78c97ad023a84f0b5e4a7bc79cfc7e1616add62084a0989ba897c9460702d"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.9.1-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.0.0-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.9.1-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.9.1-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.0-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.0-arm64.apk"
   ],
-  "md5": "8d731981e41dd27ed7fd53065443a7db",
-  "sha256": "f505f0f8a2cd80bc0508fefcf74e5d5486d5f3936acb0851b53906f7bb25b7ca",
-  "size": 61249967,
+  "md5": "2df5111ff24a7b412c1be34140f79033",
+  "sha256": "d5b78c97ad023a84f0b5e4a7bc79cfc7e1616add62084a0989ba897c9460702d",
+  "size": 61249963,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
