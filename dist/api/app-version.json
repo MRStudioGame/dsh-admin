@@ -2,26 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.0.8",
-  "build": 400800,
+  "version": "4.1.1",
+  "build": 410100,
   "minSdk": 26,
   "date": "2026-12-05",
-  "notes": "v4.0.8：本次更新修复了一些已知问题。",
+  "notes": "v4.1.1：修复均衡模型候选轮换在网络异常时的返回路径。",
   "changelog": [
-    "新增全局控制台：管理端可一键暂停所有服务（全体/个别用户），自定义公告标题与内容；封禁账号必填原因与解封日期；客服消息收发与主动私信",
-    "客户端：命中暂停服务/封禁时全屏拦截，封禁页显示原因、解封时间与申诉入口",
-    "签到阶梯按 2026-12-07 正式首发周起算，此前预热期每日 5000；签到从活动页移除，回归积分体系",
-    "富文本全面重构：行内代码不吞后续内容、HTML 内联样式真实生效、表格保留表头、加粗斜体删除线正确解析、代码块去冗余面板；5 项 Widget Test 全过",
-    "安装包：arm64-v8a，58.4 MB（61,184,427 字节）"
+    "修复均衡模型：候选轮换在网络异常时不再误判为成功，对话/工作模式恢复正常",
+    "均衡模型低版本拦截：云端有新版本时输入任何内容返回「请更新最新版」",
+    "消息气泡新增删除按钮，可从上下文移除单条记录",
+    "安装包：arm64-v8a，58.4 MB（61,191,159 字节）"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.0.8-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.1.1-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.8-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.8-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.1-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.1-arm64.apk"
   ],
-  "md5": "684b0c35e9615031ae583bfedf824719",
-  "sha256": "0267b404a9cbbdf50b06d79c8e0503fd2febddb559726a051aaee784951c78cc",
-  "size": 61184427,
+  "md5": "61529b0e0ea5be7f217c6f9ec79118cd",
+  "sha256": "f6cf1c91a5fb9bb16895739d43df742d7d8aa6478269796d6413a47771745ff9",
+  "size": 61191159,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
