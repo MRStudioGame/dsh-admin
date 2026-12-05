@@ -8,26 +8,18 @@ import { useAuthStore } from '@/store/auth'
 const router = useRouter()
 const route = useRoute()
 const auth = useAuthStore()
-
-const form = reactive({ username: 'admin', password: '201301' })
+const form = reactive({ username: 'admin', password: '' })
 const loading = ref(false)
 
 async function onLogin() {
-  if (!form.password) {
-    ElMessage.warning('请输入管理密码')
-    return
-  }
+  if (!form.password) { ElMessage.warning('请输入管理密码'); return }
   loading.value = true
   try {
     await auth.login(form.username, form.password)
     ElMessage.success('登录成功')
-    const redirect = (route.query.redirect as string) || '/dashboard'
-    router.push(redirect)
-  } catch {
-    // 错误已由 http 拦截器统一提示
-  } finally {
-    loading.value = false
-  }
+    router.push((route.query.redirect as string) || '/dashboard')
+  } catch { /* 统一拦截提示 */ }
+  finally { loading.value = false }
 }
 </script>
 
@@ -38,118 +30,33 @@ async function onLogin() {
         <span class="brand-mark">D</span>
         <div class="brand-text">
           <div class="brand-title">DSH Move</div>
-          <div class="brand-sub">移动端管理后台</div>
+          <div class="brand-sub">管理控制台 · MR Studio</div>
         </div>
       </div>
       <el-form @submit.prevent="onLogin">
         <el-form-item>
-          <el-input
-            v-model="form.password"
-            type="password"
-            placeholder="管理密码"
-            size="large"
-            :prefix-icon="Lock"
-            show-password
-            @keyup.enter="onLogin"
-          />
+          <el-input v-model="form.password" type="password" placeholder="管理密码"
+            size="large" :prefix-icon="Lock" show-password @keyup.enter="onLogin" />
         </el-form-item>
-        <el-button type="primary" size="large" class="login-btn" :loading="loading" @click="onLogin">
-          登 录
-        </el-button>
+        <el-button type="primary" size="large" class="login-btn"
+          :loading="loading" @click="onLogin">登 录</el-button>
       </el-form>
-      <div class="beta-entry"><a href="beta.html" target="_blank">下载测试版</a><span>仅管理员测试通道</span></div>
-      <div class="beta-entry"><a href="points.html" target="_blank">积分模块</a><span>预留界面，待接后端</span></div>
-      <div class="login-hint">
-        只需密码即可进入，账号与令牌不再暴露在登录页
-      </div>
+      <div class="login-hint">输入管理密码进入控制台</div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.login-page {
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #1f2430 0%, #2f54eb 100%);
-}
-
-.login-card {
-  width: 380px;
-  background: #fff;
-  border-radius: 12px;
-  padding: 40px 36px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 30px;
-}
-
-.brand-mark {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: var(--c-primary);
-  color: #fff;
-  font-size: 22px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.brand-title {
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.brand-sub {
-  font-size: 12px;
-  color: var(--c-text-3);
-}
-
-.login-btn {
-  width: 100%;
-  margin-top: 6px;
-}
-
-.beta-entry { margin-top: 16px; padding-top: 14px; border-top: 1px solid #eef0f4; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
-.beta-entry a { color: #2f54eb; font-weight: 700; text-decoration: none; }
-.beta-entry span { color: #98a2b3; }
-
-.login-hint {
-  margin-top: 20px;
-  font-size: 12px;
-  color: var(--c-text-3);
-  text-align: center;
-}
-
-/* 手机端：卡片不固定 380px，改成视口宽度 */
-@media (max-width: 820px), (pointer: coarse) and (max-width: 1200px) {
-  .login-page {
-    height: 100dvh;
-    padding: 16px;
-    align-items: center;
-  }
-
-  .login-card {
-    width: min(380px, 100%);
-    padding: 24px 18px;
-    border-radius: 14px;
-  }
-
-  .brand {
-    margin-bottom: 20px;
-  }
-
-  .login-hint {
-    margin-top: 14px;
-    line-height: 1.6;
-  }
-}
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center}
+.login-card{width:420px;max-width:92vw;background:linear-gradient(160deg,#141c2b,#0f1420);
+  border:1px solid #263244;border-radius:18px;padding:38px;
+  box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.brand{display:flex;align-items:center;gap:13px;margin-bottom:32px}
+.brand-mark{width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,#4f8cff,#7c3aed);color:#fff;font-size:23px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.brand-title{font-size:21px;font-weight:700;color:#f3f4f6}
+.brand-sub{font-size:12px;color:#6b7280;letter-spacing:.4px}
+.login-btn{width:100%;margin-top:6px}
+.login-hint{margin-top:22px;font-size:12px;color:#6b7280;text-align:center}
 </style>
