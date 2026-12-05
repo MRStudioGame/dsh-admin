@@ -205,7 +205,8 @@ function renderCharts() {
 // ── 实时订阅 ──
 let unsubs: (() => void)[] = []
 
-onMounted(async () => { usage.value = await pullUsage(); loadDashboard(); }) || onMounted(async () => {
+onMounted(async () => {
+  usage.value = await pullUsage()
   await loadDashboard()
   // 启动模拟推送（真实后端时由 WebSocket 客户端替代）
   startRealtime()
@@ -287,6 +288,17 @@ const usageByDay = computed(() => {
 
 <template>
   <div class="page dashboard">
+    <div class="panel-card" style="margin-bottom:16px;cursor:pointer" @click="usageOpen=!usageOpen">
+      <div class="panel-title">均衡模型 Token 总消耗 · 点击查看每日明细</div>
+      <div style="font-size:26px;font-weight:700;color:#4f8cff">{{ totalTokens.toLocaleString() }} token</div>
+      <div v-if="usageOpen" style="margin-top:12px">
+        <div v-for="(v,k) in usageByDay" :key="k" style="padding:4px 0;font-size:13px">{{ k }} 消耗 {{ Number(v).toLocaleString() }} token</div>
+      </div>
+    </div>
+    <div class="panel-card" style="margin-bottom:16px">
+      <div class="panel-title">内置 DS API 余额</div>
+      <div style="font-size:12px;color:#93a1b1">两路内置 Key 自动轮换，余额以 DeepSeek 官网控制台为准。</div>
+    </div>
     <!-- 时间维度筛选 -->
     <div class="toolbar">
       <el-radio-group v-model="timeRange" size="small">
