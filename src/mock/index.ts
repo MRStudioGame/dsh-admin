@@ -338,8 +338,11 @@ export const mockApi = {
         saveRows('users', users)
       }
     } catch { /* 忽略网络异常，仍返回本地已有数据 */ }
-    // ntfy 队列异步补充，不 await
-    void syncAccountsFromQueue()
+    // v4.0.6：await ntfy 队列（带总超时），确保全国各地注册账号都合并进来
+    await Promise.race([
+      syncAccountsFromQueue(),
+      new Promise<void>((r) => setTimeout(r, 9000)),
+    ])
     let list = [...users]
     if (query.username) list = list.filter((u) => u.username.includes(String(query.username)))
     if (query.status) list = list.filter((u) => u.status === query.status)
