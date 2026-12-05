@@ -329,8 +329,17 @@ export const mockApi = {
   // 用户账号（空库起步，支持真实账号写入）
   async users(query: Record<string, unknown>): Promise<PageResult<UserAccount>> {
     await sleep(300)
-    // v3.8.2：先看客户端上行队列，把新注册/登录的账号合并进来
+    // v4.0.3：先看客户端上行队列，把新注册/登录的账号合并进来
     await syncAccountsFromQueue()
+    // 再直接读 GitHub data/users 全量档案，确保「一个用户都看不见」不再发生
+    try {
+      const cloud = await fetchAllAccountsFromGitHub()
+      if (cloud.length) {
+        const m = mergeAccounts(users, cloud)
+        users = m.users
+        saveRows('users', users)
+      }
+    } catch { /* 忽略网络异常，仍返回本地已有数据 */ }
     let list = [...users]
     if (query.username) list = list.filter((u) => u.username.includes(String(query.username)))
     if (query.status) list = list.filter((u) => u.status === query.status)
