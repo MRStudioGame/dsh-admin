@@ -2,28 +2,26 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.0.1",
-  "build": 400100,
+  "version": "4.0.3",
+  "build": 400300,
   "minSdk": 26,
   "date": "2026-12-05",
-  "notes": "v4.0.1：本次更新修复了一些已知问题。",
+  "notes": "v4.0.3：本次更新修复了一些已知问题。",
   "changelog": [
-    "新增网页端（官网首页「网页端」按钮，ios/android 都能使用）：仅对话，工作模式点击弹窗提示下载 App",
-    "网页端与 App 可通过同一个 GitHub token 双向同步账号 / 积分 / 签到 / 邀请 / 会话",
-    "均衡统一为单一模型：对话自动用内置 DS 双 key，工作自动用 workbuddy 多模型，同一基层提示词",
-    "使用均衡模型按 1 token = 1.7 积分扣费；积分不足时提示且禁止使用",
-    "修复启动白屏：启动页淡出不再归零，并显示「正在准备，请稍候…」与进度条",
-    "富文本：代码块头部去冗余字样、流式半闭合容错；HTML 内联样式渲染器就位",
-    "安装包：arm64-v8a，58.4 MB（61,249,963 字节），SHA-256 39638b3da012937867be1bea1bf75d4363f3ab83bec7a27f5d3401a4e6f63c88"
+    "活动页恢复为两个活动：每日签到 + 邀请好友领积分（原宣传视频活动保留）",
+    "基层提示词与执行框架更新为交接文档最新版（最高优先级行动准则）",
+    "App↔网页端云同步：按用户名双写双读 data/users/<用户名>.json，填同一个 GitHub token 即双向同步",
+    "管理端修复：用户页真实显示所有账号（ntfy 队列 + GitHub data/users），新老账号均可管理",
+    "安装包：arm64-v8a，58.5 MB（61,315,499 字节），SHA-256 82962ad1729b5d50fa090a884a9447627821c732c4215f9611c2a04ff058a014"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.0.1-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.0.3-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.1-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.1-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.3-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.3-arm64.apk"
   ],
-  "md5": "5e5d1e7bbfab170e2073096916694a7e",
-  "sha256": "39638b3da012937867be1bea1bf75d4363f3ab83bec7a27f5d3401a4e6f63c88",
-  "size": 61249963,
+  "md5": "150c5324d664a120353ec2fe60a0fb28",
+  "sha256": "82962ad1729b5d50fa090a884a9447627821c732c4215f9611c2a04ff058a014",
+  "size": 61315499,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
