@@ -22,6 +22,7 @@ const menus = [
   { key: 'plugins', title: '插件全生命周期', icon: Box, path: '/plugins', group: '产品' },
   { key: 'plugins-apply', title: '插件申请管理', icon: Files, path: '/plugins/apply', group: '产品' },
   { key: 'releases', title: '客户端版本发布', icon: Upload, path: '/releases', group: '产品' },
+  { key: 'control', title: '全局控制台', icon: Lock, path: '/control', group: '系统' },
   { key: 'settings', title: '系统全局配置', icon: Setting, path: '/settings', group: '系统' },
 ]
 

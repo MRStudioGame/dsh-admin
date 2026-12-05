@@ -68,6 +68,12 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/views/settings/index.vue'),
         meta: { title: '系统全局配置', menu: 'settings', roles: ['super', 'operator'] },
       },
+      {
+        path: 'control',
+        name: 'control',
+        component: () => import('@/views/control/index.vue'),
+        meta: { title: '全局控制台', menu: 'control', roles: ['super', 'operator'] },
+      },
     ],
   },
   { path: '/:pathMatch(.*)*', redirect: '/dashboard' },

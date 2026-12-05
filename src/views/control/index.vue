@@ -1,0 +1,134 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { useAuthStore } from '@/store/auth'
+import { sendCommand, pullUserMessages } from '@/mock/controlBus'
+
+// v4.0.7：全局控制台 —— 暂停服务 / 封禁 / 客服私信
+const auth = useAuthStore()
+const pauseOn = ref(false)
+const pauseTitle = ref('服务器出现问题请稍后再试')
+const pauseBody = ref('正在检修')
+const pauseTarget = ref('all')
+const pauseUsers = ref<string[]>([])
+const allUsers = ref<string[]>([])
+
+const banUser = ref('')
+const banReason = ref('')
+const banUntil = ref('')
+const banPermanent = ref(false)
+
+const messages = ref<Record<string, unknown>[]>([])
+const replyUser = ref('')
+const replyText = ref('')
+
+async function applyPause() {
+  if (pauseOn.value && pauseTarget.value === 'users' && !pauseUsers.value.length) {
+    ElMessage.warning('请至少勾选一个用户'); return
+  }
+  const ok = await sendCommand({
+    op: pauseOn.value ? 'pause' : 'unpause',
+    target: pauseOn.value ? pauseTarget.value : 'all',
+    targets: pauseUsers.value,
+    title: pauseTitle.value,
+    body: pauseBody.value,
+  })
+  ElMessage[ok ? 'success' : 'error'](ok ? (pauseOn.value ? '暂停服务已开启' : '暂停服务已关闭') : '下发失败')
+}
+
+async function doBan() {
+  if (!banUser.value || !banReason.value.trim() || (!banPermanent.value && !banUntil.value)) {
+    ElMessage.warning('请填写用户、封禁原因与解封日期（或勾选永久封禁）'); return
+  }
+  const ok = await sendCommand({
+    op: 'ban', target: banUser.value, reason: banReason.value.trim(),
+    until: banPermanent.value ? '永久封禁' : banUntil.value,
+  })
+  ElMessage[ok ? 'success' : 'error'](ok ? '封禁已生效' : '下发失败')
+}
+
+async function doUnban() {
+  if (!banUser.value) { ElMessage.warning('请填写用户名'); return }
+  const ok = await sendCommand({ op: 'unban', target: banUser.value })
+  ElMessage[ok ? 'success' : 'error'](ok ? '已解封' : '下发失败')
+}
+
+async function refreshMessages() {
+  messages.value = await pullUserMessages()
+}
+
+async function sendReply(toUser: string, text: string,主动 = false) {
+  const ok = await sendCommand({
+    op: 主动 ? 'support_send' : 'support_reply', target: toUser, text,
+  })
+  ElMessage[ok ? 'success' : 'error'](ok ? '已发送' : '发送失败')
+}
+
+async function quickReply() {
+  if (!replyUser.value || !replyText.value.trim()) { ElMessage.warning('请填写用户与内容'); return }
+  await sendReply(replyUser.value, replyText.value.trim(), true)
+  replyText.value = ''
+}
+
+onMounted(refreshMessages)
+</script>
+
+<template>
+  <div class="page">
+    <div class="panel-card">
+      <div class="panel-title">暂停服务（一键开关）</div>
+      <div class="row">
+        <el-switch v-model="pauseOn" active-text="开启暂停" inactive-text="正常运行" />
+        <el-select v-model="pauseTarget" style="width:150px">
+          <el-option label="全体用户" value="all" />
+          <el-option label="指定用户" value="users" />
+        </el-select>
+      </div>
+      <div v-if="pauseTarget === 'users'" class="box">
+        <el-checkbox-group v-model="pauseUsers">
+          <el-checkbox v-for="u in allUsers" :key="u" :value="u">{{ u }}</el-checkbox>
+        </el-checkbox-group>
+      </div>
+      <div class="row"><el-input v-model="pauseTitle" placeholder="公告标题" /></div>
+      <div class="row"><el-input v-model="pauseBody" placeholder="公告内容" /></div>
+      <div class="row"><el-button type="primary" @click="applyPause">应用</el-button></div>
+      <div class="hint">开启后：所有命中用户打开 App / 网页端将全屏显示公告，无法使用任何功能。</div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">封禁 / 解封账号</div>
+      <div class="row"><el-input v-model="banUser" placeholder="用户名" /></div>
+      <div class="row"><el-input v-model="banReason" placeholder="封禁原因（必填）" /></div>
+      <div class="row">
+        <el-checkbox v-model="banPermanent">永久封禁</el-checkbox>
+        <el-date-picker v-if="!banPermanent" v-model="banUntil" type="datetime" placeholder="解封日期" />
+      </div>
+      <div class="row">
+        <el-button type="danger" @click="doBan">封禁</el-button>
+        <el-button @click="doUnban">解封</el-button>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">客服消息</div>
+      <div class="row"><el-button @click="refreshMessages">刷新用户消息</el-button></div>
+      <div v-for="(m, i) in messages" :key="i" class="box">
+        <div><b>{{ m.username }}</b>：{{ m.text }}</div>
+        <div class="row">
+          <el-input v-model="replyText" placeholder="回复内容" />
+          <el-button type="primary" @click="sendReply(String(m.username), replyText)">回复</el-button>
+        </div>
+      </div>
+      <div class="panel-title" style="margin-top:16px">主动私信</div>
+      <div class="row"><el-input v-model="replyUser" placeholder="用户名" /></div>
+      <div class="row"><el-input v-model="replyText" placeholder="私信内容" /></div>
+      <div class="row"><el-button type="primary" @click="quickReply">发送私信</el-button></div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.row{display:flex;gap:10px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.box{background:#0f1420;border:1px solid #1f2937;border-radius:10px;padding:12px;margin:10px 0}
+.hint{font-size:11px;color:#6b7280;margin-top:10px}
+</style>
