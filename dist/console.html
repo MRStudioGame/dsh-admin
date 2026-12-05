@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DSH 控制台 · GitHub 数据版</title>
+<style>
+:root{--bg:#0b0e14;--panel:#141a24;--panel2:#1a222e;--line:#26313f;--txt:#e8eff7;--dim:#8fa0b6;
+--brand:#7c6cff;--brand2:#33d6b4;--ok:#33d6b4;--danger:#ff6b6b;--warn:#ffb020}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.hide{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:18px}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{width:100%;max-width:460px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:26px}
+.login-card h1{font-size:21px;margin:0 0 6px}
+.login-card p{color:var(--dim);font-size:13px;margin:0 0 16px}
+label{display:block;font-size:13px;color:var(--dim);margin:14px 0 6px}
+input,textarea,select{width:100%;background:#0f151d;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--brand)}
+textarea{resize:vertical;min-height:110px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--brand);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.danger{background:var(--danger)}
+.btn.ok{background:var(--ok);color:#04201a}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header{position:sticky;top:0;z-index:20;background:rgba(11,14,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-in{max-width:1240px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.04em}
+.logo span{color:var(--brand2)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+nav button.on{color:#fff;border-color:rgba(124,108,255,.7);background:rgba(124,108,255,.18)}
+.spacer{flex:1}
+.who{font-size:12px;color:var(--dim);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi{font-size:30px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi small{font-size:13px;font-weight:500;color:var(--dim);margin-left:4px}
+.lab{color:var(--dim);font-size:13px;margin-top:2px}
+h2{font-size:18px;margin:24px 0 10px}
+h3{font-size:15px;margin:0 0 10px;color:#cdd9e8}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:12px;background:var(--panel);position:sticky;top:0}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.pill.ok{color:#9df5e4;border-color:rgba(51,214,180,.45)}
+.pill.ban{color:#ffb3b3;border-color:rgba(255,107,107,.5)}
+.empty{color:var(--dim);font-size:13px;padding:18px 10px;text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1e2836;border:1px solid var(--line);color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(-4px)}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none}
+.mask.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(780px,100%);background:#111722;border-left:1px solid var(--line);z-index:50;transform:translateX(103%);transition:.22s;overflow:auto;padding:18px}
+.drawer.on{transform:none}
+.drawer-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.drawer-head h2{margin:0;flex:1;font-size:17px}
+.tabs{display:flex;gap:6px;margin:12px 0}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.tabs button.on{background:rgba(124,108,255,.18);color:#fff;border-color:rgba(124,108,255,.7)}
+.chat{background:#0e141c;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.chat b{font-size:12px;color:var(--dim);font-weight:600;display:block;margin-bottom:3px}
+.chat.user{border-left:3px solid var(--brand)}
+.chat.assistant{border-left:3px solid var(--brand2)}
+.plus{color:var(--ok);font-weight:700}
+.minus{color:var(--danger);font-weight:700}
+.bar{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#9fb0c5;word-break:break-all}
+.dayrow{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;margin-bottom:8px;font-size:12px;color:var(--dim)}
+/* 密码门 + 图表 */
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.gate-card{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.gate-card .lock{width:56px;height:56px;margin:0 auto 14px;border-radius:16px;background:rgba(124,108,255,.16);display:flex;align-items:center;justify-content:center;font-size:26px}
+.gate-card h1{font-size:19px;margin:0 0 6px}
+.gate-card p{color:var(--dim);font-size:13px;margin:0 0 18px}
+.gate-card input{width:100%;text-align:center;letter-spacing:6px;font-size:20px;font-weight:700}
+.gate-card .btn{width:100%;margin-top:14px;justify-content:center}
+.gate-err{color:#ffb3b3;font-size:12px;height:18px;margin-top:8px}
+.chart-wrap{background:#0e141c;border:1px solid var(--line);border-radius:14px;padding:10px}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin-top:10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.hbars{display:grid;gap:9px;margin-top:6px}
+.hbar{display:grid;grid-template-columns:64px 1fr 48px;gap:10px;align-items:center;font-size:12px;color:var(--dim)}
+.hbar .track{height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.hbar .track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7c6cff,#33d6b4)}
+@media(max-width:640px){.wrap{padding:12px}.grid4{gap:10px}.card{padding:14px;border-radius:14px}.kpi{font-size:23px}th,td{padding:8px}.desk-only{display:none}.drawer{padding:14px}.dayrow{grid-template-columns:70px 1fr 38px}.hbar{grid-template-columns:56px 1fr 34px}}
+</style>
+</head>
+<body>
+<section id="gate">
+  <div class="gate-card">
+    <div class="lock">🔒</div>
+    <h1>管理端登录</h1>
+    <p>请输入管理密码后进入控制台</p>
+    <input id="gatePwd" type="password" inputmode="numeric" maxlength="12" placeholder="••••••" autocomplete="off">
+    <div class="gate-err" id="gateErr"></div>
+    <button class="btn" id="btnGate">进入控制台</button>
+  </div>
+</section>
+
+<section id="login" class="hide">
+  <div class="login-card">
+    <h1>DSH 控制台 <span style="color:var(--brand2)">·</span> GitHub 数据版</h1>
+    <p>数据直接存在 GitHub 仓库里，不需要任何服务器。首次使用填一个 Fine-grained PAT（权限只需 Contents 读写，限定本仓库）。</p>
+    <label>数据仓库 (owner/repo)</label>
+    <input id="repo" value="MRStudioGame/dsh-admin" autocomplete="off">
+    <label>数据分支</label>
+    <input id="branch" value="data" autocomplete="off">
+    <label>GitHub Token（github_pat_… / ghp_…）</label>
+    <input id="pat" type="password" placeholder="github_pat_..." autocomplete="off">
+    <div class="row" style="margin-top:18px">
+      <button class="btn" id="btnLogin" style="flex:1">验证并进入</button>
+    </div>
+    <p style="margin-top:14px;font-size:12px;line-height:1.7">Token 只存在本机浏览器 localStorage，不上传任何服务器。<br>生成路径：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → 只勾选 Contents: Read and write。</p>
+  </div>
+</section>
+
+<div id="app" class="hide">
+<header>
+  <div class="head-in">
+    <div class="logo">DSH<span>·</span>控制台</div>
+    <nav id="nav">
+      <button data-tab="dash" class="on">概览</button>
+      <button data-tab="users">用户</button>
+      <button data-tab="ban">封禁</button>
+      <button data-tab="notice">公告</button>
+      <button data-tab="support">客服<span id="csBadge" class="hide" style="display:inline-block;min-width:16px;padding:0 4px;margin-left:5px;border-radius:8px;background:#ef4444;color:#fff;font-size:10px;line-height:16px;text-align:center"></span></button>
+      <button data-tab="log">操作日志</button>
+    </nav>
+    <div class="spacer"></div>
+    <div class="who" id="who"></div>
+    <button class="btn ghost sm" id="btnReload">刷新</button>
+    <button class="btn ghost sm" id="btnOut">退出</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section id="tab-dash">
+    <div class="grid4">
+      <div class="card"><div class="kpi" id="kTotal">0</div><div class="lab">注册用户（客户端上报，非模拟）</div></div>
+      <div class="card"><div class="kpi" id="kActive">0</div><div class="lab">近 24 小时活跃</div></div>
+      <div class="card"><div class="kpi" id="kBanned">0</div><div class="lab">封禁中</div></div>
+      <div class="card"><div class="kpi" id="kPoints">0</div><div class="lab">全站积分总量</div></div>
+    </div>
+    <h2>活跃趋势（近 7 日，按最后在线时间）</h2>
+    <div class="card" id="chart7"></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card"><h3>账号状态</h3><div id="chartStatus"></div></div>
+      <div class="card"><h3>积分分布（人数）</h3><div id="chartPoints"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>客户端版本分布</h3><div id="chartVersion"></div></div>
+    <h2>最近上报设备</h2>
+    <div class="card" style="padding:0;overflow:auto">
+      <table id="recentTable"><thead><tr><th>用户</th><th>设备</th><th class="desk-only">版本</th><th>最后在线</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section id="tab-users" class="hide">
+    <div class="card">
+      <div class="row">
+        <input id="qUser" placeholder="搜昵称 / 设备 / ID" style="max-width:280px">
+        <select id="qStatus" style="max-width:160px">
+          <option value="">全部状态</option><option value="active">正常</option><option value="banned">封禁中</option>
+        </select>
+        <button class="btn sm" id="btnSearch">查询</button>
+        <button class="btn ghost sm" id="btnExport">导出 CSV</button>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:auto;margin-top:14px">
+      <table id="userTable">
+        <thead><tr><th>用户</th><th>设备</th><th class="desk-only">版本</th><th>积分</th><th>状态</th><th class="desk-only">注册</th><th>最后在线</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-ban" class="hide">
+    <div class="card">
+      <h3>被封禁账号</h3>
+      <p class="lab" style="margin:0 0 12px">客户端启动即读取封禁表，命中就整屏锁定，只显示封禁详情与蓝色「申诉」（跳官方邮箱）。</p>
+      <div style="overflow:auto"><table id="banTable"><thead><tr><th>用户</th><th>天数</th><th>理由</th><th>到期</th><th>操作</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="tab-notice" class="hide">
+    <div class="grid2">
+      <div class="card">
+        <h3>发公告</h3>
+        <label>范围</label>
+        <select id="nScope"><option value="all">全体用户</option><option value="user">指定用户</option></select>
+        <div id="nTargetWrap" class="hide">
+          <label>目标用户（昵称或 ID）</label>
+          <input id="nTarget" placeholder="输入昵称或用户 ID" autocomplete="off">
+        </div>
+        <label>标题</label>
+        <input id="nTitle" maxlength="60" placeholder="例如：3.3.3 已发布">
+        <label>正文</label>
+        <textarea id="nBody" placeholder="写清楚要通知的内容"></textarea>
+        <div class="row" style="margin-top:12px;gap:10px">
+          <div style="flex:1"><label>发布时间（留空 = 立即发布）</label><input id="nAt" type="datetime-local"></div>
+          <div style="flex:1"><label>停用时间（留空 = 不自动停用）</label><input id="nExp" type="datetime-local"></div>
+        </div>
+        <div class="row" style="margin-top:14px"><button class="btn" id="btnNotice">发布公告</button></div>
+        <p class="lab" style="margin-top:10px">客户端进首页时拉取；到发布时间才弹、到停用时间自动消失，弹过并记录已读不再重复。时间按你本机时区。</p>
+      </div>
+      <div class="card">
+        <h3>已发公告</h3>
+        <div id="noticeList" style="max-height:520px;overflow:auto"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-support" class="hide">
+    <h2>客服会话 <span style="font-size:12px;font-weight:400;color:#888">按最后消息时间排序 · 一个用户一个会话</span></h2>
+    <div class="grid2" style="align-items:start">
+      <div class="card" style="padding:0;overflow:auto;max-height:640px">
+        <div id="csList" style="padding:8px 12px"></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;min-height:520px">
+        <div style="display:flex;align-items:center;gap:8px;padding:4px 6px 10px;border-bottom:1px solid #eee">
+          <h3 style="margin:0" id="csTitle">选择左侧对话</h3>
+          <span class="spacer"></span>
+          <button class="btn ghost sm" id="csRefresh">刷新会话</button>
+        </div>
+        <div id="csThread" style="flex:1;overflow:auto;padding:12px 6px;background:#f7f8fa;min-height:300px"></div>
+        <div style="display:flex;gap:8px;padding-top:10px">
+          <input id="csInput" placeholder="回复这个用户…（Enter 发送）" style="flex:1;padding:10px 12px;border:1px solid #e5e7eb;border-radius:10px;font-size:14px" />
+          <button class="btn" id="csSend">发送</button>
+        </div>
+        <p style="font-size:12px;color:#888;margin:8px 0 0">用户端会在 20 秒内轮询到这条回复，抽屉「联系客服」出现红点。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-log" class="hide">
+    <div class="card" style="padding:0;overflow:auto">
+      <table id="logTable"><thead><tr><th>时间</th><th>操作</th><th>对象</th><th class="desk-only">详情</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="mask" id="mask"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2 id="dName">用户</h2>
+    <button class="btn ghost sm" id="dClose">关闭</button>
+  </div>
+  <div class="mono" id="dMeta"></div>
+  <div class="tabs" id="dTabs">
+    <button data-dt="ledger" class="on">积分流水</button>
+    <button data-dt="chat">聊天记录</button>
+    <button data-dt="ops">加减分 / 封禁</button>
+  </div>
+  <div id="dBody"></div>
+</div>
+<div class="toast" id="toast"></div><script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{ if(!t)return '-'; const d=new Date(t); const p=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+const ago=t=>{ if(!t)return '从未'; const ms=Date.now()-new Date(t).getTime();
+  if(ms<60000)return '刚刚'; if(ms<3600000)return Math.floor(ms/60000)+' 分钟前';
+  if(ms<86400000)return Math.floor(ms/3600000)+' 小时前'; return Math.floor(ms/86400000)+' 天前'; };
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2200); }
+
+// ---------- GitHub 存储层（每人一个文件，永不互相覆盖）----------
+const CFG={repo:'MRStudioGame/dsh-admin',branch:'data',pat:''};
+const STORE_PATH='data/store.json';     // 公告 + 操作日志
+const USER_DIR='data/users/';           // 每个用户一个 json
+const CHAT_DIR='data/chats/';           // 每个用户一个聊天记录
+const SUPPORT_DIR='data/support/';      // 每个用户一个客服会话
+let storeSha=null, db={users:{},notices:[],logs:[],updated:0}, readonly=false;
+
+function ghHeaders(){ return CFG.pat
+  ? {Authorization:'Bearer '+CFG.pat, Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
+  : {Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}; }
+async function rawJson(path){
+  const bases=[
+    `https://gh-proxy.com/https://raw.githubusercontent.com/${CFG.repo}/${CFG.branch}/`,
+    `https://raw.githubusercontent.com/${CFG.repo}/${CFG.branch}/`,
+    `https://cdn.jsdelivr.net/gh/${CFG.repo}@${CFG.branch}/`
+  ];
+  for(const b of bases){
+    try{ const r=await fetch(b+path+'?t='+Date.now()); if(r.ok){ const t=await r.text(); if(t.trim()) return JSON.parse(t); } }catch(e){}
+  }
+  return null;
+}
+function b64enc(str){ const bytes=new TextEncoder().encode(str); let b=''; bytes.forEach(x=>b+=String.fromCharCode(x)); return btoa(b); }
+function b64dec(b64){ const bin=atob(b64.replace(/\n/g,'')); const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i); return new TextDecoder().decode(bytes); }
+
+async function ghGet(path){
+  const url=`https://api.github.com/repos/${CFG.repo}/contents/${path}?ref=${CFG.branch}&t=${Date.now()}`;
+  const r=await fetch(url,{headers:ghHeaders()});
+  if(r.status===404)return null;
+  if(!r.ok)throw new Error('读取失败 '+r.status+' '+(await r.text()).slice(0,120));
+  return await r.json();
+}
+async function ghPut(path,text,message,sha){
+  const r=await fetch(`https://api.github.com/repos/${CFG.repo}/contents/${path}`,{
+    method:'PUT',headers:{...ghHeaders(),'Content-Type':'application/json'},
+    body:JSON.stringify({message,content:b64enc(text),branch:CFG.branch,sha:sha||undefined})});
+  if(r.status===409||r.status===422){ const e=new Error('conflict'); e.conflict=true; throw e; }
+  if(!r.ok)throw new Error('写入失败 '+r.status+' '+(await r.text()).slice(0,160));
+  return await r.json();
+}
+
+async function loadStore(){
+  // 只读模式（没填 Token）：一次 tree 列出目录 + raw 拉内容，避开 API 60 次/小时限额
+  if(!CFG.pat){
+    const s=await rawJson(STORE_PATH);
+    db.notices=s?.notices||[]; db.logs=s?.logs||[]; db.updated=s?.updated||0;
+    const users={};
+    try{
+      const r=await fetch(`https://api.github.com/repos/${CFG.repo}/git/trees/${CFG.branch}?recursive=1&t=${Date.now()}`,{headers:ghHeaders()});
+      if(r.ok){
+        const t=await r.json();
+        const files=(t.tree||[]).map(x=>x.path).filter(p=>p.startsWith(USER_DIR)&&p.endsWith('.json'));
+        await Promise.all(files.map(async p=>{
+          const u=await rawJson(p); if(!u)return;
+          u._path=p; users[u.id||p.split('/').pop().replace('.json','')]=u;
+        }));
+      }
+    }catch(e){}
+    db.users=users; await mergeAccountQueue(); return;
+  }
+  // 1) 公告 / 日志
+  const f=await ghGet(STORE_PATH);
+  if(f){ storeSha=f.sha; try{ const o=JSON.parse(b64dec(f.content)); db.notices=o.notices||[]; db.logs=o.logs||[]; db.updated=o.updated||0; }catch(e){ db.notices=[];db.logs=[]; } }
+  else { storeSha=null; db.notices=[]; db.logs=[]; }
+  // 2) 用户文件（目录列表 + 逐个拉取）
+  const dir=await ghGet(USER_DIR);
+  const files=(Array.isArray(dir)?dir:[]).filter(x=>x.name&&x.name.endsWith('.json'));
+  const users={};
+  await Promise.all(files.map(async ent=>{
+    try{
+      const f2=await ghGet(USER_DIR+ent.name);
+      if(!f2)return;
+      const u=JSON.parse(b64dec(f2.content));
+      u._sha=f2.sha; u._path=USER_DIR+ent.name;
+      users[u.id||ent.name.replace('.json','')]=u;
+    }catch(e){}
+  }));
+  db.users=users;
+  await mergeAccountQueue();
+}
+async function saveStore(msg){
+  db.updated=Date.now();
+  const body=JSON.stringify({notices:db.notices,logs:db.logs,updated:db.updated},null,1);
+  for(let i=0;i<3;i++){
+    try{ const res=await ghPut(STORE_PATH,body,msg||'console: update store',storeSha); storeSha=res.content.sha; return true; }
+    catch(e){ if(!e.conflict) throw e; const f=await ghGet(STORE_PATH); storeSha=f?f.sha:null; }
+  }
+  toast('写入冲突，请重试'); return false;
+}
+async function saveUser(uid,msg){
+  const u=db.users[uid]; if(!u)return false;
+  const body=JSON.stringify(u,null,1);
+  for(let i=0;i<3;i++){
+    try{ const res=await ghPut(USER_DIR+uid+'.json',body,msg||('admin: update '+uid),u._sha);
+      u._sha=res.content.sha; u._path=USER_DIR+uid+'.json'; return true; }
+    catch(e){ if(!e.conflict) throw e; const f=await ghGet(USER_DIR+uid+'.json'); if(f){ u._sha=f.sha; } }
+  }
+  toast('写入冲突，请重试'); return false;
+}
+function pushLog(action,obj,detail){
+  db.logs.unshift({at:Date.now(),action,obj,detail:detail||'',by:whoami||'admin'});
+  if(db.logs.length>300) db.logs.length=300;
+}
+async function loadChats(uid){
+  const f=await ghGet(CHAT_DIR+uid+'.json');
+  if(!f)return [];
+  try{ const o=JSON.parse(b64dec(f.content)); return o.messages||o||[]; }catch(e){ return []; }
+}
+
+// ---------- 客服会话（data/support/<uid>.json） ----------
+const cs={list:[],cur:null,sha:null};
+// 客户端没有 GitHub 写权限，用户发言走公共消息队列投递，管理端在这里拉取
+const CS_TOPIC='dshcs_9c41f7b28e5a6d03b7';
+async function pullQueue(){
+  try{
+    const since=localStorage.getItem('csSinceId')||'all';
+    const res=await fetch(`https://ntfy.sh/${CS_TOPIC}/json?poll=1&since=${encodeURIComponent(since)}`,{cache:'no-store'});
+    if(!res.ok) return;
+    let lastId='';
+    const txt=await res.text();
+    txt.split('\n').forEach(line=>{
+      if(!line.trim()) return;
+      let m; try{ m=JSON.parse(line); }catch(e){ return; }
+      if(m.event!=='message') return;
+      if(m.id) lastId=m.id;
+      let p; try{ p=JSON.parse(m.message); }catch(e){ return; }
+      if(p.type==='account') return;   // 账号事件走 mergeAccountQueue，不进客服线程
+      if(!p.uid) return;
+      let c=cs.list.find(x=>x.uid===p.uid);
+      if(!c){ c={uid:p.uid,nickname:p.nick||'',updatedAt:0,messages:[],sha:null}; cs.list.push(c); }
+      if(p.nick) c.nickname=p.nick;
+      const mid='q'+(m.id||'');
+      if(!c.messages.some(x=>x.id===mid)) c.messages.push({id:mid,from:'user',text:p.text||'',at:p.at||(m.time||0)*1000});
+      if((p.at||0)>(c.updatedAt||0)) c.updatedAt=p.at;
+    });
+    if(lastId) localStorage.setItem('csSinceId',lastId);
+    cs.list.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  }catch(e){ /* 队列不可达就静默，GitHub 里已有的会话照常显示 */ }
+}
+// ===== v3.4.1：客户端上报的「这台设备当前账号」 =====
+// release 包没有 GitHub 写令牌，data/users/*.json 不会自己长出来，
+// 管理端只能靠客户端在登录/注册时把 uid→账号 投到同一条公共队列（type='account'）。
+// 一机一号生效后同一 uid（Android ID）只会留下最新账号，历史账号记在 acctHistory 里备查。
+const ACCT_KEY='acctEvents.v1';
+const ACCT_HIS_KEY='acctHistory.v1';
+let acctEvents=null;
+function loadAcctEvents(){
+  if(acctEvents) return acctEvents;
+  try{ acctEvents=JSON.parse(localStorage.getItem(ACCT_KEY)||'{}')||{}; }catch(e){ acctEvents={}; }
+  return acctEvents;
+}
+async function mergeAccountQueue(){
+  const ev=loadAcctEvents();
+  try{
+    const since=localStorage.getItem('acctSinceId')||'all';
+    const res=await fetch(`https://ntfy.sh/${CS_TOPIC}/json?poll=1&since=${encodeURIComponent(since)}`,{cache:'no-store'});
+    if(res.ok){
+      let lastId='';
+      const txt=await res.text();
+      txt.split('\n').forEach(line=>{
+        if(!line.trim()) return;
+        let m; try{ m=JSON.parse(line); }catch(e){ return; }
+        if(m.event!=='message') return;
+        if(m.id) lastId=m.id;
+        let p; try{ p=JSON.parse(m.message); }catch(e){ return; }
+        if(p.type!=='account'||!p.uid) return;
+        ev[p.uid]={uid:p.uid,username:p.username||'',points:p.points||0,
+          model:p.model||'',version:p.version||'',event:p.event||'',
+          at:p.at||((m.time||0)*1000)||Date.now()};
+        // 历史留痕：同一设备换过的旧账号名，便于核对「是否在刷号」
+        try{
+          const his=JSON.parse(localStorage.getItem(ACCT_HIS_KEY)||'[]');
+          const prev=(his[0]||{});
+          if(!prev.uid||prev.uid!==p.uid||prev.username!==p.username){
+            his.unshift({uid:p.uid,username:p.username||'',at:ev[p.uid].at,event:p.event||''});
+            localStorage.setItem(ACCT_HIS_KEY,JSON.stringify(his.slice(0,200)));
+          }
+        }catch(e){}
+      });
+      if(lastId) localStorage.setItem('acctSinceId',lastId);
+      localStorage.setItem(ACCT_KEY,JSON.stringify(ev));
+    }
+  }catch(e){ /* 队列不可达就静默，已有数据照常显示 */ }
+  Object.values(ev).forEach(e=>{
+    const u=db.users[e.uid];
+    if(u){
+      if(e.username) u.nickname=e.username;
+      if(e.points!==undefined) u.points=e.points;
+      if(e.at&&(!u.lastSeenAt||e.at>u.lastSeenAt)) u.lastSeenAt=e.at;
+      if(e.model) u.model=e.model;
+      if(e.version) u.version=e.version;
+      if(!u.deviceId) u.deviceId=e.uid;
+      u._fromQueue=true;
+    }else{
+      db.users[e.uid]={id:e.uid,nickname:e.username||'(未命名)',deviceId:e.uid,
+        model:e.model||'',version:e.version||'',points:e.points||0,
+        createdAt:e.at,lastSeenAt:e.at,status:'active',_fromQueue:true};
+    }
+  });
+}
+async function loadSupport(){  const out=[];
+  try{
+    const dir=await ghGet(SUPPORT_DIR);
+    const files=(Array.isArray(dir)?dir:[]).filter(x=>x.name&&x.name.endsWith('.json'));
+    await Promise.all(files.map(async ent=>{
+      try{
+        const f=await ghGet(SUPPORT_DIR+ent.name);
+        if(!f)return;
+        const o=JSON.parse(b64dec(f.content));
+        out.push({uid:o.uid||ent.name.replace('.json',''),nickname:o.nickname||'',
+          updatedAt:o.updatedAt||0,messages:o.messages||[],sha:f.sha,name:ent.name});
+      }catch(e){}
+    }));
+  }catch(e){ /* 只读模式下 ghGet 目录可能失败，忽略 */ }
+  out.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  cs.list=out;
+  await pullQueue();
+  const pending=out.filter(c=>{
+    const last=(c.messages||[]).slice(-1)[0];
+    return last&&last.from==='user';
+  }).length;
+  const badge=$('#csBadge');
+  if(badge){ badge.textContent=pending?String(pending):''; badge.style.display=pending?'inline-block':'none'; }
+  renderSupport();
+}
+function renderSupport(){
+  const box=$('#csList'); if(!box)return;
+  if(!cs.list.length){ box.innerHTML='<p style="color:#888;font-size:13px;padding:12px">还没有用户发起会话</p>'; return; }
+  box.innerHTML=cs.list.map((c,idx)=>{
+    const ms=c.messages||[]; const last=ms.slice(-1)[0]||{};
+    const unreadUser=last.from==='user';
+    return `<div data-cs="${idx}" style="cursor:pointer;padding:10px 8px;border-radius:10px;margin-bottom:4px;background:${cs.cur===idx?'#eef2ff':'transparent'}">
+      <div style="display:flex;align-items:center;gap:8px">
+        <b style="font-size:13.5px">${esc(c.nickname||c.uid.slice(0,10))}</b>
+        ${unreadUser?'<span style="font-size:10px;background:#ef4444;color:#fff;border-radius:8px;padding:1px 6px">待回复</span>':''}
+        <span style="flex:1"></span>
+        <span style="font-size:11px;color:#999">${fmt(c.updatedAt||last.at)}</span>
+      </div>
+      <div style="font-size:12px;color:#666;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc((last.text||'').slice(0,40)||'[图片]')}</div>
+    </div>`;
+  }).join('');
+  $('#csList').querySelectorAll('[data-cs]').forEach(el=>{
+    el.onclick=()=>openSupport(parseInt(el.dataset.cs,10));
+  });
+}
+function openSupport(idx){
+  cs.cur=idx; const c=cs.list[idx]; if(!c)return;
+  cs.sha=c.sha;
+  $('#csTitle').textContent=(c.nickname||c.uid)+(c.nickname?' · '+c.uid.slice(0,8):'');
+  const ms=c.messages||[];
+  const thread=$('#csThread');
+  thread.innerHTML=ms.map(m=>{
+    const mine=m.from==='cs';
+    const t=new Date(m.at||0).toLocaleString();
+    const img=m.imageUrl?`<div><img src="${esc(m.imageUrl)}" style="max-width:180px;border-radius:8px"></div>`:'';
+    return `<div style="display:flex;justify-content:${mine?'flex-end':'flex-start'};margin-bottom:10px">
+      <div style="max-width:75%;background:${mine?'#4261cd':'#fff'};color:${mine?'#fff':'#111'};padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.5">
+        ${img}${esc(m.text||'')}
+        <div style="font-size:10px;opacity:.6;margin-top:4px">${t}</div>
+      </div></div>`;
+  }).join('');
+  thread.scrollTop=thread.scrollHeight;
+  renderSupport();
+}
+async function sendSupport(){
+  const c=cs.cur!=null?cs.list[cs.cur]:null;
+  if(!c){ toast('先选一个会话'); return; }
+  const text=$('#csInput').value.trim(); if(!text)return;
+  if(readonly){ toast('只读模式：在登录页填 Token 才能回复'); return; }
+  c.messages=c.messages||[];
+  c.messages.push({id:'cs-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),from:'cs',text:text,at:Date.now()});
+  c.updatedAt=Date.now();
+  const body=JSON.stringify({uid:c.uid,nickname:c.nickname,updatedAt:c.updatedAt,messages:c.messages},null,1);
+  for(let i=0;i<3;i++){
+    try{
+      const res=await ghPut(SUPPORT_DIR+c.uid+'.json',body,'support: reply '+c.uid,cs.sha||undefined);
+      cs.sha=res.content.sha; c.sha=cs.sha; $('#csInput').value=''; openSupport(cs.cur); toast('已回复');
+      return;
+    }catch(e){
+      if(!e.conflict) { toast('回复失败：'+e.message); return; }
+      const f=await ghGet(SUPPORT_DIR+c.uid+'.json'); cs.sha=f?f.sha:null;
+    }
+  }
+  toast('写入冲突，请重试');
+}// ---------- 登录 ----------
+let whoami='';
+function sortUsers(){ return Object.values(db.users).sort((a,b)=>(b.lastSeenAt||0)-(a.lastSeenAt||0)); }
+function statusOf(u){
+  const untilT = u.ban && u.ban.untilAt ? new Date(u.ban.untilAt).getTime() : 0;
+  if(u.status==='banned' && (!untilT || untilT>Date.now())) return 'banned';
+  return 'active';
+}
+
+async function login(){
+  const repo=$('#repo').value.trim()||'MRStudioGame/dsh-admin', br=$('#branch').value.trim()||'data', pat=$('#pat').value.trim();
+  const btn=$('#btnLogin'); btn.disabled=true; btn.textContent=pat?'验证中…':'载入中…';
+  try{
+    Object.assign(CFG,{repo,branch:br,pat});
+    readonly=!pat;
+    if(pat){
+      const r=await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+pat,'X-GitHub-Api-Version':'2022-11-28'}});
+      if(!r.ok) throw new Error('Token 无效或已过期');
+      const me=await r.json(); whoami=me.login;
+    } else { whoami=''; }
+    localStorage.setItem('dsh_gh_cfg',JSON.stringify(CFG));
+    await loadStore();
+    $('#login').classList.add('hide'); $('#app').classList.remove('hide');
+    $('#who').textContent=(whoami?'@'+whoami+' · ':'只读模式 · ')+repo+'@'+br;
+    document.body.classList.toggle('readonly',readonly);
+    renderAll();
+  }catch(e){ toast(e.message||'载入失败'); }
+  finally{ btn.disabled=false; btn.textContent='验证并进入'; }
+}
+
+// ---------- 渲染 ----------
+function renderAll(){ renderDash(); renderUsers(); renderBan(); renderNotices(); renderLogs(); renderSupport(); }
+
+// —— 轻量 SVG 图表（不依赖外部图表库，离线也能画）——
+function lineChart(days,active,regs){
+  const W=760,H=210,P={l:34,r:14,t:14,b:28};
+  const n=days.length, maxV=Math.max(1,...active,...regs);
+  const x=i=>P.l+(W-P.l-P.r)*(n===1?0.5:i/(n-1));
+  const y=v=>H-P.b-(H-P.t-P.b)*(v/maxV);
+  const pts=arr=>arr.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+  const area=arr=>`M${x(0)},${H-P.b} `+arr.map((v,i)=>`L${x(i)},${y(v)}`).join(' ')+` L${x(n-1)},${H-P.b} Z`;
+  const grid=[0,0.5,1].map(f=>{
+    const gy=y(maxV*f);
+    return `<line x1="${P.l}" y1="${gy}" x2="${W-P.r}" y2="${gy}" stroke="rgba(255,255,255,.06)"/>
+            <text x="${P.l-8}" y="${gy+4}" fill="#7c8aa0" font-size="10" text-anchor="end">${Math.round(maxV*f)}</text>`;
+  }).join('');
+  const labels=days.map((d,i)=>{
+    const t=`${d.getMonth()+1}/${d.getDate()}`;
+    return `<text x="${x(i)}" y="${H-8}" fill="#7c8aa0" font-size="10" text-anchor="middle">${t}</text>`;
+  }).join('');
+  const dotsA=active.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#7c6cff"><title>${days[i].getMonth()+1}/${days[i].getDate()} 活跃 ${v} 人</title></circle>`).join('');
+  const dotsR=regs.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#33d6b4"><title>${days[i].getMonth()+1}/${days[i].getDate()} 新增 ${v} 人</title></circle>`).join('');
+  const total=active.reduce((a,b)=>a+b,0)+regs.reduce((a,b)=>a+b,0);
+  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="近 7 日活跃趋势">
+    <defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(124,108,255,.45)"/><stop offset="100%" stop-color="rgba(124,108,255,0)"/>
+    </linearGradient></defs>
+    ${grid}
+    <path d="${area(active)}" fill="url(#gA)"/>
+    <polyline points="${pts(active)}" fill="none" stroke="#7c6cff" stroke-width="2.4" stroke-linejoin="round"/>
+    <polyline points="${pts(regs)}" fill="none" stroke="#33d6b4" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round"/>
+    ${dotsA}${dotsR}${labels}
+  </svg>
+  <div class="legend"><span><i style="background:#7c6cff"></i>每日活跃</span><span><i style="background:#33d6b4"></i>每日新增</span>
+  <span style="margin-left:auto;color:#e6edf7">7 日合计 ${total} 人次</span></div></div>`;
+}
+
+function donut(parts){
+  const size=200,cx=100,cy=92,r=64,ring=22;
+  const total=parts.reduce((s,p)=>s+p.value,0);
+  let acc=0;
+  const arcs=parts.map(p=>{
+    const frac=total?p.value/total:0;
+    const a0=acc*2*Math.PI- Math.PI/2, a1=(acc+frac)*2*Math.PI- Math.PI/2;
+    acc+=frac;
+    if(frac<=0) return '';
+    const x0=cx+r*Math.cos(a0), y0=cy+r*Math.sin(a0), x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1);
+    if(frac>=0.9999) return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${p.color}" stroke-width="${ring}"/>`;
+    return `<path d="M${x0},${y0} A${r},${r} 0 ${frac>0.5?1:0} 1 ${x1},${y1}" fill="none" stroke="${p.color}" stroke-width="${ring}" stroke-linecap="butt"/>`;
+  }).join('');
+  const pct=v=>total?Math.round(v/total*100):0;
+  return `<div class="chart-wrap" style="background:transparent;border:none;padding:0;text-align:center">
+    <svg viewBox="0 0 ${size} ${size}" style="max-width:200px;margin:0 auto">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="${ring}"/>
+      ${arcs}
+      <text x="${cx}" y="${cy-2}" fill="#e6edf7" font-size="22" font-weight="700" text-anchor="middle">${total}</text>
+      <text x="${cx}" y="${cy+18}" fill="#7c8aa0" font-size="11" text-anchor="middle">总用户</text>
+    </svg>
+    <div class="legend" style="justify-content:center">${parts.map(p=>`<span><i style="background:${p.color}"></i>${p.label} ${p.value}（${pct(p.value)}%）</span>`).join('')}</div>
+  </div>`;
+}
+
+function ts(v){ if(!v)return 0; const n=(typeof v==='number')?v:Date.parse(v); return isNaN(n)?0:n; }
+function renderDash(){
+  const us=Object.values(db.users);
+  const total=us.length, banned=us.filter(u=>statusOf(u)==='banned').length;
+  const active=us.filter(u=>ts(u.lastSeenAt)&&(Date.now()-ts(u.lastSeenAt))<86400000).length;
+  const pts=us.reduce((s,u)=>s+(u.points||0),0);
+  $('#kTotal').textContent=total; $('#kActive').textContent=active;
+  $('#kBanned').textContent=banned; $('#kPoints').textContent=pts.toLocaleString();
+  const days=[]; for(let i=6;i>=0;i--){ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-i); days.push(d); }
+  const counts=days.map(d=>us.filter(u=>u.lastSeenAt&&new Date(u.lastSeenAt)>=d&&new Date(u.lastSeenAt)<new Date(d.getTime()+86400000)).length);
+  const regs=days.map(d=>us.filter(u=>u.createdAt&&new Date(u.createdAt)>=d&&new Date(u.createdAt)<new Date(d.getTime()+86400000)).length);
+  $('#chart7').innerHTML=lineChart(days,counts,regs);
+
+  // 账号状态环形图
+  const okC=total-banned;
+  $('#chartStatus').innerHTML=donut([
+    {label:'正常',value:okC,color:'#33d6b4'},
+    {label:'封禁中',value:banned,color:'#ff6b6b'}
+  ])+(total===0?'<div class="lab" style="text-align:center;margin-top:8px">还没有客户端上报</div>':'');
+
+  // 积分分布
+  const buckets=[{l:'0',t:u=>(u.points||0)<=0},{l:'1-1万',t:u=>(u.points||0)>0&&(u.points||0)<10000},
+                 {l:'1万-10万',t:u=>(u.points||0)>=10000&&(u.points||0)<100000},{l:'10万以上',t:u=>(u.points||0)>=100000}];
+  const bCounts=buckets.map(b=>us.filter(b.t).length);
+  const bMax=Math.max(1,...bCounts);
+  $('#chartPoints').innerHTML=`<div class="hbars">${buckets.map((b,i)=>`
+    <div class="hbar"><span>${b.l}</span><div class="track"><i style="width:${bCounts[i]/bMax*100}%"></i></div><span style="color:#e6edf7;text-align:right">${bCounts[i]}</span></div>`).join('')}</div>`;
+
+  // 版本分布
+  const vers={};
+  us.forEach(u=>{ const k=(u.version||'未知'); vers[k]=(vers[k]||0)+1; });
+  const vList=Object.entries(vers).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const vMax=Math.max(1,...vList.map(x=>x[1]));
+  $('#chartVersion').innerHTML=vList.length?`<div class="hbars">${vList.map(([v,n])=>`
+    <div class="hbar"><span>v${esc(v)}</span><div class="track"><i style="width:${n/vMax*100}%"></i></div><span style="color:#e6edf7;text-align:right">${n}</span></div>`).join('')}</div>`:'<div class="empty">还没有数据</div>';
+
+  const rows=sortUsers().slice(0,15);
+  $('#recentTable tbody').innerHTML=rows.length?rows.map(u=>`<tr><td>${esc(u.nickname||u.id)}</td><td class="mono">${esc(u.deviceId||'-')}</td><td class="desk-only">${esc(u.version||'-')}</td><td>${ago(u.lastSeenAt)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">还没有客户端上报</td></tr>';
+}
+
+let userFilter={q:'',status:''};
+function renderUsers(){
+  const q=userFilter.q.toLowerCase();
+  const list=sortUsers().filter(u=>{
+    if(userFilter.status&&statusOf(u)!==userFilter.status)return false;
+    if(!q)return true;
+    return [u.nickname,u.id,u.deviceId,u.model].some(v=>String(v||'').toLowerCase().includes(q));
+  });
+  $('#userTable tbody').innerHTML=list.length?list.map(u=>{
+    const st=statusOf(u);
+    return `<tr>
+      <td><div>${esc(u.nickname||'(未命名)')}${u._fromQueue?' <span class="pill">客户端上报</span>':''}</div><div class="mono">${esc(u.id)}</div></td>
+      <td class="mono">${esc((u.deviceId||'-').slice(-10))}<div class="mono" style="color:var(--dim)">${esc(u.model||'')}</div></td>
+      <td class="desk-only">${esc(u.version||'-')}</td>
+      <td style="font-weight:700">${(u.points||0).toLocaleString()}</td>
+      <td>${st==='banned'?'<span class="pill ban">封禁中</span>':'<span class="pill ok">正常</span>'}</td>
+      <td class="desk-only">${fmt(u.createdAt)}</td>
+      <td>${ago(u.lastSeenAt)}</td>
+      <td><button class="btn sm ghost" data-act="detail" data-id="${esc(u.id)}">详情</button></td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="8" class="empty">没有匹配的用户</td></tr>';
+}
+
+function renderBan(){
+  const list=Object.values(db.users).filter(u=>statusOf(u)==='banned');
+  $('#banTable tbody').innerHTML=list.length?list.map(u=>`<tr>
+    <td>${esc(u.nickname||u.id)}</td>
+    <td>${u.ban?.days||'-'} 天</td>
+    <td style="max-width:280px">${esc(u.ban?.reason||'')}</td>
+    <td>${u.ban?.untilAt?fmt(new Date(u.ban.untilAt)):'永久'}</td>
+    <td><button class="btn sm ok" data-act="unban" data-id="${esc(u.id)}">解封</button></td>
+  </tr>`).join(''):'<tr><td colspan="5" class="empty">当前没有封禁账号</td></tr>';
+}
+
+function noticeState(n){
+  const now=Date.now();
+  if(n.enabled===false) return {k:'off',t:'已停用',cls:'pill'};
+  const start=ts(n.at);
+  if(start&&start>now) return {k:'wait',t:'待发布 '+fmt(n.at),cls:'pill'};
+  const exp=ts(n.expireAt);
+  if(exp&&exp<=now) return {k:'expired',t:'已到期 '+fmt(n.expireAt),cls:'pill'};
+  const tail=exp?' · '+fmt(n.expireAt)+' 自动停用':'';
+  return {k:'on',t:'生效中'+tail,cls:'pill ok'};
+}
+
+function renderNotices(){
+  const list=(db.notices||[]).slice(0,60);
+  $('#noticeList').innerHTML=list.length?list.map(n=>{
+    const st=noticeState(n);
+    return `<div class="chat" style="${n.scope==='all'?'border-left:3px solid var(--brand)':'border-left:3px solid var(--brand2)'};opacity:${st.k==='on'||st.k==='wait'?1:.62}">
+    <b>${esc(n.scope==='all'?'全体':'用户 '+n.target)} · ${fmt(n.at)} · 已读 ${(n.readBy||[]).length} 人 · <span class="${st.cls}">${st.t}</span></b>
+    <div style="font-weight:700;margin-bottom:4px">${esc(n.title)}</div><div>${esc(n.body)}</div>
+    <div class="row" style="margin-top:8px;gap:6px">
+      <button class="btn ghost sm" data-nact="toggle" data-nid="${esc(n.id)}">${n.enabled===false?'启用':'停用'}</button>
+      <button class="btn ghost sm" data-nact="time" data-nid="${esc(n.id)}">改时间</button>
+      <button class="btn ghost sm" data-nact="del" data-nid="${esc(n.id)}">删除</button>
+    </div></div>`;
+  }).join(''):'<div class="empty">还没有发过公告</div>';
+}
+
+function noticeById(id){ return (db.notices||[]).find(n=>n.id===id); }
+
+async function toggleNotice(id){
+  if(readonly){ toast('只读模式：在登录页填 Token 才能写入'); return; }
+  const n=noticeById(id); if(!n)return;
+  n.enabled = n.enabled===false;
+  pushLog(n.enabled?'启用公告':'停用公告', n.scope==='all'?'全体':n.target, n.title);
+  await saveStore('admin: notice toggle');
+  toast(n.enabled?'公告已启用':'公告已停用'); renderAll();
+}
+
+async function deleteNotice(id){
+  if(readonly){ toast('只读模式：在登录页填 Token 才能写入'); return; }
+  const n=noticeById(id); if(!n)return;
+  if(!confirm(`确定删除公告「${n.title}」？删除后客户端不会再看到。`))return;
+  db.notices=db.notices.filter(x=>x.id!==id);
+  pushLog('删除公告', n.scope==='all'?'全体':n.target, n.title);
+  await saveStore('admin: notice delete');
+  toast('公告已删除'); renderAll();
+}
+
+function localInput(iso){
+  const d=iso?new Date(iso):null;
+  if(!d||isNaN(d.getTime()))return '';
+  const p=v=>String(v).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+async function editNoticeTime(id){
+  if(readonly){ toast('只读模式：在登录页填 Token 才能写入'); return; }
+  const n=noticeById(id); if(!n)return;
+  const s=prompt('发布时间（格式 2026-11-28 21:00，留空=立即生效）', n.at?fmt(n.at):'');
+  if(s===null)return;
+  const e=prompt('停用时间（格式 2026-11-30 23:59，留空=不自动停用）', n.expireAt?fmt(n.expireAt):'');
+  if(e===null)return;
+  const parse=(t)=>t.trim()?new Date(t.trim().replace(' ','T')):null;
+  const sd=parse(s), ed=parse(e);
+  if(s.trim()&&(!sd||isNaN(sd.getTime()))){ toast('发布时间格式不对，示例 2026-11-28 21:00'); return; }
+  if(e.trim()&&(!ed||isNaN(ed.getTime()))){ toast('停用时间格式不对，示例 2026-11-30 23:59'); return; }
+  n.at=sd?sd.toISOString():new Date().toISOString();
+  n.expireAt=ed?ed.toISOString():null;
+  n.editedAt=new Date().toISOString();
+  pushLog('修改公告时间', n.title, `发布 ${fmt(n.at)} · 停用 ${n.expireAt?fmt(n.expireAt):'无'}`);
+  await saveStore('admin: notice time');
+  toast('公告时间已更新'); renderAll();
+}
+
+function renderLogs(){
+  const list=db.logs||[];
+  $('#logTable tbody').innerHTML=list.length?list.map(l=>`<tr><td class="mono">${fmt(l.at)}</td><td>${esc(l.action)}</td><td>${esc(l.obj)}</td><td class="desk-only">${esc(l.detail)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">还没有操作记录</td></tr>';
+}
+// ---------- 抽屉 ----------
+let curUid=null, curTab='ledger', curChats=null;
+function openDrawer(uid){
+  curUid=uid; curTab='ledger'; curChats=null;
+  $$('#dTabs button').forEach(b=>b.classList.toggle('on',b.dataset.dt==='ledger'));
+  $('#drawer').classList.add('on'); $('#mask').classList.add('on');
+  drawUser(); 
+}
+function closeDrawer(){ $('#drawer').classList.remove('on'); $('#mask').classList.remove('on'); }
+function drawUser(){
+  const u=db.users[curUid]; if(!u){ closeDrawer(); return; }
+  $('#dName').textContent=u.nickname||u.id;
+  $('#dMeta').innerHTML=`ID ${esc(u.id)} · 设备 ${esc(u.deviceId||'-')} · ${esc(u.model||'')} · 版本 ${esc(u.version||'-')}<br>
+    注册 ${fmt(u.createdAt)} · 最后在线 ${fmt(u.lastSeenAt)} · 积分 <b style="color:#fff">${(u.points||0).toLocaleString()}</b> · 状态 ${statusOf(u)==='banned'?'<span class="pill ban">封禁中（'+esc(u.ban?.reason||'')+'，'+esc(u.ban?.days||'')+' 天）</span>':'<span class="pill ok">正常</span>'}`;
+  const body=$('#dBody');
+  if(curTab==='ledger'){
+    const l=(u.ledger||[]).slice().reverse();
+    body.innerHTML=l.length?`<div style="overflow:auto"><table class="ledger"><thead><tr><th>时间</th><th>变动</th><th>原因</th><th>余额</th></tr></thead><tbody>
+      ${l.map(x=>`<tr><td>${fmt(x.at)}</td><td class="${x.delta>0?'plus':'minus'}">${x.delta>0?'+':''}${x.delta}</td><td>${esc(x.reason||'-')}</td><td>${x.balance!=null?x.balance:'-'}</td></tr>`).join('')}
+    </tbody></table></div>`:'<div class="empty">还没有积分流水（客户端每次消费/获得都会记一条）</div>';
+  }else if(curTab==='chat'){
+    if(!curChats){ body.innerHTML='<div class="empty">读取中…</div>';
+      loadChats(curUid).then(m=>{ curChats=m||[]; drawUser(); }).catch(e=>{ body.innerHTML='<div class="empty">'+esc(e.message)+'</div>'; });
+      return;
+    }
+    const m=curChats.slice(-120);
+    body.innerHTML=m.length?m.map(x=>`<div class="chat ${x.role==='user'?'user':'assistant'}"><b>${x.role==='user'?'用户':'DSH'} · ${fmt(x.at)}</b>${esc(x.text)}</div>`).join(''):'<div class="empty">这台设备还没上报聊天内容</div>';
+  }else{
+    body.innerHTML=`
+      <div class="card" style="margin-bottom:14px">
+        <h3>调整积分</h3>
+        <div class="row">
+          <input id="pDelta" placeholder="例如 +100 或 -50" style="max-width:170px">
+          <input id="pReason" placeholder="原因（必填，写进流水）" style="flex:1;min-width:180px">
+          <button class="btn sm" id="btnPts">提交</button>
+        </div>
+        <p class="lab" style="margin-top:8px">当前 ${(u.points||0).toLocaleString()} 积分。调整后客户端下次心跳会同步到本机余额。</p>
+      </div>
+      <div class="card">
+        <h3>封禁 / 解封</h3>
+        <div class="row">
+          <input id="bDays" type="number" min="1" max="3650" placeholder="封禁天数（必填）" style="max-width:170px">
+          <input id="bReason" placeholder="封禁理由（必填，客户端会显示）" style="flex:1;min-width:180px">
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm danger" id="btnBan">封禁该账号</button>
+          <button class="btn sm ok" id="btnUnban">解除封禁</button>
+        </div>
+        <p class="lab" style="margin-top:8px">封禁后该用户打开 App 会直接进锁定页：显示理由、天数、到期时间，下方蓝色「申诉」跳 abcdefg1230852@qq.com。</p>
+      </div>`;
+    $('#btnPts').onclick=()=>adjustPoints(curUid);
+    $('#btnBan').onclick=()=>banUser(curUid);
+    $('#btnUnban').onclick=()=>unbanUser(curUid);
+  }
+}
+
+async function adjustPoints(uid){
+  if(readonly){ toast('只读模式：在登录页填 Token 才能写入'); return; }
+  const u=db.users[uid]; if(!u)return;
+  const d=Number($('#pDelta').value.trim()), r=$('#pReason').value.trim();
+  if(!Number.isFinite(d)||d===0){ toast('积分变动必须是整数且不为 0'); return; }
+  if(!r){ toast('原因必填'); return; }
+  const before=u.points||0;
+  const next=Math.max(0,before+d);
+  u.points=next;
+  u.pointsAt=new Date().toISOString();
+  u.ledger=u.ledger||[];
+  u.ledger.push({at:new Date().toISOString(),delta:next-before,reason:'管理员调整：'+r,balance:next,by:whoami});
+  pushLog('调整积分',u.nickname||uid,`${next-before>0?'+':''}${next-before}（${r}）→ ${next}`);
+  await saveUser(uid); await saveStore('admin: points log');
+  toast('已调整为 '+next); renderAll(); drawUser();
+}
+
+async function banUser(uid){
+  if(readonly){ toast('只读模式：在登录页填 Token 才能写入'); return; }
+  const u=db.users[uid]; if(!u)return;
+  const days=Number($('#bDays').value.trim()), reason=$('#bReason').value.trim();
+  if(!days||days<1){ toast('封禁天数必填，且 ≥ 1'); return; }
+  if(!reason){ toast('封禁理由必填'); return; }
+  u.status='banned';
+  u.ban={days,reason,at:new Date().toISOString(),untilAt:new Date(Date.now()+days*86400000).toISOString(),by:whoami};
+  pushLog('封禁账号',u.nickname||uid,`${days} 天，理由：${reason}`);
+  await saveUser(uid); await saveStore('admin: ban log');
+  toast('已封禁 '+days+' 天'); renderAll(); drawUser();
+}
+
+async function unbanUser(uid){
+  if(readonly){ toast('只读模式：在登录页填 Token 才能写入'); return; }
+  const u=db.users[uid]; if(!u)return;
+  if(statusOf(u)!=='banned'){ toast('该账号当前未被封禁'); return; }
+  u.status='active'; u.ban=null;
+  pushLog('解除封禁',u.nickname||uid,'');
+  await saveUser(uid); await saveStore('admin: unban log');
+  toast('已解封'); renderAll(); drawUser();
+}
+
+// ---------- 公告 ----------
+async function sendNotice(){
+  if(readonly){ toast('只读模式：在登录页填 Token 才能写入'); return; }
+  const scope=$('#nScope').value, title=$('#nTitle').value.trim(), body=$('#nBody').value.trim();
+  let target='';
+  if(scope==='user'){
+    const t=$('#nTarget').value.trim();
+    if(!t){ toast('请填目标用户'); return; }
+    const hit=Object.values(db.users).find(u=>u.id===t||(u.nickname||'').trim()===t);
+    if(!hit){ toast('找不到该用户，请用用户 ID 或完整昵称'); return; }
+    target=hit.id;
+  }
+  if(!title||!body){ toast('标题和正文都要填'); return; }
+  const atRaw=$('#nAt').value, expRaw=$('#nExp').value;
+  const at=atRaw?new Date(atRaw):new Date();
+  const expireAt=expRaw?new Date(expRaw):null;
+  if(isNaN(at.getTime())){ toast('发布时间格式不对'); return; }
+  if(expireAt&&isNaN(expireAt.getTime())){ toast('停用时间格式不对'); return; }
+  if(expireAt&&expireAt<=at){ toast('停用时间要晚于发布时间'); return; }
+  db.notices.unshift({id:'n'+Date.now(),scope,target,title,body,at:at.toISOString(),expireAt:expireAt?expireAt.toISOString():null,enabled:true,readBy:[],by:whoami});
+  pushLog(at.getTime()>Date.now()+60000?'预定公告':'发布公告',scope==='all'?'全体':target,
+    `${title}${expireAt?' · '+fmt(expireAt)+' 停用':''}`);
+  await saveStore('admin: notice');
+  $('#nTitle').value=''; $('#nBody').value=''; $('#nTarget').value=''; $('#nAt').value=''; $('#nExp').value='';
+  toast(at.getTime()>Date.now()+60000?('公告已预定，'+fmt(at)+' 开始生效'):'公告已发布'); renderAll();
+}
+
+// ---------- 导出 ----------
+function exportCsv(){
+  const rows=[['用户ID','昵称','设备','机型','版本','积分','状态','注册','最后在线','封禁理由']];
+  Object.values(db.users).forEach(u=>rows.push([u.id,u.nickname||'',u.deviceId||'',u.model||'',u.version||'',u.points||0,statusOf(u)==='banned'?'封禁':'正常',fmt(u.createdAt),fmt(u.lastSeenAt),u.ban?.reason||'']));
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='dsh-users-'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+}
+
+// ---------- 事件 ----------
+$('#btnLogin').onclick=login;
+$('#pat').addEventListener('keydown',e=>{ if(e.key==='Enter') login(); });
+$('#btnOut').onclick=()=>{ localStorage.removeItem('dsh_gh_cfg'); location.reload(); };
+$('#btnReload').onclick=async()=>{ try{ await loadStore(); renderAll(); toast('已刷新'); }catch(e){ toast(e.message); } };
+$('#nav').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  $$('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  ['dash','users','ban','notice','support','log'].forEach(t=>$('#tab-'+t).classList.toggle('hide',t!==b.dataset.tab));
+  if(b.dataset.tab==='support'){ loadSupport().catch(()=>{}); }
+});
+$('#btnSearch').onclick=()=>{ userFilter.q=$('#qUser').value.trim(); userFilter.status=$('#qStatus').value; renderUsers(); };
+$('#qUser').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#btnSearch').click(); });
+$('#qStatus').onchange=()=>$('#btnSearch').click();
+$('#btnExport').onclick=exportCsv;
+$('#nScope').onchange=()=>$('#nTargetWrap').classList.toggle('hide',$('#nScope').value!=='user');
+$('#btnNotice').onclick=sendNotice;
+$('#csSend').onclick=()=>{ sendSupport().catch(e=>toast(e.message)); };
+$('#csInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); sendSupport().catch(x=>toast(x.message)); } });
+$('#csRefresh').onclick=()=>{ loadSupport().then(()=>toast('客服会话已刷新')).catch(e=>toast(e.message)); };
+$('#dClose').onclick=closeDrawer; $('#mask').onclick=closeDrawer;
+$('#dTabs').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  curTab=b.dataset.dt; $$('#dTabs button').forEach(x=>x.classList.toggle('on',x===b)); drawUser();
+});
+document.addEventListener('click',e=>{
+  const n=e.target.closest('[data-nact]');
+  if(n){
+    if(n.dataset.nact==='toggle') toggleNotice(n.dataset.nid);
+    if(n.dataset.nact==='del') deleteNotice(n.dataset.nid);
+    if(n.dataset.nact==='time') editNoticeTime(n.dataset.nid);
+    return;
+  }
+  const b=e.target.closest('[data-act]'); if(!b)return;
+  const id=b.dataset.id;
+  if(b.dataset.act==='detail') openDrawer(id);
+  if(b.dataset.act==='unban') unbanUser(id);
+});
+
+// ---------- 密码门（201301，只存 sha256，源码里看不到明文）----------
+const GATE_HASH='15c93df17e8a3108d0a102ddc66cec591ab5a11101c4035383c42002b3b35ca8';
+async function sha256hex(str){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function gateSubmit(){
+  const v=($('#gatePwd').value||'').trim();
+  const err=$('#gateErr');
+  if(!v){ err.textContent='请输入密码'; return; }
+  const h=await sha256hex(v);
+  if(h!==GATE_HASH){ err.textContent='密码不正确'; $('#gatePwd').value=''; return; }
+  err.textContent='';
+  sessionStorage.setItem('dsh_gate','1');
+  openGate();
+}
+function openGate(){
+  $('#gate').classList.add('hide');
+  const saved=localStorage.getItem('dsh_gh_cfg');
+  if(saved){ bootLogin(); } else { $('#login').classList.remove('hide'); }
+}
+$('#btnGate').onclick=gateSubmit;
+$('#gatePwd').addEventListener('keydown',e=>{ if(e.key==='Enter') gateSubmit(); });
+
+// ---------- 启动 ----------
+function bootLogin(){
+  const saved=localStorage.getItem('dsh_gh_cfg');
+  if(!saved){ $('#login').classList.remove('hide'); return; }
+  try{
+    const o=JSON.parse(saved); Object.assign(CFG,o);
+    $('#repo').value=CFG.repo; $('#branch').value=CFG.branch; $('#pat').value=CFG.pat;
+    login();
+  }catch(e){ $('#login').classList.remove('hide'); }
+}
+(function boot(){
+  if(sessionStorage.getItem('dsh_gate')==='1'){ openGate(); }
+})();
+</script>
+</body>
+</html>

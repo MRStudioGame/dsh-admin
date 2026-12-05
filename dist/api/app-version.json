@@ -1,0 +1,27 @@
+{
+  "app": "DeepSeek Harness Move",
+  "package": "com.dshmove.app",
+  "channel": "stable",
+  "version": "4.0.8",
+  "build": 400800,
+  "minSdk": 26,
+  "date": "2026-12-05",
+  "notes": "v4.0.8：本次更新修复了一些已知问题。",
+  "changelog": [
+    "新增全局控制台：管理端可一键暂停所有服务（全体/个别用户），自定义公告标题与内容；封禁账号必填原因与解封日期；客服消息收发与主动私信",
+    "客户端：命中暂停服务/封禁时全屏拦截，封禁页显示原因、解封时间与申诉入口",
+    "签到阶梯按 2026-12-07 正式首发周起算，此前预热期每日 5000；签到从活动页移除，回归积分体系",
+    "富文本全面重构：行内代码不吞后续内容、HTML 内联样式真实生效、表格保留表头、加粗斜体删除线正确解析、代码块去冗余面板；5 项 Widget Test 全过",
+    "安装包：arm64-v8a，58.4 MB（61,184,427 字节）"
+  ],
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.0.8-arm64.apk",
+  "apkFallbackUrls": [
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.8-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.8-arm64.apk"
+  ],
+  "md5": "684b0c35e9615031ae583bfedf824719",
+  "sha256": "0267b404a9cbbdf50b06d79c8e0503fd2febddb559726a051aaee784951c78cc",
+  "size": 61184427,
+  "supportEmail": "abcdefg1230852@qq.com",
+  "force": false
+}
