@@ -2,25 +2,24 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.0.3",
-  "build": 400300,
+  "version": "4.0.5",
+  "build": 400500,
   "minSdk": 26,
   "date": "2026-12-05",
-  "notes": "v4.0.3：本次更新修复了一些已知问题。",
+  "notes": "v4.0.5：本次更新修复了一些已知问题。",
   "changelog": [
-    "活动页恢复为两个活动：每日签到 + 邀请好友领积分（原宣传视频活动保留）",
-    "基层提示词与执行框架更新为交接文档最新版（最高优先级行动准则）",
-    "App↔网页端云同步：按用户名双写双读 data/users/<用户名>.json，填同一个 GitHub token 即双向同步",
-    "管理端修复：用户页真实显示所有账号（ntfy 队列 + GitHub data/users），新老账号均可管理",
-    "安装包：arm64-v8a，58.5 MB（61,315,499 字节），SHA-256 82962ad1729b5d50fa090a884a9447627821c732c4215f9611c2a04ff058a014"
+    "网页端与App改为零配置同步：通过公共同步通道自动同步账号/积分/签到/邀请/会话，用户无需填写任何token",
+    "网页端按「把软件搬进网页」重做：完整对话界面、Markdown渲染、活动中心、工作模式弹窗提示下载App",
+    "管理端用户页修复：GitHub账号优先加载，不再被慢速队列阻塞，账号真实可见可管理",
+    "安装包：arm64-v8a，58.5 MB（61,315,499字节）"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.0.3-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.0.5-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.3-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.3-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.5-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.5-arm64.apk"
   ],
-  "md5": "150c5324d664a120353ec2fe60a0fb28",
-  "sha256": "82962ad1729b5d50fa090a884a9447627821c732c4215f9611c2a04ff058a014",
+  "md5": "cdd7fc8755bac2252265d16b087e1245",
+  "sha256": "a725dc7fcbd34be0d17abfc18569b548f7b088f1e1aba09c761a4934a315662b",
   "size": 61315499,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
