@@ -2,25 +2,27 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.0.0",
-  "build": 400000,
+  "version": "4.0.1",
+  "build": 400100,
   "minSdk": 26,
   "date": "2026-12-05",
-  "notes": "v4.0.0：本次更新修复了一些已知问题。",
+  "notes": "v4.0.1：本次更新修复了一些已知问题。",
   "changelog": [
-    "每日签到全新阶梯：首发周 10 万（工作日 1 万 / 周末 2.5 万）、第二周 8 万（8 千 / 2 万）、第三周起 7 万（按星期固定循环）",
-    "签到积分当天 24:00 清零、绝不累积到第二天、漏签不补；连续签到 6 天周六额外弹窗祝贺",
-    "签到页新增周末狂欢高亮、阶段标签、强制提示语与高级领取动画（粒子爆散 + 数字放大）",
-    "「每日签到」与「邀请好友领积分」两个活动统一放入原有的活动入口；积分组每个入口都有独立 SVG 图标",
-    "安装包：arm64-v8a，58.4 MB（61,249,963 字节），SHA-256 d5b78c97ad023a84f0b5e4a7bc79cfc7e1616add62084a0989ba897c9460702d"
+    "新增网页端（官网首页「网页端」按钮，ios/android 都能使用）：仅对话，工作模式点击弹窗提示下载 App",
+    "网页端与 App 可通过同一个 GitHub token 双向同步账号 / 积分 / 签到 / 邀请 / 会话",
+    "均衡统一为单一模型：对话自动用内置 DS 双 key，工作自动用 workbuddy 多模型，同一基层提示词",
+    "使用均衡模型按 1 token = 1.7 积分扣费；积分不足时提示且禁止使用",
+    "修复启动白屏：启动页淡出不再归零，并显示「正在准备，请稍候…」与进度条",
+    "富文本：代码块头部去冗余字样、流式半闭合容错；HTML 内联样式渲染器就位",
+    "安装包：arm64-v8a，58.4 MB（61,249,963 字节），SHA-256 39638b3da012937867be1bea1bf75d4363f3ab83bec7a27f5d3401a4e6f63c88"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.0.0-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.0.1-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.0-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.0-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.1-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.0.1-arm64.apk"
   ],
-  "md5": "2df5111ff24a7b412c1be34140f79033",
-  "sha256": "d5b78c97ad023a84f0b5e4a7bc79cfc7e1616add62084a0989ba897c9460702d",
+  "md5": "5e5d1e7bbfab170e2073096916694a7e",
+  "sha256": "39638b3da012937867be1bea1bf75d4363f3ab83bec7a27f5d3401a4e6f63c88",
   "size": 61249963,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
