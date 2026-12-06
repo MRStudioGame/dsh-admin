@@ -2,7 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/store/auth'
-import { sendCommand, pullUserMessages, pullRedeems } from '@/mock/controlBus'
+import { sendCommand, pullUserMessages, pullRedeems, grantAll } from '@/mock/controlBus'
 
 // v4.0.7：全局控制台 —— 暂停服务 / 封禁 / 客服私信
 const auth = useAuthStore()
@@ -72,11 +72,22 @@ async function quickReply() {
   replyText.value = ''
 }
 
+async function doGrantAll() {
+  const ok = await grantAll(50000, '补贴', 'subsidy-' + Date.now())
+  ElMessage[ok ? 'success' : 'error'](ok ? '已下发全员补贴 5 万积分（备注：补贴）' : '下发失败')
+}
+
 onMounted(refreshMessages)
 </script>
 
 <template>
   <div class="page">
+    <div class="panel-card">
+      <div class="panel-title">全员补贴（真实发放）</div>
+      <div class="hint">给所有已注册用户增量发放 5 万积分，备注「补贴」；App 端按补贴ID去重，每人只领一次。</div>
+      <div class="row"><el-button type="success" @click="doGrantAll">发放全员补贴 50,000</el-button></div>
+    </div>
+
     <div class="panel-card">
       <div class="panel-title">暂停服务（一键开关）</div>
       <div class="row">

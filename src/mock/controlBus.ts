@@ -2,7 +2,9 @@
 export const ADMIN_TOPIC = 'dshctrl_4f8a2b91c7d30e6a'
 export const USER_TOPIC = 'dshuser_9e2c7a14b8f30d51'
 export const REDEEM_TOPIC = 'dshredeem_3c8a91f2b7d40e6a'
+export const GRANT_TOPIC = 'dshgrant_6e4c8a12f30d9b75'
 const ADMIN_URL = `https://ntfy.sh/${ADMIN_TOPIC}`
+const GRANT_URL = `https://ntfy.sh/${GRANT_TOPIC}`
 const USER_URL = `https://ntfy.sh/${USER_TOPIC}`
 
 /** 下发控制指令（暂停服务 / 封禁 / 解封 / 客服回复 / 私信） */
@@ -12,6 +14,18 @@ export async function sendCommand(cmd: Record<string, unknown>): Promise<boolean
       method: 'POST',
       headers: { 'Content-Type': 'text/plain', 'X-Title': 'dshctrl' },
       body: JSON.stringify({ ...cmd, at: Date.now() }),
+    })
+    return res.ok
+  } catch { return false }
+}
+
+/** 全员补贴：增量发放到独立 grant 队列，App 端去重领取 */
+export async function grantAll(delta: number, reason: string, grantId: string): Promise<boolean> {
+  try {
+    const res = await fetch(GRANT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain', 'X-Title': 'dshgrant' },
+      body: JSON.stringify({ op: 'add_points', target: 'all', delta, reason, grantId, at: Date.now() }),
     })
     return res.ok
   } catch { return false }
