@@ -2,23 +2,23 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.2.2",
-  "build": 420200,
+  "version": "4.2.3",
+  "build": 420300,
   "minSdk": 26,
   "date": "2026-12-06",
-  "notes": "v4.2.2：管理端额度刷新 + 官网免费模型总消耗。",
+  "notes": "v4.2.3：切换会话自动定位最新消息 + 键盘自适应。",
   "changelog": [
-    "管理端看板新增「刷新额度」按钮，直连官方接口实时刷新两路 API 余额",
-    "官网首屏新增「免费模型总消耗：XXX token」小字（突出免费模型，数字适中）",
-    "App 上报累计 token（totalAll），官网读取最新累计值"
+    "修复切换历史会话停在顶部：会话加载完成首帧 + 切会话(didUpdateWidget)后 jumpTo 列表底部",
+    "富文本/图片异步渲染后二次滚动（120ms）确保停在最新消息",
+    "软键盘弹起/收起(didChangeMetrics)时保持最新消息可见"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.2-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.3-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.2-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.2-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.3-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.3-arm64.apk"
   ],
-  "md5": "39e8397c7a195f29915561b9840fb425",
-  "sha256": "656c301b06edcb3d2b687e58d27be20dbf55c31c26d9437e30cbb97cd999e2e1",
+  "md5": "e27a614c48f0f78668e93e17c07ecc48",
+  "sha256": "46bf08a246ce6d367208ae000abcd5d3a5d64a7cbebea076995908d64e935a3a",
   "size": 61191159,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
