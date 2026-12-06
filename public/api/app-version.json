@@ -2,25 +2,24 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.2.4",
-  "build": 420400,
+  "version": "4.2.5",
+  "build": 420500,
   "minSdk": 26,
   "date": "2026-12-06",
-  "notes": "v4.2.4：余额0拦截 + 上下文滑动截断 + 流水token明细。",
+  "notes": "v4.2.5：扣费强校验（token×1.3），输入/输出/总量三者一致。",
   "changelog": [
-    "余额为0时阻断均衡模型请求并弹自研提示（充值/配置自己的API Key），自定义API Key免单",
-    "上下文滑动窗口：只保留最近8轮对话+4000字符摘要，杜绝长会话发「嗯」也扣几千积分",
-    "请求前打印 payload 字符数到 DebugLog",
-    "积分明细每条扣费显示「本次消耗：输入X tokens / 输出Y tokens」"
+    "扣费强校验：promptTokens + completionTokens = totalTokens，严格 totalTokens × 1.3 扣费",
+    "对话模式硬上限 3000 token（3900 积分），工作模式 15000 token，杜绝2万积分暴扣",
+    "debug 明细记录 in/out/total × 1.3 = charged，流水与扣费完全一致"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.4-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.5-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.4-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.4-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.5-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.5-arm64.apk"
   ],
-  "md5": "9b88fba448e36f887b127752f8c97ccd",
-  "sha256": "4973abfd033dc3c23db47c5a94c54be1d933c67ebbb625c20c61fcc9336216ff",
-  "size": 61191163,
+  "md5": "0b1cf713bfb706e1756f740478494a76",
+  "sha256": "112684286aa526c02e0ffcccd073c69fe76658e28ec63688c4630b3421a5cc78",
+  "size": 61191159,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
