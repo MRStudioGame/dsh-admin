@@ -2,22 +2,23 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.1.6",
-  "build": 410600,
+  "version": "4.1.7",
+  "build": 410700,
   "minSdk": 26,
   "date": "2026-12-06",
-  "notes": "v4.1.6：修复邀请码大小写导致自己生成的码用不了。",
+  "notes": "v4.1.7：修复积分扣费（严格按 token×1.7）+ 积分明细显示收支。",
   "changelog": [
-    "邀请码统一大写规范化：生成/使用/存储/快照恢复全部归一，消除大小写差异导致自己的码无法使用",
-    "邀请页与注册页输入邀请码自动转大写，自己生成的码首次使用可正常领取 200 积分"
+    "修复「你好扣 3000+ 积分」：流式请求显式请求 usage，修复 [DONE] 提前 break 漏掉 usage，现在按服务端真实 token 扣费",
+    "真机实测：你好 → 185 token × 1.7 = 315 积分（自检 20/20）",
+    "积分明细页改为显示全部收支：消耗红色负数、增加绿色正数（签到/邀请/兑换/充值都会显示）"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.1.6-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.1.7-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.6-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.6-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.7-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.7-arm64.apk"
   ],
-  "md5": "1c4a0adbe87fdcb0446ca43b87307c28",
-  "sha256": "772f29ac8f989590384e1e2938f00b35f0d7815d499feb349570acef140ec22b",
+  "md5": "bc6e82bdabdaa8478785255d47074558",
+  "sha256": "f782627f68594a3d5cff8fd477af79225c5553afc38988ffd1c541685fe2423a",
   "size": 61191159,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
