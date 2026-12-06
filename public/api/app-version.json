@@ -2,25 +2,22 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.1.4",
-  "build": 410400,
+  "version": "4.1.5",
+  "build": 410500,
   "minSdk": 26,
   "date": "2026-12-06",
-  "notes": "v4.1.4：全局鉴权拦截与供应商脱敏。",
+  "notes": "v4.1.5：修复导入历史对话提示没有找到任何对话。",
   "changelog": [
-    "全局鉴权拦截：游客发送消息/切换模型/工作模式时强制弹自研注册登录弹窗（放大回弹+背景模糊）",
-    "供应商脱敏：UI 不再显示 WorkBuddy/DeepSeek 等真实供应商名，统一显示均衡模型",
-    "kkxl 账号补发 10 万积分（经控制面下发）",
-    "新人注册 10 万积分 + 同设备注销换号继承防刷（3.9.1 既有机制）",
-    "积分到账炫酷礼物动画（粒子+数字+开心收下，3.9.0 既有机制）"
+    "修复导入历史对话：兼容角色/日记备份等非 DeepSeek 导出格式（{data:{diary/prompts}}），自动提取 content 文本组成会话",
+    "导入实测：52 条日记备份从「0 条消息」变为「1 个会话 52 条消息」，Widget Test 通过"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.1.4-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.1.5-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.4-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.4-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.5-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.5-arm64.apk"
   ],
-  "md5": "0b2f8ecaa3a421671da538c5a6a780d5",
-  "sha256": "65bb2b6dbde2b6157eeb63c3cc13d1bc7542cbc473e87a8c51fbc4252326bc20",
+  "md5": "71486d4275bedd70964d2dd576a1fcda",
+  "sha256": "68d4868b73c055b10a27215f261859479a61c718bbfd9a7dcb6c3361dca6ce0c",
   "size": 61191159,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
