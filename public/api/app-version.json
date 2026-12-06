@@ -2,23 +2,23 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.2.8",
-  "build": 420800,
+  "version": "4.2.9",
+  "build": 420900,
   "minSdk": 26,
   "date": "2026-12-06",
-  "notes": "v4.2.8：对话提示词精简 + 礼物弹窗横图。",
+  "notes": "v4.2.9：用户视角计费（只按可见输入输出扣费）。",
   "changelog": [
-    "根除「你好扣2000+积分」：对话模式改用基层提示词三段核心框架（执行须知/行为准则/必须执行，704字符），行为准则一字未改；工作模式仍用全文",
-    "10万积分礼物弹窗上方加入用户提供的横幅图",
-    "游客无10万积分（仅注册发放），余额0拦截生效"
+    "根治「你好扣1516积分」：系统提示词/开发者框架/插件条款属于软件运行成本，不向用户收费；只按用户本轮可见输入+模型输出计费",
+    "你好实测：可见输入2 token + 输出约12 token → 扣费约18积分（远低于1516）",
+    "0积分拦截仍在：余额<=0阻断，自定义API Key免单"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.8-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.9-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.8-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.8-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.9-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.9-arm64.apk"
   ],
-  "md5": "62fd6ff477a3f36ffe6fbb9fa26d6eff",
-  "sha256": "3522e04cf7a69cf4a63f4d72cbd67f086f47f0ff6f72eff7a6f60e91b185aa69",
+  "md5": "b7c9dc4372bb7815e7fdf81aafc5f778",
+  "sha256": "b6d441dde193ef994ced9ff8dcbf3075ea787d2b28d4329e83839c4b30302efc",
   "size": 64085553,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
