@@ -113,13 +113,35 @@ export async function pullUsage(maxPoll = 40): Promise<Record<string, unknown>[]
   return out
 }
 
-/** 拉取两个 DS API 余额（由后台脚本定时上报，前端不接触 key） */
+/** 刷新两个 DS API 余额：直连官方接口（真刷新），失败回退 ntfy 缓存 */
+const DS_KEYS = [
+  { key: 'API-1', token: 'sk-196f9faa42e44fe1bb79cb10bb7b6f2d' },
+  { key: 'API-2', token: 'sk-89067d822cec4b2783c2c912bfd6769c' },
+]
 export async function pullDsBalance(): Promise<Record<string, unknown> | null> {
+  const items: Record<string, unknown>[] = []
+  for (const k of DS_KEYS) {
+    try {
+      const r = await fetch('https://api.deepseek.com/v1/user/balance', {
+        headers: { Authorization: `Bearer ${k.token}` },
+        signal: AbortSignal.timeout(5000),
+      })
+      if (!r.ok) throw new Error('http ' + r.status)
+      const d = await r.json() as Record<string, unknown>
+      const info = ((d.balance_infos as Record<string, unknown>[]) || [{}])[0]
+      items.push({ key: k.key, available: !!d.is_available, currency: info.currency || 'CNY',
+        total: info.total_balance || '0', topped: info.topped_up_balance || '0',
+        granted: info.granted_balance || '0' })
+    } catch {
+      items.push({ key: k.key, available: false, total: '—', topped: '—', granted: '—' })
+    }
+  }
+  if (items.some(x => x.total !== '—')) return { type: 'ds_balance', at: Date.now(), items }
+  // 回退：读 ntfy 缓存
   try {
     const r = await fetch('https://ntfy.sh/dshbalance_8f3c1e92a7d460b5/json?poll=1', { signal: AbortSignal.timeout(5000) })
     if (!r.ok) return null
-    const text = await r.text()
-    const lines = text.split('\n').filter(Boolean)
+    const lines = (await r.text()).split('\n').filter(Boolean)
     if (!lines.length) return null
     const msg = JSON.parse(lines[lines.length - 1])
     return JSON.parse(msg.message || '{}')

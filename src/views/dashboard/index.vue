@@ -205,6 +205,10 @@ function renderCharts() {
 // ── 实时订阅 ──
 let unsubs: (() => void)[] = []
 
+async function refreshBalance() {
+  dsBalance.value = await pullDsBalance()
+}
+
 onMounted(async () => {
   usage.value = await pullUsage()
   dsBalance.value = await pullDsBalance()
@@ -298,7 +302,10 @@ const usageByDay = computed(() => {
       </div>
     </div>
     <div class="panel-card" style="margin-bottom:16px">
-      <div class="panel-title">内置 DS API 余额（两路自动轮换）</div>
+      <div class="panel-title" style="display:flex;align-items:center;gap:12px">
+        <span>内置 DS API 余额（两路自动轮换）</span>
+        <el-button size="small" @click="refreshBalance">刷新额度</el-button>
+      </div>
       <div v-if="dsBalance && dsBalance.items" class="row" style="gap:16px">
         <div v-for="it in dsBalance.items" :key="it.key" style="padding:8px 14px;border-radius:8px;background:#0f1420">
           <div style="font-size:12px;color:#93a1b1">{{ it.key }}</div>

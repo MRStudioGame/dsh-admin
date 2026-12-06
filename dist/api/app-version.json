@@ -2,23 +2,23 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.2.0",
-  "build": 420000,
+  "version": "4.2.1",
+  "build": 420100,
   "minSdk": 26,
   "date": "2026-12-06",
-  "notes": "v4.2.0：根治工作模式乱扣（无usage时估算硬上限1000token）。",
+  "notes": "v4.2.1：兼容 DeepSeek 新版导出格式（export_format_version）。",
   "changelog": [
-    "定位乱扣根因：工作模式 workbuddy 不返回 usage，本地估算把长输出算成几千 token",
-    "修复：无 usage 时降级估算硬上限 1000 token（最多 1300 积分），系统提示词/工具schema/控件树不参与计费",
-    "自检实测：你好×2 → 158 + 254 积分，均衡通道 HTTP 200，21/21 全过"
+    "兼容 DeepSeek 新版导出：顶层含 export_format_version 时走深递归寻址，提取任意嵌套深度的会话列表",
+    "解析失败给友好中文提示「数据结构不兼容，请确认是否为最新版官方导出包」",
+    "单元测试 3/3：新版结构、深层嵌套、友好提示全过；user/assistant 正文与时间戳准确提取"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.0-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.1-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.0-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.0-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.1-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.1-arm64.apk"
   ],
-  "md5": "7f887780947b308d46db43ad8a95617b",
-  "sha256": "fa9312aab5e332e42131f57ff8c2f16ae80354213fdc354021dde90b69360900",
+  "md5": "7abd2ff475d5d3fc282a6f6373701c14",
+  "sha256": "b8daab9f32044b350811082cb28bc99be62a3739e10593d6b318bfdd02a26985",
   "size": 61191159,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
