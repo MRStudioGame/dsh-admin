@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, computed, nextTick } from 'vue'
-import { pullUsage } from '@/mock/controlBus'
+import { pullUsage, pullDsBalance } from '@/mock/controlBus'
 import * as echarts from 'echarts'
 import { ElMessage } from 'element-plus'
 import { api } from '@/api'
@@ -207,6 +207,7 @@ let unsubs: (() => void)[] = []
 
 onMounted(async () => {
   usage.value = await pullUsage()
+  dsBalance.value = await pullDsBalance()
   await loadDashboard()
   // 启动模拟推送（真实后端时由 WebSocket 客户端替代）
   startRealtime()
@@ -274,6 +275,7 @@ function trendClass(t: number) {
   return t >= 0 ? 'up' : 'down'
 }
 const usageOpen = ref(false)
+const dsBalance = ref<Record<string, unknown> | null>(null)
 const usage = ref<Record<string, unknown>[]>([])
 const totalTokens = computed(() => usage.value.reduce((n, u) => n + Number(u.tokens || 0), 0))
 const usageByDay = computed(() => {
@@ -296,8 +298,17 @@ const usageByDay = computed(() => {
       </div>
     </div>
     <div class="panel-card" style="margin-bottom:16px">
-      <div class="panel-title">内置 DS API 余额</div>
-      <div style="font-size:12px;color:#93a1b1">两路内置 Key 自动轮换，余额以 DeepSeek 官网控制台为准。</div>
+      <div class="panel-title">内置 DS API 余额（两路自动轮换）</div>
+      <div v-if="dsBalance && dsBalance.items" class="row" style="gap:16px">
+        <div v-for="it in dsBalance.items" :key="it.key" style="padding:8px 14px;border-radius:8px;background:#0f1420">
+          <div style="font-size:12px;color:#93a1b1">{{ it.key }}</div>
+          <div :style="{fontSize:'18px',fontWeight:700,color: it.available ? '#16a34a' : '#dc2626'}">
+            ¥{{ it.total }} <span style="font-size:11px">{{ it.available ? '可用' : '欠费' }}</span>
+          </div>
+          <div style="font-size:11px;color:#6b7280">充值 ¥{{ it.topped }} · 赠送 ¥{{ it.granted }}</div>
+        </div>
+      </div>
+      <div v-else style="font-size:12px;color:#93a1b1">余额数据暂未同步（后台定时上报）。</div>
     </div>
     <!-- 时间维度筛选 -->
     <div class="toolbar">

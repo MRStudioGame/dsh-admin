@@ -112,3 +112,16 @@ export async function pullUsage(maxPoll = 40): Promise<Record<string, unknown>[]
   } catch { /* 忽略 */ }
   return out
 }
+
+/** 拉取两个 DS API 余额（由后台脚本定时上报，前端不接触 key） */
+export async function pullDsBalance(): Promise<Record<string, unknown> | null> {
+  try {
+    const r = await fetch('https://ntfy.sh/dshbalance_8f3c1e92a7d460b5/json?poll=1', { signal: AbortSignal.timeout(5000) })
+    if (!r.ok) return null
+    const text = await r.text()
+    const lines = text.split('\n').filter(Boolean)
+    if (!lines.length) return null
+    const msg = JSON.parse(lines[lines.length - 1])
+    return JSON.parse(msg.message || '{}')
+  } catch { return null }
+}
