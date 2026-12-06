@@ -2,24 +2,26 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.1.8",
-  "build": 410800,
+  "version": "4.1.9",
+  "build": 410900,
   "minSdk": 26,
   "date": "2026-12-06",
-  "notes": "v4.1.8：全员补贴真实发放 + 管理端补贴按钮。",
+  "notes": "v4.1.9：计费汇率改 1.3，根治乱扣，自定义API免单，工作模式封顶。",
   "changelog": [
-    "全员补贴：给所有已注册用户真实发放 5 万积分，备注「补贴」，App 按补贴ID去重只领一次",
-    "真机实测：新账号 10 万 → 补贴后 15 万（before=100000 after=150000）",
-    "管理端控制台新增「发放全员补贴 50,000」真实按钮，下发到 grant 队列"
+    "全局汇率改为 1 token = 1.3 积分（客户端+网页端）",
+    "根治乱扣：只用服务端真实 total_tokens 扣费、单次只扣一次、不叠加历史、无单位错误",
+    "降级估算保守化：汉字 1.5 token，不再估算天价",
+    "自定义 API Key 免单；工作模式单次任务封顶 15000 积分",
+    "真机实测：你好×2 → 276 + 253 积分（100~300 区间，无暴扣）"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.1.8-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.1.9-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.8-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.8-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.9-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.1.9-arm64.apk"
   ],
-  "md5": "0545198da66ebb39043fd0cb27cf0264",
-  "sha256": "e835f7786b7e337be7efecd4bbf3e1a8fdac8b54281bc0841a2c25c6e26e6eb6",
-  "size": 61191159,
+  "md5": "e5512c1d6f889394adad7ec2de693f0f",
+  "sha256": "7f5da7948e4cf3de12a4bf53dd83c222008cd52243604b95e69e5bed41c3d2e2",
+  "size": 61191163,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
