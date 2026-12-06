@@ -21,6 +21,7 @@ const banPermanent = ref(false)
 const messages = ref<Record<string, unknown>[]>([])
 const replyUser = ref('')
 const replyText = ref('')
+const replyDrafts = ref<Record<number, string>>({})
 const redeems = ref<Record<string, unknown>[]>([])
 
 async function applyPause() {
@@ -60,8 +61,9 @@ async function refreshMessages() {
 }
 
 async function sendReply(toUser: string, text: string,主动 = false) {
+  if (!toUser || !text || !text.trim()) { ElMessage.warning('回复内容不能为空'); return }
   const ok = await sendCommand({
-    op: 主动 ? 'support_send' : 'support_reply', target: toUser, text,
+    op: 主动 ? 'support_send' : 'support_reply', target: toUser, text: text.trim(),
   })
   ElMessage[ok ? 'success' : 'error'](ok ? '已发送' : '发送失败')
 }
@@ -143,8 +145,8 @@ onMounted(refreshMessages)
       <div v-for="(m, i) in messages" :key="i" class="box">
         <div><b>{{ m.username }}</b>：{{ m.text }}</div>
         <div class="row">
-          <el-input v-model="replyText" placeholder="回复内容" />
-          <el-button type="primary" @click="sendReply(String(m.username), replyText)">回复</el-button>
+          <el-input :model-value="replyDrafts[i] || ''" @update:model-value="replyDrafts[i] = $event" placeholder="回复内容" />
+          <el-button type="primary" @click="sendReply(String(m.username), replyDrafts[i] || ''); replyDrafts[i] = ''">回复</el-button>
         </div>
       </div>
       <div class="panel-title" style="margin-top:16px">主动私信</div>
