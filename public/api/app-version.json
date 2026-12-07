@@ -6,11 +6,10 @@
   "build": 430100,
   "minSdk": 26,
   "date": "2026-12-07",
-  "notes": "v4.3.1：公告模式（最后通牒）。",
+  "notes": "v4.3.1: notice mode and final ultimatum",
   "changelog": [
-    "新增可关闭公告模式：控制面下发 op=notice 后全屏显示标题+内容，用户点「我知道了，继续使用」关闭，不封死软件",
-    "同一公告按 grantId 本机去重，已读不再重复弹",
-    "已下发最后通牒：尽快更新最新版本，工作室明日对老版本账号数据清理"
+    "Dismissible announcement mode: control-plane op=notice shows title+body with an I know button",
+    "Same announcement deduplicated by grantId; final ultimatum delivered to all users"
   ],
   "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.3.1-arm64.apk",
   "apkFallbackUrls": [
