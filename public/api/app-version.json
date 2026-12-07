@@ -2,23 +2,24 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.3.0",
-  "build": 430000,
+  "version": "4.3.1",
+  "build": 430100,
   "minSdk": 26,
   "date": "2026-12-07",
-  "notes": "v4.3.0：汇率恢复为 1 token = 1.7 积分。",
+  "notes": "v4.3.1：公告模式（最后通牒）。",
   "changelog": [
-    "全局汇率恢复：1 token = 1.7 积分（客户端常量、网页端显示+公式、自检、测试全部同步）",
-    "单条扣费硬上限相应调整为 3000 token × 1.7 = 5100 积分"
+    "新增可关闭公告模式：控制面下发 op=notice 后全屏显示标题+内容，用户点「我知道了，继续使用」关闭，不封死软件",
+    "同一公告按 grantId 本机去重，已读不再重复弹",
+    "已下发最后通牒：尽快更新最新版本，工作室明日对老版本账号数据清理"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.3.0-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.3.1-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.3.0-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.3.0-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.3.1-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.3.1-arm64.apk"
   ],
-  "md5": "1db2435539959bbb52c9ced29f54c95a",
-  "sha256": "7d5c808d7eb58969c7549bab1a6833f12af567011360167fd37b066bde303b22",
-  "size": 64085557,
+  "md5": "bc8fd9cb4c26ac1c4ce8edf8755f25ef",
+  "sha256": "9c52a320986416c068f16aa7d30b42fdcc3e28708b2c6f770a6e204110937d8d",
+  "size": 64085553,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
