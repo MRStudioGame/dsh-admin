@@ -2,23 +2,27 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.3.1",
-  "build": 430100,
+  "version": "4.4.0",
+  "build": 440000,
   "minSdk": 26,
   "date": "2026-12-07",
-  "notes": "v4.3.1: notice mode and final ultimatum",
+  "notes": "v4.4.0：积分体系调整 + 毕业阶段欢迎弹窗。",
   "changelog": [
-    "Dismissible announcement mode: control-plane op=notice shows title+body with an I know button",
-    "Same announcement deduplicated by grantId; final ultimatum delivered to all users"
+    "新人注册积分 100000 → 8000（7天有效，过期清零）",
+    "每日签到 5000 → 1000（当日有效，24:00清零）",
+    "注册礼物弹窗去掉横图，改为礼物emoji图标；文案改8000",
+    "毕业阶段欢迎弹窗：更新到本版本首次进入弹出，庆祝感，可领2000积分（2天有效）",
+    "预留热更新公告通道：config/hot_config.json 的 notice 字段可推送公告给所有版本",
+    "老版本用均衡模型仍拦截「请更新最新版」"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.3.1-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.4.0-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.3.1-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.3.1-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.4.0-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.4.0-arm64.apk"
   ],
-  "md5": "bc8fd9cb4c26ac1c4ce8edf8755f25ef",
-  "sha256": "9c52a320986416c068f16aa7d30b42fdcc3e28708b2c6f770a6e204110937d8d",
-  "size": 64085553,
+  "md5": "04cfe4d52231eb6c6aa6fc949e5b3983",
+  "sha256": "d19fc2c2c7223c0be47c7faaf602eb3c984dc5be2b1b6b9b3f6c88af7ca36ffb",
+  "size": 64085557,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
