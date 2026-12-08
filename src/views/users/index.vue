@@ -40,6 +40,15 @@ async function load() {
     const r = await api.users({ ...query })
     list.value = r.list
     total.value = r.total
+    // v4.4.4：应用云端封禁名单（同源 JSON），保证管理端状态与实际封禁一致
+    try {
+      const resp = await fetch('/api/banned_users.json')
+      if (resp.ok) {
+        const cfg = await resp.json() as { banned_users?: string[] }
+        const banned = new Set(cfg.banned_users || [])
+        list.value = list.value.map((u) => banned.has(u.username) ? { ...u, status: 'banned' as unknown as typeof u.status } : u)
+      }
+    } catch { /* ignore */ }
   } finally {
     loading.value = false
   }
