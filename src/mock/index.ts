@@ -128,13 +128,20 @@ async function syncAccountsFromQueue(): Promise<{ added: number; updated: number
     }
     // ③ 应用控制面永久封禁状态，管理端与 App 实际封禁保持一致
     const banned = await pullBannedUsers()
+    let banChanged = false
     if (banned.length) {
-      users = users.map((u) => banned.includes(u.username) ? { ...u, status: 'banned' as const } : u)
+      users = users.map((u) => {
+        if (banned.includes(u.username) && u.status !== 'banned') {
+          banChanged = true
+          return { ...u, status: 'banned' as const }
+        }
+        return u
+      })
     }
-    if (added || updated) {
+    if (added || updated || banChanged) {
       saveRows('users', users)
       audit('同步客户端账号', '队列 + GitHub 数据面',
-        '新增 ' + added + ' / 更新 ' + updated)
+        '新增 ' + added + ' / 更新 ' + updated + (banChanged ? ' / 封禁状态已同步' : ''))
     }
     return { added, updated }
   })().finally(() => { _syncing = null })

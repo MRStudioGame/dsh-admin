@@ -35,6 +35,17 @@ export async function grantAll(delta: number, reason: string, grantId: string): 
 /** 拉取控制面 ban 指令中被永久封禁的账号名（用于管理端状态同步）。 */
 export async function pullBannedUsers(maxPoll = 30): Promise<string[]> {
   const out = new Set<string>()
+  // ① 云端 hot_config.json 的 banned_users（准确、可控，优先）
+  try {
+    const r = await fetch('https://mrstudiogame.github.io/dsh-move/config/hot_config.json', { signal: AbortSignal.timeout(5000) })
+    if (r.ok) {
+      const cfg = await r.json() as Record<string, unknown>
+      const list = cfg.banned_users
+      if (Array.isArray(list)) for (const u of list) if (typeof u === 'string' && u) out.add(u)
+      if (out.size) return [...out]
+    }
+  } catch { /* fallthrough */ }
+  // ② ntfy 控制面（补充）
   for (let i = 0; i < maxPoll; i++) {
     try {
       const res = await fetch(`${ADMIN_URL}/json?poll=1`, { signal: AbortSignal.timeout(4000) })
