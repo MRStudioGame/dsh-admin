@@ -126,6 +126,11 @@ async function syncAccountsFromQueue(): Promise<{ added: number; updated: number
       const m = mergeAccounts(users, cloud)
       users = m.users; added += m.added
     }
+    // ③ 应用控制面永久封禁状态，管理端与 App 实际封禁保持一致
+    const banned = await pullBannedUsers()
+    if (banned.length) {
+      users = users.map((u) => banned.includes(u.username) ? { ...u, status: 'banned' as const } : u)
+    }
     if (added || updated) {
       saveRows('users', users)
       audit('同步客户端账号', '队列 + GitHub 数据面',

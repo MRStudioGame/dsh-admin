@@ -32,6 +32,28 @@ export async function grantAll(delta: number, reason: string, grantId: string): 
 }
 
 /** 拉取用户上行（客服消息 / 申诉） */
+/** 拉取控制面 ban 指令中被永久封禁的账号名（用于管理端状态同步）。 */
+export async function pullBannedUsers(maxPoll = 30): Promise<string[]> {
+  const out = new Set<string>()
+  for (let i = 0; i < maxPoll; i++) {
+    try {
+      const res = await fetch(`${ADMIN_URL}/json?poll=1`, { signal: AbortSignal.timeout(4000) })
+      if (!res.ok) break
+      const rows = await res.json() as Array<{ message?: string }>
+      for (const r of rows) {
+        if (!r.message) continue
+        let o: Record<string, unknown>
+        try { o = JSON.parse(r.message) } catch { continue }
+        if (o.op !== 'ban' || o.until !== '永久') continue
+        const targets = Array.isArray(o.targets) ? o.targets : (typeof o.target === 'string' && o.target !== 'all' ? [o.target] : [])
+        for (const t of targets) if (typeof t === 'string' && t) out.add(t)
+      }
+      break
+    } catch { break }
+  }
+  return [...out]
+}
+
 export async function pullUserMessages(maxPoll = 20): Promise<Record<string, unknown>[]> {
   const out: Record<string, unknown>[] = []
   const seen = new Set<string>()
