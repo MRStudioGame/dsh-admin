@@ -17,12 +17,12 @@ const menus = [
   { key: 'dashboard', title: '实时监控看板', icon: Odometer, path: '/dashboard', group: '概览' },
   { key: 'users', title: '用户账号管理', icon: User, path: '/users', group: '用户与设备' },
   { key: 'devices', title: '设备绑定管理', icon: Monitor, path: '/devices', group: '用户与设备' },
+  { key: 'control', title: '运营控制 · 客服/关服/封禁', icon: Lock, path: '/control', group: '运营' },
   { key: 'tasks', title: '任务日志管理', icon: List, path: '/tasks', group: '运营' },
   { key: 'audit', title: '操作审计日志', icon: Document, path: '/audit', group: '运营' },
   { key: 'plugins', title: '插件全生命周期', icon: Box, path: '/plugins', group: '产品' },
   { key: 'plugins-apply', title: '插件申请管理', icon: Files, path: '/plugins/apply', group: '产品' },
   { key: 'releases', title: '客户端版本发布', icon: Upload, path: '/releases', group: '产品' },
-  { key: 'control', title: '全局控制台', icon: Lock, path: '/control', group: '系统' },
   { key: 'settings', title: '系统全局配置', icon: Setting, path: '/settings', group: '系统' },
 ]
 
