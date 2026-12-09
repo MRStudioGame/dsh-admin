@@ -10,10 +10,11 @@ export function detectDevice(): DeviceKind {
   const ua = navigator.userAgent.toLowerCase()
   const w = window.innerWidth
   const touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0
-  if (/android|iphone|ipad|ipod|mobile|harmony/.test(ua)) {
-    return w >= 768 && w <= 1024 ? 'tablet' : 'mobile'
-  }
-  if (w <= 820 && touch) return 'tablet'
+  const mobileUA = /android|iphone|ipad|ipod|mobile|harmony/.test(ua)
+  // 以视口宽度为准（CDP 模拟 / 真机都适用）：<=820 视为移动布局
+  if (w <= 820) return 'mobile'
+  if (w > 820 && w <= 1024 && (mobileUA || touch)) return 'tablet'
+  if (mobileUA) return 'mobile'
   return 'desktop'
 }
 
