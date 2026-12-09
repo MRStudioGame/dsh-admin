@@ -40,17 +40,19 @@ async function load() {
     const r = await api.users({ ...query })
     list.value = r.list
     total.value = r.total
-    // v4.4.4：应用封禁名单（版本<4.4.1，硬编码兜底 + 同源 JSON 覆盖）
-    const HARD_BANNED = ['19993378291', '一颗心的距离', '啊啾', '除了死亡都是擦伤', 'xinn', '盛姒']
-    const banned = new Set<string>(HARD_BANNED)
+    // v4.4.4：彻底删除版本<4.4.1账号 —— 从列表与计数中移除，不再显示
+    const HARD_DELETED = ['19993378291', '一颗心的距离', '啊啾', '除了死亡都是擦伤', 'xinn', '盛姒', '琳琳', '宇宇', '沈念']
+    const deleted = new Set<string>(HARD_DELETED)
     try {
       const resp = await fetch('/api/banned_users.json?t=' + Date.now())
       if (resp.ok) {
-        const cfg = await resp.json() as { banned_users?: string[] }
-        for (const u of (cfg.banned_users || [])) banned.add(u)
+        const cfg = await resp.json() as { deleted_users?: string[]; banned_users?: string[] }
+        for (const u of (cfg.deleted_users || cfg.banned_users || [])) deleted.add(u)
       }
     } catch { /* 硬编码兜底 */ }
-    list.value = list.value.map((u) => banned.has(u.username) ? { ...u, status: 'banned' as unknown as typeof u.status } : u)
+    const before = list.value.length
+    list.value = list.value.filter((u) => !deleted.has(u.username))
+    total.value = Math.max(0, total.value - (before - list.value.length))
   } finally {
     loading.value = false
   }

@@ -130,13 +130,10 @@ async function syncAccountsFromQueue(): Promise<{ added: number; updated: number
     const banned = await pullBannedUsers()
     let banChanged = false
     if (banned.length) {
-      users = users.map((u) => {
-        if (banned.includes(u.username) && u.status !== 'banned') {
-          banChanged = true
-          return { ...u, status: 'banned' as const }
-        }
-        return u
-      })
+      // v4.4.4：版本<4.4.1账号彻底删除（不是冻结），从数据源移除
+      const before = users.length
+      users = users.filter((u) => !banned.includes(u.username))
+      if (users.length !== before) banChanged = true
     }
     if (added || updated || banChanged) {
       saveRows('users', users)
