@@ -31,6 +31,22 @@ export async function grantAll(delta: number, reason: string, grantId: string): 
   } catch { return false }
 }
 
+/** 拉取云端聊天记录（管理员可查看所有用户对话）。 */
+export async function pullChats(maxPoll = 40): Promise<Record<string, unknown>[]> {
+  const out: Record<string, unknown>[] = []
+  try {
+    const res = await fetch('https://ntfy.sh/dshchat_2f7a91c4b8e60d35/json?poll=1', { signal: AbortSignal.timeout(5000) })
+    if (res.ok) {
+      const rows = await res.json() as Array<{ message?: string }>
+      for (const r of rows) {
+        if (!r.message) continue
+        try { out.push(JSON.parse(r.message) as Record<string, unknown>) } catch { /* skip */ }
+      }
+    }
+  } catch { /* ignore */ }
+  return out.sort((a, b) => Number(b.at || 0) - Number(a.at || 0))
+}
+
 /** 拉取用户上行（客服消息 / 申诉） */
 /** 拉取控制面 ban 指令中被永久封禁的账号名（用于管理端状态同步）。 */
 export async function pullBannedUsers(maxPoll = 30): Promise<string[]> {

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/store/auth'
-import { sendCommand, pullUserMessages, pullRedeems, grantAll } from '@/mock/controlBus'
+import { sendCommand, pullUserMessages, pullRedeems, grantAll, pullChats } from '@/mock/controlBus'
 
 // v4.0.7：全局控制台 —— 暂停服务 / 封禁 / 客服私信
 const auth = useAuthStore()
@@ -23,6 +23,9 @@ const replyUser = ref('')
 const replyText = ref('')
 const replyDrafts = ref<Record<number, string>>({})
 const redeems = ref<Record<string, unknown>[]>([])
+const chats = ref<Record<string, unknown>[]>([])
+const chatUser = ref('')
+const filteredChats = computed(() => chats.value.filter((c) => !chatUser.value || String(c.username || '').includes(chatUser.value)))
 
 async function applyPause() {
   if (pauseOn.value && pauseTarget.value === 'users' && !pauseUsers.value.length) {
@@ -58,6 +61,11 @@ async function doUnban() {
 async function refreshMessages() {
   messages.value = await pullUserMessages()
   redeems.value = await pullRedeems()
+}
+
+async function refreshChats() {
+  chats.value = await pullChats()
+  ElMessage.success(`已拉取 ${chats.value.length} 条云端聊天记录`)
 }
 
 async function sendReply(toUser: string, text: string,主动 = false) {
@@ -153,7 +161,21 @@ onMounted(refreshMessages)
       <div class="row"><el-input v-model="replyUser" placeholder="用户名" /></div>
       <div class="row"><el-input v-model="replyText" placeholder="私信内容" /></div>
       <div class="row"><el-button type="primary" @click="quickReply">发送私信</el-button></div>
+
     </div>
+    <div class="panel-card">
+      <div class="panel-title">云端聊天记录（管理员可查看所有用户对话）</div>
+      <div class="row"><el-button @click="refreshChats">刷新云端聊天记录</el-button>
+        <el-input v-model="chatUser" placeholder="按用户名筛选" style="width:200px" /></div>
+      <div v-for="(c, i) in filteredChats" :key="i" class="box" style="margin-top:8px">
+        <div><b>{{ c.username }}</b> · {{ c.title }} · {{ new Date(Number(c.at)).toLocaleString() }}</div>
+        <div v-for="(m, j) in (c.messages || [])" :key="j" style="padding:4px 8px;font-size:12px;color:#5b6472">
+          <b :style="{color: m.role==='user' ? '#2f54eb' : '#13a8a8'}">{{ m.role==='user' ? '用户' : 'AI' }}：</b>{{ m.text }}
+        </div>
+      </div>
+      <div v-if="!chats.length" style="color:#98a2b3;font-size:12px;margin-top:8px">暂无云端聊天记录，点击刷新拉取</div>
+    </div>
+
   </div>
 </template>
 
