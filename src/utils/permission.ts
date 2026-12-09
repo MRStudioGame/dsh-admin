@@ -5,8 +5,8 @@ import type { RoleCode } from '@/types'
 
 // 角色 → 可访问菜单 key 列表
 export const roleMenus: Record<RoleCode, string[]> = {
-  super: ['dashboard', 'users', 'devices', 'tasks', 'audit', 'plugins', 'plugins-apply', 'releases', 'settings'],
-  operator: ['dashboard', 'users', 'devices', 'tasks', 'plugins', 'plugins-apply', 'releases', 'settings'],
+  super: ['dashboard', 'users', 'devices', 'tasks', 'audit', 'plugins', 'plugins-apply', 'releases', 'control', 'settings'],
+  operator: ['dashboard', 'users', 'devices', 'tasks', 'plugins', 'plugins-apply', 'releases', 'control', 'settings'],
   viewer: ['dashboard', 'users', 'devices', 'tasks', 'audit'],
 }
 
