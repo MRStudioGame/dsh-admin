@@ -2,25 +2,27 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.4.2",
-  "build": 440200,
+  "version": "4.4.7",
+  "build": 440700,
   "minSdk": 26,
-  "date": "2026-12-08",
-  "notes": "v4.4.2：热更新插件 + 签到统一1000。",
+  "date": "2026-12-09",
+  "notes": "v4.4.7：账号数据云端化 + 登录修复 + 误封修复。",
   "changelog": [
-    "新增热更新插件：设置→插件→热更新插件，可实时刷新云端配置（公告/提示词/签到积分/新人奖励），无需重装",
-    "签到积分统一为每日 1000（修复旧阶梯规则与新常量冲突）",
-    "新人注册 8000 积分（7天有效）",
-    "签到积分与新人奖励支持云端热更新参数覆盖"
+    "账号数据云端化：登录后自动把凭证/积分/全部会话上传到云端 ntfy，退登或重装后凭同设备+密码自动找回",
+    "老账号升级后启动自动全量上传当前数据到云端",
+    "修复退登后重新登录失败：登录取消本机频控，反复试错不再锁死",
+    "修复全员误封/误清零：定向指令带 targets 时只认 targets，不再叠加 target=all 误伤全员",
+    "角色墙源代码保留但入口暂显示「正在开发中」",
+    "管理端新增云端聊天记录查看（管理员可查看所有用户对话）"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.4.2-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.4.7-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.4.2-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.4.2-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.4.7-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.4.7-arm64.apk"
   ],
-  "md5": "a0a6f63584f209698864f8b75b991bd8",
-  "sha256": "031bcbc3e6f3e1301d3b3750db1830b248bd6f5bae02a0dc1084287324042bb7",
-  "size": 64085553,
+  "md5": "e58b8c0b82edaf0f89d794fafda19000",
+  "sha256": "a10e37a32eacb27829ca870ab2e4cd378d071d474bff82608fc86cd5e58c6a17",
+  "size": 64564001,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
