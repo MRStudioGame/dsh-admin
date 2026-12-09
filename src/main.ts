@@ -10,6 +10,7 @@ import router from './router'
 import { permDirective } from './utils/permDirective'
 import { applyDeviceClass } from './utils/device'
 import './styles/index.css'
+import './styles/mobile.css'
 
 // 先识别设备再挂载，避免手机端首帧按桌面布局渲染后跳动
 applyDeviceClass()

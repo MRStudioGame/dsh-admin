@@ -1,0 +1,49 @@
+/* ===== DSH-Move 管理端移动端适配 v4.4.5 =====
+   6 条规则：抽屉菜单 / 筛选底部弹层 / 卡片列表 / 底部操作 / 全屏弹窗 / 点击交互
+   仅 @media (max-width:820px) 生效，电脑端 100% 不变。 */
+@media (max-width: 820px) {
+  /* 1. 侧边栏 → 抽屉 */
+  .mobile-menu-btn { display: inline-flex !important; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: 8px; border: 0; background: transparent; color: #fff; font-size: 20px; }
+  .side { position: fixed !important; z-index: 2000; left: 0; top: 0; bottom: 0; width: 82vw !important; max-width: 320px; transform: translateX(-102%); transition: transform .25s ease; box-shadow: 4px 0 24px rgba(0,0,0,.4); }
+  .side.open { transform: translateX(0) !important; }
+  .mobile-mask { position: fixed; inset: 0; z-index: 1999; background: rgba(0,0,0,.5); }
+  .main { margin-left: 0 !important; width: 100% !important; }
+  .top { padding-left: 8px !important; }
+  .crumb .c1, .crumb .sep { display: none; }
+
+  /* 2. 筛选区 → 紧凑；所有筛选条件收进 details（点击展开） */
+  .toolbar { flex-wrap: wrap; }
+  .toolbar .el-select, .toolbar .el-date-editor, .toolbar .el-input { flex: 1 1 45%; }
+  .page > .toolbar > .el-button:not(:first-child) { display: none; }
+  .toolbar .el-button.filter-toggle { display: inline-flex !important; }
+
+  /* 3. 表格 → 卡片（隐藏表头，td 竖排） */
+  .el-table { border: 0 !important; }
+  .el-table thead { display: none !important; }
+  .el-table, .el-table__body-wrapper, .el-table__body, .el-table__row, .el-table__cell { display: block !important; width: 100% !important; }
+  .el-table__row { background: #fff; border-radius: 12px; margin: 10px 12px; padding: 12px; box-shadow: 0 1px 6px rgba(0,0,0,.06); }
+  .el-table__cell { border: 0 !important; padding: 6px 0 !important; height: auto !important; white-space: normal !important; }
+  .el-table__cell::before { content: attr(data-label); display: inline-block; min-width: 72px; color: #98a2b3; font-size: 12px; }
+  .el-table__body-wrapper { overflow-x: hidden !important; }
+  .el-table__fixed-right, .el-table__fixed { display: none !important; }
+
+  /* 4. 操作按钮 → 底部固定条，≥44px */
+  .page .row > .el-button, .page .toolbar > .el-button { min-height: 44px; }
+  .panel-card .row { position: sticky; bottom: 0; background: inherit; }
+
+  /* 5. 弹窗 → 全屏单列，保存固定底部 */
+  .el-dialog, .el-drawer { width: 100% !important; max-width: 100% !important; height: 100dvh !important; margin: 0 !important; border-radius: 0 !important; }
+  .el-dialog__body, .el-drawer__body { overflow-y: auto; padding-bottom: 88px !important; }
+  .el-dialog__footer, .el-drawer__footer { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 12px 16px; box-shadow: 0 -2px 12px rgba(0,0,0,.08); }
+  .el-dialog__footer .el-button, .el-drawer__footer .el-button { min-height: 44px; }
+
+  /* 6. 交互细节：点击触发、按钮≥44、输入框≥16 */
+  .el-dropdown { trigger: click; }
+  .el-button, .el-menu-item, .el-tabs__item, .el-tag { min-height: 44px; line-height: 44px; }
+  input, textarea, .el-input__inner, .el-select__wrapper { font-size: 16px !important; }
+  .el-tooltip__trigger { cursor: pointer; }
+
+  /* KPI 卡片两列 */
+  .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .panel-card { padding: 14px !important; }
+}

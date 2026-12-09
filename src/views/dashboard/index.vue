@@ -282,6 +282,14 @@ const usageOpen = ref(false)
 const dsBalance = ref<Record<string, unknown> | null>(null)
 const usage = ref<Record<string, unknown>[]>([])
 const totalTokens = computed(() => usage.value.reduce((n, u) => n + Number(u.tokens || 0), 0))
+// v4.4.5：当日消耗（免费模型）
+const todayTokens = computed(() => {
+  const today = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' })
+  return usage.value.reduce((n, u) => {
+    const d = new Date(Number(u.at)).toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' })
+    return d === today ? n + Number(u.tokens || 0) : n
+  }, 0)
+})
 const usageByDay = computed(() => {
   const m = new Map<string, number>()
   for (const u of usage.value) {
@@ -304,8 +312,11 @@ const usageByDay = computed(() => {
 <div style="font-size:12px;color:#98a2b3;margin-top:8px">以上功能在左侧「运营控制 · 客服/关服/封禁」页面</div>
 </div>
     <div class="panel-card" style="margin-bottom:16px;cursor:pointer" @click="usageOpen=!usageOpen">
-      <div class="panel-title">均衡模型 Token 总消耗 · 点击查看每日明细</div>
-      <div style="font-size:26px;font-weight:700;color:#4f8cff">{{ totalTokens.toLocaleString() }} token</div>
+      <div class="panel-title">免费模型 Token 消耗 · 点击查看每日明细</div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:6px">
+        <div><div style="font-size:12px;color:#98a2b3">当日消耗</div><div style="font-size:24px;font-weight:700;color:#ff69b4">{{ todayTokens.toLocaleString() }} token</div></div>
+        <div><div style="font-size:12px;color:#98a2b3">历史总消耗</div><div style="font-size:24px;font-weight:700;color:#4f8cff">{{ totalTokens.toLocaleString() }} token</div></div>
+      </div>
       <div v-if="usageOpen" style="margin-top:12px">
         <div v-for="(v,k) in usageByDay" :key="k" style="padding:4px 0;font-size:13px">{{ k }} 消耗 {{ Number(v).toLocaleString() }} token</div>
       </div>
