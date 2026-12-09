@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/store/auth'
 import {
   Odometer, User, Monitor, List, Document, Box, Files,
-  Upload, Setting, SwitchButton, ArrowDown, DataLine, Search, Bell,
+  Upload, Setting, SwitchButton, ArrowDown, DataLine, Search, Bell, Menu,
 } from '@element-plus/icons-vue'
 
 // ===== v4.0.2：大厂级深色控制台 =====
@@ -12,6 +12,7 @@ import {
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const drawerOpen = ref(false)
 
 const menus = [
   { key: 'dashboard', title: '实时监控看板', icon: Odometer, path: '/dashboard', group: '概览' },
@@ -45,7 +46,7 @@ function onLogout() { auth.logout(); router.push('/login') }
 <template>
   <div class="shell">
     <!-- 侧栏 -->
-    <aside class="side">
+    <aside class="side" :class="{ open: drawerOpen }">
       <div class="brand">
         <div class="mark"><DataLine /></div>
         <div class="btxt"><strong>DSH Move</strong><span>Console</span></div>
@@ -55,7 +56,7 @@ function onLogout() { auth.logout(); router.push('/login') }
           <div class="grp-t">{{ g.name }}</div>
           <el-menu :default-active="activeMenu" router background-color="transparent"
             text-color="#98a2b3" active-text-color="#ffffff" class="menu">
-            <el-menu-item v-for="m in g.items" :key="m.key" :index="m.path">
+            <el-menu-item v-for="m in g.items" :key="m.key" :index="m.path" @click="drawerOpen = false">
               <el-icon><component :is="m.icon" /></el-icon>
               <template #title>{{ m.title }}</template>
             </el-menu-item>
@@ -68,9 +69,12 @@ function onLogout() { auth.logout(); router.push('/login') }
       </div>
     </aside>
 
+    <!-- 移动端遮罩 -->
+    <div v-if="drawerOpen" class="mobile-mask" @click="drawerOpen = false"></div>
     <!-- 主区 -->
     <div class="main">
       <header class="top">
+        <button class="mobile-menu-btn" @click="drawerOpen = !drawerOpen" aria-label="菜单"><el-icon><Menu /></el-icon></button>
         <div class="crumb">
           <span class="c1">MR Studio</span><span class="sep">/</span>
           <span class="c2">{{ pageTitle }}</span>

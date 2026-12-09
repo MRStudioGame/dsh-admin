@@ -34,6 +34,10 @@ js("""(()=>{const i=document.querySelector('input[type=password]');if(!i)return;
 time.sleep(1)
 js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.innerText.includes('登'));if(b)b.click()})()")
 time.sleep(12)
+# 登录后重新设置设备指标并 reload（真机不会丢失，这里补 CDP 的 emulation）
+cmd('Emulation.setDeviceMetricsOverride', {'width':WIDTH,'height':844,'deviceScaleFactor':2,'mobile':True})
+cmd('Page.reload', {'ignoreCache':True})
+time.sleep(14)
 print('DEVICE:', js("document.documentElement.dataset.device"))
 print('VIEWPORT2:', js("window.innerWidth"))
 print('MENU_BTN:', js("(()=>{const b=document.querySelector('.mobile-menu-btn');return b?getComputedStyle(b).display:'no btn'})()"))
