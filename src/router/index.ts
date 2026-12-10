@@ -69,6 +69,18 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '系统全局配置', menu: 'settings', roles: ['super', 'operator'] },
       },
       {
+        path: 'chatlog',
+        name: 'chatlog',
+        component: () => import('@/views/chatlog/index.vue'),
+        meta: { title: '聊天记录', menu: 'chatlog', roles: ['super', 'operator'] },
+      },
+      {
+        path: 'inbox',
+        name: 'inbox',
+        component: () => import('@/views/inbox/index.vue'),
+        meta: { title: '私信', menu: 'inbox', roles: ['super', 'operator'] },
+      },
+      {
         path: 'control',
         name: 'control',
         component: () => import('@/views/control/index.vue'),

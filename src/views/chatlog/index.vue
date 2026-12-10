@@ -1,0 +1,114 @@
+<script setup lang="ts">
+import { ref, computed, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
+import { pullChats } from '@/mock/controlBus'
+
+type Msg = { role: string; text: string; at: string; tokens?: number; points?: number; model?: string }
+type Session = { sessionId: string; title: string; at: number; msgs: Msg[] }
+type User = { name: string; uid: string; sessions: Session[]; lastAt: number }
+
+const users = ref<User[]>([])
+const activeUser = ref('')
+const activeSession = ref('')
+const loading = ref(false)
+
+const curUser = computed(() => users.value.find((u) => u.name === activeUser.value))
+const curSession = computed(() => curUser.value?.sessions.find((s) => s.sessionId === activeSession.value))
+
+async function load() {
+  loading.value = true
+  const rows = await pullChats()
+  const map = new Map<string, User>()
+  for (const r of rows) {
+    const name = String(r.username || r.uid || '未知')
+    if (!map.has(name)) map.set(name, { name, uid: String(r.uid || ''), sessions: [], lastAt: 0 })
+    const u = map.get(name)!
+    const msgs: Msg[] = Array.isArray(r.messages) ? r.messages as Msg[] : []
+    const at = Number(r.at || 0)
+    u.sessions.push({ sessionId: String(r.sessionId || `${at}_${u.sessions.length}`), title: String(r.title || '未命名会话'), at, msgs })
+    if (at > u.lastAt) u.lastAt = at
+  }
+  users.value = [...map.values()].sort((a, b) => b.lastAt - a.lastAt)
+  if (!activeUser.value && users.value.length) activeUser.value = users.value[0].name
+  loading.value = false
+  ElMessage.success(`已加载 ${users.value.length} 个用户的聊天记录`)
+}
+function pickUser(n: string) { activeUser.value = n; activeSession.value = '' }
+function pickSession(id: string) { activeSession.value = id }
+function time(s: string | number) { return new Date(s).toLocaleString() }
+
+onMounted(load)
+</script>
+
+<template>
+  <div class="page">
+    <div class="panel-card">
+      <div class="panel-title">聊天记录审计（用户 → 会话 → 消息）</div>
+      <div class="hint">云端真实数据：每条消息显示发送时间、消耗 token 与积分。点用户看会话，点会话看逐条消息。</div>
+      <div class="row"><el-button @click="load" :loading="loading">刷新聊天记录</el-button></div>
+
+      <div class="three-col">
+        <!-- 第一级：用户列表 -->
+        <div class="col">
+          <div class="col-head">用户（{{ users.length }}）</div>
+          <div v-for="u in users" :key="u.name" class="item" :class="{ on: u.name === activeUser }" @click="pickUser(u.name)">
+            <b>{{ u.name }}</b>
+            <span class="sub">{{ u.sessions.length }} 个会话 · {{ u.lastAt ? time(u.lastAt) : '' }}</span>
+          </div>
+          <div v-if="!users.length" class="empty">暂无用户数据</div>
+        </div>
+
+        <!-- 第二级：会话列表 -->
+        <div class="col">
+          <div class="col-head">会话（{{ curUser?.sessions.length || 0 }}）</div>
+          <template v-if="curUser">
+            <div v-for="s in curUser.sessions" :key="s.sessionId" class="item" :class="{ on: s.sessionId === activeSession }" @click="pickSession(s.sessionId)">
+              <b>{{ s.title }}</b>
+              <span class="sub">{{ s.msgs.length }} 条消息 · {{ time(s.at) }}</span>
+            </div>
+          </template>
+          <div v-else class="empty">请先选择用户</div>
+        </div>
+
+        <!-- 第三级：消息明细 -->
+        <div class="col wide">
+          <div class="col-head">消息明细</div>
+          <template v-if="curSession">
+            <div v-for="(m, i) in curSession.msgs" :key="i" class="msg" :class="m.role">
+              <div class="msg-head">
+                <b :style="{ color: m.role === 'user' ? '#2f54eb' : '#13a8a8' }">{{ m.role === 'user' ? '用户' : 'AI' }}</b>
+                <span class="time">{{ m.at ? time(m.at) : '' }}</span>
+                <span v-if="m.tokens" class="tag">token {{ m.tokens }}</span>
+                <span v-if="m.points" class="tag points">积分 {{ m.points }}</span>
+                <span v-if="m.model" class="tag model">{{ m.model }}</span>
+              </div>
+              <div class="msg-text">{{ m.text }}</div>
+            </div>
+            <div v-if="!curSession.msgs.length" class="empty">该会话暂无消息</div>
+          </template>
+          <div v-else class="empty">请先选择会话</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.three-col { display: flex; gap: 10px; margin-top: 12px; }
+.col { flex: 1; min-width: 0; border: 1px solid #e8ecf4; border-radius: 12px; overflow: hidden; background: #fff; }
+.col.wide { flex: 1.6; }
+.col-head { padding: 10px 12px; font-weight: 700; background: #fafbfd; border-bottom: 1px solid #eef1f6; font-size: 13px; }
+.item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #f2f4f8; }
+.item:hover { background: #f6f9ff; }
+.item.on { background: #eaf0ff; }
+.item b { display: block; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub { display: block; font-size: 10.5px; color: #98a2b3; margin-top: 3px; }
+.empty { padding: 30px 12px; text-align: center; color: #98a2b3; font-size: 12px; }
+.msg { padding: 10px 12px; border-bottom: 1px solid #f2f4f8; }
+.msg-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; }
+.time { color: #98a2b3; }
+.tag { background: #f0f2f6; color: #667085; border-radius: 5px; padding: 1px 6px; font-size: 10px; }
+.tag.points { background: #fff1e6; color: #d97706; }
+.tag.model { background: #eaf0ff; color: #2e5bff; }
+.msg-text { margin-top: 5px; font-size: 12px; color: #344054; line-height: 1.6; word-break: break-word; }
+</style>

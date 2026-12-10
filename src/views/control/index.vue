@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/store/auth'
+import WxInbox from './WxInbox.vue'
 import { sendCommand, pullUserMessages, pullRedeems, grantAll, pullChats } from '@/mock/controlBus'
 
 // v4.0.7：全局控制台 —— 暂停服务 / 封禁 / 客服私信
@@ -148,20 +149,9 @@ onMounted(refreshMessages)
     </div>
 
     <div class="panel-card">
-      <div class="panel-title">客服消息</div>
-      <div class="row"><el-button @click="refreshMessages">刷新用户消息</el-button></div>
-      <div v-for="(m, i) in messages" :key="i" class="box">
-        <div><b>{{ m.username }}</b>：{{ m.text }}</div>
-        <div class="row">
-          <el-input :model-value="replyDrafts[i] || ''" @update:model-value="replyDrafts[i] = $event" placeholder="回复内容" />
-          <el-button type="primary" @click="sendReply(String(m.username), replyDrafts[i] || ''); replyDrafts[i] = ''">回复</el-button>
-        </div>
-      </div>
-      <div class="panel-title" style="margin-top:16px">主动私信</div>
-      <div class="row"><el-input v-model="replyUser" placeholder="用户名" /></div>
-      <div class="row"><el-input v-model="replyText" placeholder="私信内容" /></div>
-      <div class="row"><el-button type="primary" @click="quickReply">发送私信</el-button></div>
-
+      <div class="panel-title">私信（用户列表 · 微信式聊天）</div>
+      <div class="hint">从左侧用户列表点开即可私信聊天，支持查看用户发来的图片。</div>
+      <WxInbox />
     </div>
     <div class="panel-card">
       <div class="panel-title">云端聊天记录（管理员可查看所有用户对话）</div>
