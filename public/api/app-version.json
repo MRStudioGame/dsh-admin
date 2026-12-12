@@ -2,25 +2,23 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.5.3",
-  "build": 450300,
+  "version": "4.5.6",
+  "build": 450600,
   "minSdk": 26,
   "date": "2026-12-12",
-  "notes": "v4.5.3：积分显示修复（签到1000文案），不含新功能。",
+  "notes": "v4.5.6：修复自配API被误拦（余额不足）。",
   "changelog": [
-    "修复签到按钮/提示文案与实际发放不一致（实际1000积分）",
-    "兑换码重复兑换漏洞修复（本机检查 + 累积hash快照）",
-    "普通签到固定1000，套餐积分仅兑换用户可领",
-    "音乐与角色墙为新功能，本版本不含可见入口"
+    "修复：用户用自己添加的 API（含模板自配Key）时，余额0不再被误拦",
+    "计费拦截仅针对内置均衡（provider id=workbuddy），其它API一律免单放行"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.5.3-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.5.6-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.5.3-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.5.3-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.5.6-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.5.6-arm64.apk"
   ],
-  "md5": "3f0d669a1f473ca0e0a1b5fb59fc6b7a",
-  "sha256": "d8a72582a999dee53b0bee112db29d5fa465640e7bc178cd6e4e28d1aaab1eb6",
-  "size": 65425170,
+  "md5": "80bb4c275bf7325889820c79ed5f9e9d",
+  "sha256": "5f3bda11a01f6c4a58fe0dcf7327c6c9f603c08ea27c33b6d53cb3c3a99e8332",
+  "size": 65879744,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
