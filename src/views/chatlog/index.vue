@@ -45,6 +45,10 @@ async function load() {
 }
 function pickUser(n: string) { activeUser.value = n; activeSession.value = '' }
 function pickSession(id: string) { activeSession.value = id }
+function openSession(user: string, id: string) {
+  activeUser.value = user
+  activeSession.value = id
+}
 function time(s: string | number) { return new Date(s).toLocaleString() }
 async function copyMsg(text: string) {
   try { await navigator.clipboard.writeText(text); ElMessage.success('已复制该消息') }
@@ -79,6 +83,7 @@ onMounted(load)
             <div v-for="s in curUser.sessions" :key="s.sessionId" class="item" :class="{ on: s.sessionId === activeSession }" @click="pickSession(s.sessionId)">
               <b>{{ s.title }}</b>
               <span class="sub">{{ s.msgs.length }} 条消息 · {{ time(s.at) }}</span>
+              <el-button link type="primary" size="small" @click.stop="openSession(curUser.name, s.sessionId)">查看完整对话 →</el-button>
             </div>
           </template>
           <div v-else class="empty">请先选择用户</div>
@@ -100,7 +105,15 @@ onMounted(load)
               </div>
               <div class="msg-text full">{{ m.text }}</div>
             </div>
-            <div v-if="!curSession.msgs.length" class="empty">该会话暂无消息</div>
+            <div v-if="!curSession.msgs.length" class="no-data">
+              <div class="no-data-title">该会话暂无消息内容</div>
+              <div class="no-data-sub">云端已收到此会话记录，但上报时未包含聊天正文。</div>
+              <div class="no-data-sub">原因：该用户 App 版本较旧，未上报消息正文。</div>
+              <div class="no-data-sub">解决：让用户更新到 4.5.7 或更高版本，更新后会自动上报完整上下文。</div>
+              <div class="no-data-meta">会话ID：{{ curSession.sessionId }}</div>
+              <div class="no-data-meta">上报时间：{{ time(curSession.at) }}</div>
+              <el-button size="small" @click="load" style="margin-top:10px">刷新重试</el-button>
+            </div>
           </template>
           <div v-else class="empty">请先选择会话</div>
         </div>
@@ -129,4 +142,8 @@ onMounted(load)
 .msg-text { margin-top: 5px; font-size: 12px; color: #344054; line-height: 1.6; word-break: break-word; }
 .msg-text.full { white-space: pre-wrap; max-height: none; }
 .seq { color: #b0b7c3; font-size: 10px; }
+.no-data { padding: 20px 14px; text-align: center; }
+.no-data-title { font-size: 14px; font-weight: 700; color: #667085; margin-bottom: 10px; }
+.no-data-sub { font-size: 12px; color: #98a2b3; line-height: 1.8; }
+.no-data-meta { font-size: 11px; color: #b0b7c3; margin-top: 6px; word-break: break-all; }
 </style>
