@@ -2,22 +2,23 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.5.6",
-  "build": 450600,
+  "version": "4.5.7",
+  "build": 450700,
   "minSdk": 26,
-  "date": "2026-12-12",
-  "notes": "v4.5.6：修复自配API被误拦（余额不足）。",
+  "date": "2026-12-13",
+  "notes": "v4.5.7：聊天上下文云端上报（启动立即一轮，之后每分钟一轮）。",
   "changelog": [
-    "修复：用户用自己添加的 API（含模板自配Key）时，余额0不再被误拦",
-    "计费拦截仅针对内置均衡（provider id=workbuddy），其它API一律免单放行"
+    "聊天记录云端上报：更新后立刻上报第一轮，之后每分钟自动上报一轮",
+    "每轮上报最近100条消息、单条最长1200字，管理端可看完整上下文",
+    "自配API免单（沿用4.5.6修复），不含音乐/角色墙新功能"
   ],
-  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.5.6-arm64.apk",
+  "apkUrl": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.5.7-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.5.6-arm64.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.5.6-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.5.7-arm64.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.5.7-arm64.apk"
   ],
-  "md5": "80bb4c275bf7325889820c79ed5f9e9d",
-  "sha256": "5f3bda11a01f6c4a58fe0dcf7327c6c9f603c08ea27c33b6d53cb3c3a99e8332",
+  "md5": "3ab98e18949d78bf643afdb852827975",
+  "sha256": "9ae7006bff7c07ee68c959039b76b85e3f38cd98784d42d5f6f45134f3d2f628",
   "size": 65879744,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
