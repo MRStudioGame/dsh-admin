@@ -7,7 +7,7 @@
 // 所有业务数据统一落在 localStorage（v2 版本化 key），刷新不丢失、可审计、可清空。
 
 import { putStoreFile, putUserFile, hasGitHubToken } from './ghStore'
-import { sendCommand } from './controlBus'
+import { sendCommand, pullBannedUsers } from './controlBus'
 import { fetchAccountEvents, mergeAccountEvents } from './accountSync'
 import { fetchAllAccountsFromGitHub, mergeAccounts } from './cloudAccounts'
 
@@ -196,16 +196,55 @@ function zeroSeries(hours: number): { time: string; value: number }[] {
   })
 }
 
+// v4.5.8：用真实数据按时间桶统计，替代全 0 序列
+function realSeries(
+  points: { time: number }[],
+  hours: number,
+  label: (d: Date) => string,
+): { time: string; value: number }[] {
+  const now = Date.now()
+  const span = hours * 3600000
+  const step = span / hours
+  const buckets = Array.from({ length: hours }, (_, i) => {
+    const ts = now - span + i * step
+    return { time: label(new Date(ts)), value: 0, start: ts, end: ts + step }
+  })
+  for (const p of points) {
+    const t = Number(p.time || 0)
+    if (!t) continue
+    const b = buckets.find((x) => t >= x.start && t < x.end)
+    if (b) b.value++
+  }
+  return buckets.map(({ time, value }) => ({ time, value }))
+}
+
+function isoMs(v: unknown): number {
+  const s = String(v || '')
+  if (!s) return 0
+  const t = Date.parse(s)
+  return Number.isFinite(t) ? t : 0
+}
+
 function genDashboard(): DashboardData {
+  // 与 users 页口径一致：低于 4.4.1 的账号不纳入统计（版本未知保留）
+  const isOldVersion = (v: unknown): boolean => {
+    const m = String(v || '').match(/(\d+)\.(\d+)\.(\d+)/)
+    if (!m) return false
+    const a = [Number(m[1]), Number(m[2]), Number(m[3])]
+    const b = [4, 4, 1]
+    for (let i = 0; i < 3; i++) { if (a[i] > b[i]) return false; if (a[i] < b[i]) return true }
+    return false
+  }
+  const visibleUsers = users.filter((u) => !isOldVersion((u as any).clientVersion || (u as any).version))
   const onlineNow = devices.filter((d) => d.online).length
-  const activeUsers = users.filter((u) => u.status === 'active').length
+  const activeUsers = visibleUsers.filter((u) => u.status === 'active').length
   const taskTotal = tasks.length
   const taskSuccess = tasks.filter((t) => t.status === 'success').length
   const taskFailed = tasks.filter((t) => t.status === 'failed').length
   const runningTasks = tasks.filter((t) => t.status === 'running').length
 
   const kpis: KpiCard[] = [
-    { key: 'totalUsers', label: '总注册账号数', value: users.length, trend: 0, trendLabel: '当前', compareType: 'mom' },
+    { key: 'totalUsers', label: '总注册账号数', value: visibleUsers.length, trend: 0, trendLabel: '当前', compareType: 'mom' },
     { key: 'online', label: '实时在线设备', value: onlineNow, unit: '台', trend: 0, trendLabel: '当前', compareType: 'mom' },
     { key: 'activeUsers', label: '正常状态账号', value: activeUsers, trend: 0, trendLabel: '当前', compareType: 'mom' },
     { key: 'taskTotal', label: '任务总执行量', value: taskTotal, trend: 0, trendLabel: '当前', compareType: 'mom' },
@@ -216,18 +255,41 @@ function genDashboard(): DashboardData {
 
   return {
     kpis,
-    onlineTrend: zeroSeries(24),
-    registerTrend: zeroSeries(30),
-    dailyRegister: zeroSeries(7),
-    dailyTasks: zeroSeries(7),
+    onlineTrend: realSeries(
+      onlineUsers.map((u) => ({ time: isoMs((u as any).lastHeartbeat || (u as any).lastSeenAt) })),
+      24,
+      (d) => `${pad(d.getHours())}:00`,
+    ),
+    registerTrend: realSeries(
+      visibleUsers.map((u) => ({ time: isoMs(u.createdAt) })),
+      30,
+      (d) => `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+    ),
+    dailyRegister: realSeries(
+      visibleUsers.map((u) => ({ time: isoMs(u.createdAt) })),
+      7,
+      (d) => `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+    ),
+    dailyTasks: realSeries(
+      tasks.map((t) => ({ time: isoMs(t.startAt) })),
+      7,
+      (d) => `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+    ),
     taskTypeDist: [
       { name: '对话', value: tasks.filter((t) => t.type === 'chat').length },
       { name: 'Agent 任务', value: tasks.filter((t) => t.type === 'agent').length },
       { name: '自动化', value: tasks.filter((t) => t.type === 'automation').length },
     ],
-    deviceDist: [],
+    deviceDist: (() => {
+      const m = new Map<string, number>()
+      for (const d of devices) {
+        const k = String((d as any).model || (d as any).platform || '未知设备')
+        m.set(k, (m.get(k) || 0) + 1)
+      }
+      return [...m.entries()].map(([name, value]) => ({ name, value }))
+    })(),
     funnel: [
-      { name: '注册', value: users.length },
+      { name: '注册', value: visibleUsers.length },
       { name: '绑定设备', value: devices.length },
       { name: '发起任务', value: taskTotal },
       { name: '完成任务', value: taskSuccess },
