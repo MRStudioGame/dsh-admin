@@ -60,6 +60,35 @@ export async function pullChats(maxPoll = 40): Promise<Record<string, unknown>[]
 }
 
 /** 拉取用户上行（客服消息 / 申诉） */
+/** 拉取账号队列里的 username -> version 映射（用于按版本过滤） */
+export async function pullAccountVersions(maxPoll = 20): Promise<Record<string, string>> {
+  const out: Record<string, string> = {}
+  const seen = new Set<string>()
+  for (let i = 0; i < maxPoll; i++) {
+    try {
+      const res = await fetch('https://ntfy.sh/dshcs_9c41f7b28e5a6d03b7/json?poll=1', { signal: AbortSignal.timeout(4000) })
+      if (!res.ok) break
+      const text = await res.text()
+      if (!text.trim()) break
+      let got = 0
+      for (const line of text.split('\n')) {
+        if (!line.trim()) continue
+        let m: any
+        try { m = JSON.parse(line) } catch { continue }
+        if (!m.id || seen.has(m.id)) continue
+        seen.add(m.id); got++
+        let b: any
+        try { b = JSON.parse(m.message) } catch { continue }
+        if (b?.type !== 'account') continue
+        const u = String(b.username || b.uid || '')
+        if (u) out[u] = String(b.version || '')
+      }
+      if (got === 0) break
+    } catch { break }
+  }
+  return out
+}
+
 /** 拉取控制面 ban 指令中被永久封禁的账号名（用于管理端状态同步）。 */
 export async function pullBannedUsers(maxPoll = 30): Promise<string[]> {
   const out = new Set<string>()

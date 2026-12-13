@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
-import { pullChats } from '@/mock/controlBus'
+import { pullChats, pullAccountVersions } from '@/mock/controlBus'
 
 type Msg = { role: string; text: string; at: string; tokens?: number; points?: number; model?: string }
 type Session = { sessionId: string; title: string; at: number; msgs: Msg[] }
@@ -17,10 +17,20 @@ const curSession = computed(() => curUser.value?.sessions.find((s) => s.sessionI
 
 async function load() {
   loading.value = true
-  const rows = await pullChats()
+  const [rows, versions] = await Promise.all([pullChats(), pullAccountVersions()])
+  const isOldVersion = (v: string): boolean => {
+    const m = v.match(/(\d+)\.(\d+)\.(\d+)/)
+    if (!m) return false // 版本未知：保留，避免误杀
+    const a = [Number(m[1]), Number(m[2]), Number(m[3])]
+    const b = [4, 4, 1]
+    for (let i = 0; i < 3; i++) { if (a[i] > b[i]) return false; if (a[i] < b[i]) return true }
+    return false
+  }
   const map = new Map<string, User>()
   for (const r of rows) {
     const name = String(r.username || r.uid || '未知')
+    // 明确低于 4.4.1 版本的用户不显示；版本未知时保留
+    if (isOldVersion(versions[name] || '')) continue
     if (!map.has(name)) map.set(name, { name, uid: String(r.uid || ''), sessions: [], lastAt: 0 })
     const u = map.get(name)!
     const msgs: Msg[] = Array.isArray(r.messages) ? r.messages as Msg[] : []
@@ -36,6 +46,10 @@ async function load() {
 function pickUser(n: string) { activeUser.value = n; activeSession.value = '' }
 function pickSession(id: string) { activeSession.value = id }
 function time(s: string | number) { return new Date(s).toLocaleString() }
+async function copyMsg(text: string) {
+  try { await navigator.clipboard.writeText(text); ElMessage.success('已复制该消息') }
+  catch { ElMessage.warning('复制失败，请手动选择') }
+}
 
 onMounted(load)
 </script>
@@ -76,13 +90,15 @@ onMounted(load)
           <template v-if="curSession">
             <div v-for="(m, i) in curSession.msgs" :key="i" class="msg" :class="m.role">
               <div class="msg-head">
+                <span class="seq">#{{ i + 1 }}</span>
                 <b :style="{ color: m.role === 'user' ? '#2f54eb' : '#13a8a8' }">{{ m.role === 'user' ? '用户' : 'AI' }}</b>
                 <span class="time">{{ m.at ? time(m.at) : '' }}</span>
                 <span v-if="m.tokens" class="tag">token {{ m.tokens }}</span>
                 <span v-if="m.points" class="tag points">积分 {{ m.points }}</span>
                 <span v-if="m.model" class="tag model">{{ m.model }}</span>
+                <el-button link size="small" @click="copyMsg(m.text)">复制</el-button>
               </div>
-              <div class="msg-text">{{ m.text }}</div>
+              <div class="msg-text full">{{ m.text }}</div>
             </div>
             <div v-if="!curSession.msgs.length" class="empty">该会话暂无消息</div>
           </template>
@@ -111,4 +127,6 @@ onMounted(load)
 .tag.points { background: #fff1e6; color: #d97706; }
 .tag.model { background: #eaf0ff; color: #2e5bff; }
 .msg-text { margin-top: 5px; font-size: 12px; color: #344054; line-height: 1.6; word-break: break-word; }
+.msg-text.full { white-space: pre-wrap; max-height: none; }
+.seq { color: #b0b7c3; font-size: 10px; }
 </style>

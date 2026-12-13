@@ -51,7 +51,21 @@ async function load() {
       }
     } catch { /* 硬编码兜底 */ }
     const before = list.value.length
-    list.value = list.value.filter((u) => !deleted.has(u.username))
+    // v4.5.7：低于 4.4.1 版本的账号一律不显示（管理端不可见）
+    const isOldVersion = (v: unknown): boolean => {
+      const s = String(v || '').match(/(\d+)\.(\d+)\.(\d+)/)
+      if (!s) return false // 版本未知：保留，避免误杀
+      const a = [Number(s[1]), Number(s[2]), Number(s[3])]
+      const b = [4, 4, 1]
+      for (let i = 0; i < 3; i++) {
+        if (a[i] > b[i]) return false
+        if (a[i] < b[i]) return true
+      }
+      return false
+    }
+    list.value = list.value.filter(
+      (u) => !deleted.has(u.username) && !isOldVersion(u.clientVersion),
+    )
     total.value = Math.max(0, total.value - (before - list.value.length))
   } finally {
     loading.value = false
