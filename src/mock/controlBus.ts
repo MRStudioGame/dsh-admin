@@ -203,10 +203,10 @@ export async function pullUsage(maxPoll = 40): Promise<Record<string, unknown>[]
   return out
 }
 
-/** 刷新两个 DS API 余额：直连官方接口（真刷新），失败回退 ntfy 缓存 */
+/** 刷新 DS API 余额：直连官方接口（真刷新），失败回退 ntfy 缓存 */
+// v5.0.0：旧两路 key 疑似泄露已作废，改为单一新 key（与客户端 ChatModels 一致）
 const DS_KEYS = [
-  { key: 'API-1', token: 'sk-196f9faa42e44fe1bb79cb10bb7b6f2d' },
-  { key: 'API-2', token: 'sk-89067d822cec4b2783c2c912bfd6769c' },
+  { key: 'API', token: 'sk-38798c9098ce4da49f3aa9319305c610' },
 ]
 export async function pullDsBalance(): Promise<Record<string, unknown> | null> {
   const items: Record<string, unknown>[] = []

@@ -323,7 +323,7 @@ const usageByDay = computed(() => {
     </div>
     <div class="panel-card" style="margin-bottom:16px">
       <div class="panel-title" style="display:flex;align-items:center;gap:12px">
-        <span>内置 DS API 余额（两路自动轮换）</span>
+        <span>API概览</span>
         <el-button size="small" @click="refreshBalance">刷新额度</el-button>
       </div>
       <div v-if="dsBalance && dsBalance.items" class="row" style="gap:16px">
@@ -335,7 +335,7 @@ const usageByDay = computed(() => {
           <div style="font-size:11px;color:#6b7280">充值 ¥{{ it.topped }} · 赠送 ¥{{ it.granted }}</div>
         </div>
       </div>
-      <div v-else style="font-size:12px;color:#93a1b1">余额数据暂未同步（后台定时上报）。</div>
+      <div v-else style="font-size:12px;color:#93a1b1">API概览数据暂未同步（后台定时上报）。</div>
     </div>
     <!-- 时间维度筛选 -->
     <div class="toolbar">
