@@ -19,7 +19,7 @@ def cmd(m,p=None):
 def js(e):
     r=cmd('Runtime.evaluate',{'expression':e,'returnByValue':True,'awaitPromise':True})
     return r.get('result',{}).get('value')
-cmd('Page.enable'); cmd('Page.navigate',{'url':'http://127.0.0.1:8903/'})
+cmd('Page.enable'); cmd('Page.navigate',{'url':'https://mrstudiogame.github.io/dsh-admin/'})
 time.sleep(10)
 js('''(()=>{const i=document.querySelector('input[type=password]');if(!i)return;const s=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;s.call(i,'201301');i.dispatchEvent(new Event('input',{bubbles:true}))})()''')
 time.sleep(1)
