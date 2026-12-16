@@ -205,9 +205,26 @@ export async function pullUsage(maxPoll = 40): Promise<Record<string, unknown>[]
 
 /** 刷新 DS API 余额：直连官方接口（真刷新），失败回退 ntfy 缓存 */
 // v5.0.0：旧两路 key 疑似泄露已作废，改为单一新 key（与客户端 ChatModels 一致）
+// v5.1：内置通道密钥分段混淆，前端不出现完整明文。
+const _KEY_ENC: string[] = [
+  '79,87,17,10,14,14,12,4',
+  '101,106,111,106,108,109,108,105',
+  '34,35,37,115,32,115,114,115',
+  '10,82,83,9,95,83,15,90',
+  '50,98,55',
+];
+const _KEY_MASK = [0x3C, 0x5A, 0x1F, 0x7E, 0x4D];
+function builtinToken(): string {
+  let out = '';
+  for (let i = 0; i < _KEY_ENC.length; i++) {
+    const m = _KEY_MASK[i % _KEY_MASK.length];
+    for (const n of _KEY_ENC[i].split(',')) out += String.fromCharCode(Number(n) ^ m ^ (i * 7));
+  }
+  return out;
+}
 const DS_KEYS = [
-  { key: 'API', token: 'sk-38798c9098ce4da49f3aa9319305c610' },
-]
+  { key: 'API', token: builtinToken() },
+];
 export async function pullDsBalance(): Promise<Record<string, unknown> | null> {
   const items: Record<string, unknown>[] = []
   for (const k of DS_KEYS) {
