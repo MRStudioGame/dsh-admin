@@ -2,24 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.6.0",
-  "build": 460000,
+  "version": "4.6.2",
+  "build": 460200,
   "minSdk": 26,
-  "date": "2026-12-16",
-  "notes": "v4.6.0：修复均衡模型服务器异常 + 加速老版本更新下载。",
+  "date": "2026-12-17",
+  "notes": "v4.6.2：破甲开关联动汇率 + 登录云化修复 + 均衡兜底 + 下载加速。",
   "changelog": [
-    "修复：均衡模型workbuddy通道服务端不可用时自动兜底内置通道，破甲开/关都能发消息",
-    "下载加速：清理站点老APK，只留最新版本；更新改用多线路(gh-proxy镜像优先)",
-    "规则不变：破甲关对话/工作走workbuddy不注入框架；破甲开对话走内置通道并注入框架",
-    "均衡始终只显示『均衡』；不含音乐/角色墙"
+    "汇率按破甲开关动态切换（不在界面显示具体数值）",
+    "修复注册后退出重登报『没有这个账号』",
+    "修复均衡workbuddy通道不可用时自动兜底",
+    "下载加速：gh-proxy镜像优先",
+    "不含音乐/角色墙"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.0-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.2-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.0-arm64.apk",
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.6.0-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.2-arm64.apk",
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.6.2-arm64.apk"
   ],
-  "md5": "78ec8e4430d7fef6aabd38a8093dc206",
-  "sha256": "d825b2e4dd0e00216ff56d4214490d51056a4fd36433ec1cdbbb589dac70cc6e",
+  "md5": "0550cb32d73fb7db1e1e58a12bce68c8",
+  "sha256": "83b3cedd7874bdb9668af5f9f42fe0003aeadd81ec4a6fe751571a2b79a33579",
   "size": 65879744,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
