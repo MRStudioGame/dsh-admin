@@ -2,25 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.6.4",
-  "build": 460400,
+  "version": "4.6.5",
+  "build": 460500,
   "minSdk": 26,
   "date": "2026-12-18",
-  "notes": "v4.6.4：修复积分扣费不正常（统一可见输入计费+封顶）。",
+  "notes": "v4.6.5：扣费三重安全闸，严格实际token×汇率，杜绝疯狂扣费。",
   "changelog": [
-    "修复：真机任务(ui_brain)改用用户可见输入计费，不再拿含隐藏system的usage.prompt扣费",
-    "修复：真机任务扣费前同步破甲汇率，杜绝全局汇率残留导致扣错",
-    "修复：统一对话/工作模式token上限3000，消除显示扣费与实扣不一致",
-    "新增3个扣费回归测试，累计10个测试全通过",
-    "保留4.6.3全部修复；不含音乐/角色墙"
+    "扣费三重安全闸：token∈[0,3000]、汇率∈[1.2,2.0]、单条cost≤6000，任何异常输入都不多扣",
+    "继承4.6.4可见输入计费+汇率同步+封顶统一",
+    "新增2个防御测试，累计12个测试全通过",
+    "已定向给账号01发放8000积分(备注bug补贴)",
+    "不含音乐/角色墙"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.4-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.5-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.4-arm64.apk",
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.6.4-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.5-arm64.apk",
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.6.5-arm64.apk"
   ],
-  "md5": "dba4a0c9451358b7bee19fd92fcaa94d",
-  "sha256": "bb6ee3722f4391f7c009c787da2d42ed88c8fd2ed4bdedf498186ea0a446cabe",
+  "md5": "2944a5c40ed7cdc7ab31d59152dde2e0",
+  "sha256": "ac0d45ae0b539ca483d360c6587240d90818ec098b0b7371b0133673ae94e878",
   "size": 65879744,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
