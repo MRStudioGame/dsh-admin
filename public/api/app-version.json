@@ -2,25 +2,24 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.6.6",
-  "build": 460600,
+  "version": "4.6.7",
+  "build": 460700,
   "minSdk": 26,
   "date": "2026-12-19",
-  "notes": "v4.6.6：均衡模型限时免费12小时（云端计时）+ 活动后每条100积分。",
+  "notes": "v4.6.7：界面去除品牌字样 + 均衡免费活动继续。",
   "changelog": [
-    "限时福利：12小时内未开破甲使用均衡模型(workbuddy)完全免费，0积分",
-    "倒计时走云端UTC绝对时间，调手机时区无效",
-    "活动页新增免费活动入口，点开有实时倒计时；聊天框右上角浅色倒计时",
-    "活动结束后未开破甲使用均衡按每条100积分计费",
-    "开破甲维持原计费；不含音乐/角色墙"
+    "活动规则/错误提示去除 workbuddy/WorkBuddy 字样，用户不再看到",
+    "均衡限时免费活动继续（云端计时，截止北京时间21:43:17）",
+    "活动期后未开破甲每条100积分，开破甲维持原计费",
+    "不含音乐/角色墙"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.6-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.7-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.6-arm64.apk",
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.6.6-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.7-arm64.apk",
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.6.7-arm64.apk"
   ],
-  "md5": "71ee6aeda957738b9796795d27e65ac0",
-  "sha256": "c87a580a7a70b3adcfd4942827f596bdb2c142d8e099c149d3ec9bb981e3322b",
+  "md5": "eb6e407506a7bd61504fab4fce162e84",
+  "sha256": "d082101d1a1d1f2bd8a76d98c88c05c3da793ecc95d2de3e3b39a0119d6dd93b",
   "size": 65879744,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
