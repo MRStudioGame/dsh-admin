@@ -2,24 +2,24 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.6.8",
-  "build": 460800,
+  "version": "4.7.0",
+  "build": 470000,
   "minSdk": 26,
   "date": "2026-12-19",
-  "notes": "v4.6.8：修复下载解析包失败 + 均衡免费活动重新计时12小时。",
+  "notes": "v4.7.0：评价领积分 + 官网滚动评价墙 + 管理端可控限时免费。",
   "changelog": [
-    "修复官网下载页 gh-proxy 双重嵌套bug（此前可能下到错误内容导致解析包失败）",
-    "下载线路简化为 gh-proxy 主线路 + Pages 官方镜像，去掉坏的CDN",
-    "均衡免费12小时活动从本版本发布时刻重新计时",
+    "活动新增『给DSH-Move打个分』：在线10分钟停手后弹，5星半分制，填完奖200积分，uid锁死填一次",
+    "官网首页新增滚动评价墙：实时读ntfy秒级显示，左下角@用户名，admin可下架",
+    "管理端运营控制新增『均衡限时免费』：开关+自定时长，走ntfy云端UTC计时",
     "不含音乐/角色墙"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.8-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.7.0-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.8-arm64.apk",
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.6.8-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.7.0-arm64.apk",
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.7.0-arm64.apk"
   ],
-  "md5": "f8f71b94744e06e35b520fec0979c9a1",
-  "sha256": "be25c40681d83b02e38c18cf14d59b64d1ada67617dd4fcb131ff2df0efe59ac",
+  "md5": "56fee157c840cdae6a390de675fbb37b",
+  "sha256": "fa2c4ccf87e91b425d34d15cd6e26a1764cfb76d1f7fd48935204e96297bb15f",
   "size": 65879744,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false

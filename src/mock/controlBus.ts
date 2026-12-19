@@ -31,6 +31,49 @@ export async function grantAll(delta: number, reason: string, grantId: string): 
   } catch { return false }
 }
 
+/** v4.7.0：用户评价（官网滚动墙数据源） */
+const REVIEW_TOPIC = 'dshreview_7f3a9c2e5b1d8406'
+const REVIEW_URL = `https://ntfy.sh/${REVIEW_TOPIC}`
+
+export async function pullReviews(maxPoll = 30): Promise<Record<string, unknown>[]> {
+  const out: Record<string, unknown>[] = []
+  const seen = new Set<string>()
+  for (let i = 0; i < maxPoll; i++) {
+    try {
+      const res = await fetch(`${REVIEW_URL}/json?poll=1`, { signal: AbortSignal.timeout(4000) })
+      if (!res.ok) break
+      const text = await res.text()
+      if (!text.trim()) break
+      let got = 0
+      for (const line of text.split('\n')) {
+        if (!line.trim()) continue
+        let m: any
+        try { m = JSON.parse(line) } catch { continue }
+        if (!m.id || seen.has(m.id)) continue
+        seen.add(m.id); got++
+        try {
+          const b = JSON.parse(m.message)
+          if (b.op === 'review' || b.reviewId) out.push(b)
+        } catch { /* skip */ }
+      }
+      if (got === 0) break
+    } catch { break }
+  }
+  return out.sort((a, b) => Number(b.at || 0) - Number(a.at || 0))
+}
+
+/** 下架一条评价：发 takedown 指令，官网 JS 收到后本地隐藏 */
+export async function takedownReview(reviewId: string): Promise<boolean> {
+  try {
+    const res = await fetch(REVIEW_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain', 'X-Title': 'dshreview' },
+      body: JSON.stringify({ op: 'takedown', reviewId, at: Date.now() }),
+    })
+    return res.ok
+  } catch { return false }
+}
+
 /** 拉取云端聊天记录（管理员可查看所有用户对话）。 */
 export async function pullChats(maxPoll = 40): Promise<Record<string, unknown>[]> {
   const out: Record<string, unknown>[] = []

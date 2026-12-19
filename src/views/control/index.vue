@@ -3,7 +3,7 @@ import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/store/auth'
 import WxInbox from './WxInbox.vue'
-import { sendCommand, pullUserMessages, pullRedeems, grantAll, pullChats } from '@/mock/controlBus'
+import { sendCommand, pullUserMessages, pullRedeems, grantAll, pullChats, pullReviews, takedownReview } from '@/mock/controlBus'
 
 // v4.0.7：全局控制台 —— 暂停服务 / 封禁 / 客服私信
 const auth = useAuthStore()
@@ -69,6 +69,22 @@ async function refreshChats() {
   ElMessage.success(`已拉取 ${chats.value.length} 条云端聊天记录`)
 }
 
+// v4.7.0：用户评价列表 + 下架
+const reviews = ref<Record<string, unknown>[]>([])
+async function refreshReviews() {
+  reviews.value = await pullReviews()
+  ElMessage.success(`已拉取 ${reviews.value.length} 条用户评价`)
+}
+async function doTakedown(r: Record<string, unknown>) {
+  const id = String(r.reviewId || '')
+  if (!id) return
+  try {
+    await ElMessageBox.confirm(`下架 @${r.username || '用户'} 的这条评价？下架后官网将不再显示。`, '确认', { type: 'warning' })
+  } catch { return }
+  const ok = await takedownReview(id)
+  ElMessage[ok ? 'success' : 'error'](ok ? '已下架' : '下发失败')
+}
+
 async function sendReply(toUser: string, text: string,主动 = false) {
   if (!toUser || !text || !text.trim()) { ElMessage.warning('回复内容不能为空'); return }
   const ok = await sendCommand({
@@ -88,15 +104,63 @@ async function doGrantAll() {
   ElMessage[ok ? 'success' : 'error'](ok ? '已下发全员补贴 5 万积分（备注：补贴）' : '下发失败')
 }
 
+// v4.6.9：均衡模型限时免费（未开破甲使用均衡免费）
+const freeHours = ref(12)
+const freeActive = ref(false)
+async function startFree() {
+  const h = Number(freeHours.value)
+  if (!h || h <= 0 || h > 168) { ElMessage.warning('请输入 1~168 小时'); return }
+  try {
+    const ok = await sendCommand({ op: 'free_activity', hours: h, action: 'start' })
+    if (ok) { freeActive.value = true; ElMessage.success(`已开启均衡免费 ${h} 小时（云端计时，防调时区）`) }
+    else ElMessage.error('下发失败')
+  } catch { ElMessage.error('下发失败') }
+}
+async function stopFree() {
+  try {
+    const ok = await sendCommand({ op: 'free_activity', hours: 0, action: 'stop' })
+    if (ok) { freeActive.value = false; ElMessage.success('已关闭均衡免费，恢复按积分计费') }
+    else ElMessage.error('下发失败')
+  } catch { ElMessage.error('下发失败') }
+}
+
 onMounted(refreshMessages)
 </script>
 
 <template>
   <div class="page">
     <div class="panel-card">
+      <div class="panel-title" style="color:#ffd166">用户评价（官网滚动墙数据源）</div>
+      <div class="hint">用户在 App 填写的评价会实时同步到官网滚动墙。这里可查看并下架不当评价（不审核、不编辑，只可下架）。</div>
+      <div class="row"><el-button type="primary" @click="refreshReviews">拉取评价列表</el-button></div>
+      <div v-if="reviews.length" style="margin-top:10px;max-height:320px;overflow:auto">
+        <div v-for="(r, i) in reviews" :key="i" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid rgba(180,200,255,.1)">
+          <div style="flex:1;min-width:0">
+            <div style="font-size:12px;color:#ffd166">★ {{ r.rating }} <span style="color:#7fa8ff">@{{ r.username }}</span></div>
+            <div style="font-size:12px;color:#c9d6ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.text || '（无文字）' }}</div>
+          </div>
+          <el-button size="small" type="danger" plain @click="doTakedown(r)">下架</el-button>
+        </div>
+      </div>
+      <div v-else class="hint" style="margin-top:8px">点上方按钮拉取评价</div>
+    </div>
+
+    <div class="panel-card">
       <div class="panel-title">全员补贴（真实发放）</div>
       <div class="hint">给所有已注册用户增量发放 5 万积分，备注「补贴」；App 端按补贴ID去重，每人只领一次。</div>
       <div class="row"><el-button type="success" @click="doGrantAll">发放全员补贴 50,000</el-button></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title" style="color:#ffd166">均衡模型限时免费（未开破甲免费）</div>
+      <div class="hint">开启后，全体用户在活动期内未开破甲使用均衡模型（workbuddy 那几个）完全免费、不花积分；到期后未开破甲按每条 100 积分计费。计时走云端 UTC，用户调手机时区无效。App 下次启动/回前台即生效。</div>
+      <div class="row">
+        <span style="font-size:13px;color:#c9d6ff">免费时长（小时）：</span>
+        <el-input-number v-model="freeHours" :min="1" :max="168" :step="1" style="width:140px" />
+        <el-button type="warning" @click="startFree">开启免费</el-button>
+        <el-button @click="stopFree">关闭免费</el-button>
+      </div>
+      <div class="hint" style="margin-top:6px">当前状态：{{ freeActive ? '免费进行中' : '未开启 / 已结束' }}（状态为本机记录，实际以 App 收到的云端指令为准）</div>
     </div>
 
     <div class="panel-card">
