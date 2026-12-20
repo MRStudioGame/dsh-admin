@@ -2,25 +2,27 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.6.8",
-  "build": 460800,
+  "version": "4.7.3",
+  "build": 470300,
   "minSdk": 26,
-  "date": "2026-12-19",
-  "notes": "v4.6.8：修复下载解析包失败 + 均衡免费活动重新计时12小时。",
+  "date": "2026-12-20",
+  "notes": "v4.7.3：QQ群引导+新人4000积分+AI生成标识+DS导入修复+官网樱花粉角色扮演版。",
   "changelog": [
-    "修复官网下载页 gh-proxy 双重嵌套bug（此前可能下到错误内容导致解析包失败）",
-    "下载线路简化为 gh-proxy 主线路 + Pages 官方镜像，去掉坏的CDN",
-    "均衡免费12小时活动从本版本发布时刻重新计时",
+    "新用户引导加QQ交流群页（人设任你挑/群友有趣/活动不断），关于页加粉丝群入口",
+    "取消欢迎送2000活动；新用户积分 8000→4000",
+    "聊天框下方加浅色『内容由AI生成』",
+    "DS官方聊天记录导入修复：支持贴.zip直链或直接贴conversations.json，精准识别+过期诊断",
+    "官网改版：樱花粉主题 + 角色扮演/虚拟AI老公定位，新标题『DS限额？找不到平替？来用用这个』",
     "不含音乐/角色墙"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.8-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.7.3-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.8-arm64.apk",
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.6.8-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.7.3-arm64.apk",
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.7.3-arm64.apk"
   ],
-  "md5": "f8f71b94744e06e35b520fec0979c9a1",
-  "sha256": "be25c40681d83b02e38c18cf14d59b64d1ada67617dd4fcb131ff2df0efe59ac",
-  "size": 65879744,
+  "md5": "e7ffc49d9f6d98889bf89da187cabe16",
+  "sha256": "37f2938b257e87bff4688b97aa7753e4136758a72f5b18c85ded9ff12943a10a",
+  "size": 70271955,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }

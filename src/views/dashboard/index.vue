@@ -209,9 +209,28 @@ async function refreshBalance() {
   dsBalance.value = await pullDsBalance()
 }
 
+// ── 当前在线人数（独立刷新）──
+const onlineCount = ref(0)
+const onlineRefreshing = ref(false)
+const onlineUpdatedAt = ref('')
+async function refreshOnlineCount() {
+  onlineRefreshing.value = true
+  try {
+    const list = await api.onlineUsers()
+    onlineUsers.value = list
+    onlineCount.value = list.length
+    onlineUpdatedAt.value = new Date().toLocaleTimeString('zh-CN', { hour12: false })
+  } catch (e) {
+    ElMessage.error('在线人数刷新失败')
+  } finally {
+    onlineRefreshing.value = false
+  }
+}
+
 onMounted(async () => {
   usage.value = await pullUsage()
   dsBalance.value = await pullDsBalance()
+  await refreshOnlineCount()
   await loadDashboard()
   // 启动模拟推送（真实后端时由 WebSocket 客户端替代）
   startRealtime()
@@ -311,6 +330,24 @@ const usageByDay = computed(() => {
 </div>
 <div style="font-size:12px;color:#98a2b3;margin-top:8px">以上功能在左侧「运营控制 · 客服/关服/封禁」页面</div>
 </div>
+    <!-- v4.7.5：当前在线人数（可刷新） -->
+    <div class="panel-card" style="margin-bottom:16px;border-color:#16a34a">
+      <div class="panel-title" style="display:flex;align-items:center;gap:12px">
+        <span>当前在线人数</span>
+        <el-button size="small" type="success" :loading="onlineRefreshing" @click="refreshOnlineCount">刷新</el-button>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:6px;flex-wrap:wrap">
+        <div style="font-size:40px;font-weight:800;color:#16a34a;line-height:1">{{ onlineCount }}</div>
+        <div style="font-size:13px;color:#98a2b3">人在线</div>
+        <span style="width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 8px #16a34a;animation:pulseDot 1.4s infinite"></span>
+        <div style="font-size:12px;color:#6b7280">{{ onlineUpdatedAt ? '更新于 '+onlineUpdatedAt : '' }}</div>
+      </div>
+      <div v-if="onlineUsers.length" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <el-tag v-for="u in onlineUsers.slice(0,12)" :key="u.sessionId" size="small" type="success">{{ u.username || u.deviceShort }}</el-tag>
+        <span v-if="onlineUsers.length>12" style="font-size:12px;color:#98a2b3">…等 {{ onlineUsers.length }} 人</span>
+      </div>
+      <div v-else style="font-size:12px;color:#98a2b3;margin-top:8px">当前没有在线用户</div>
+    </div>
     <div class="panel-card" style="margin-bottom:16px;cursor:pointer" @click="usageOpen=!usageOpen">
       <div class="panel-title">免费模型 Token 消耗 · 点击查看每日明细</div>
       <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:6px">
@@ -453,6 +490,7 @@ const usageByDay = computed(() => {
 </template>
 
 <style scoped>
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
 .dashboard {
   padding: 16px;
 }
