@@ -3,12 +3,37 @@ import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/store/auth'
 import WxInbox from './WxInbox.vue'
-import { sendCommand, pullUserMessages, pullRedeems, grantAll, pullChats, pullReviews, takedownReview, lastDispatchError } from '@/mock/controlBus'
-import { hasGitHubToken, setGitHubToken, getGitHubToken } from '@/mock/ghStore'
+import { sendCommand, sendSupportMessage, pullUserMessages, pullRedeems, grantAll, pullChats, pullReviews, takedownReview, lastDispatchError } from '@/mock/controlBus'
+import { hasGitHubToken, setGitHubToken, getGitHubToken, probeDataWrite, credentialSource } from '@/mock/ghStore'
 const ghToken = ref(getGitHubToken())
-const ghTokenReady = computed(() => hasGitHubToken())
+const ghTokenReady = computed(() => hasGitHubToken() || credentialSource() === 'env')
 function saveGhToken() { setGitHubToken(ghToken.value); ElMessage.success('已保存下发凭证') }
-function failTip() { ElMessage.error(`下发失败：${lastDispatchError || '请先在下方填写 GitHub token'}`) }
+// v5.4：原来 failTip() 内部自己弹了 toast 又当字符串用，导致「失败时弹出两条、第二条是空的」，
+// 真正的原因反而被吃掉。现在只返回文案，由 report() 统一决定成功/失败提示。
+function failTip(): string {
+  return lastDispatchError || '未配置下发凭证（GitHub Token），请在上方「下发通道设置」填写后重试'
+}
+function report(ok: boolean, okMsg: string) {
+  if (ok) ElMessage.success(okMsg)
+  else ElMessage.error(`下发失败：${failTip()}`)
+}
+
+// 一键自检下发通道
+const probing = ref(false)
+const probeResult = ref('')
+async function doProbe() {
+  probing.value = true
+  probeResult.value = '正在检测…'
+  try {
+    const r = await probeDataWrite()
+    probeResult.value = (r.ok ? '✅ ' : '❌ ') + r.detail
+    ElMessage[r.ok ? 'success' : 'error'](r.ok ? '下发通道已就绪' : '自检未通过，原因见下方')
+  } catch (e) {
+    probeResult.value = '❌ 自检异常：' + String(e)
+  } finally {
+    probing.value = false
+  }
+}
 
 // v4.0.7：全局控制台 —— 暂停服务 / 封禁 / 客服私信
 const auth = useAuthStore()
@@ -44,7 +69,7 @@ async function applyPause() {
     title: pauseTitle.value,
     body: pauseBody.value,
   })
-  ElMessage[ok ? 'success' : 'error'](ok ? (pauseOn.value ? '暂停服务已开启' : '暂停服务已关闭') : failTip())
+  report(ok, pauseOn.value ? '暂停服务已开启' : '暂停服务已关闭')
 }
 
 async function doBan() {
@@ -55,13 +80,13 @@ async function doBan() {
     op: 'ban', target: banUser.value, reason: banReason.value.trim(),
     until: banPermanent.value ? '永久封禁' : banUntil.value,
   })
-  ElMessage[ok ? 'success' : 'error'](ok ? '封禁已生效' : failTip())
+  report(ok, '封禁已生效')
 }
 
 async function doUnban() {
   if (!banUser.value) { ElMessage.warning('请填写用户名'); return }
   const ok = await sendCommand({ op: 'unban', target: banUser.value })
-  ElMessage[ok ? 'success' : 'error'](ok ? '已解封' : failTip())
+  report(ok, '已解封')
 }
 
 async function refreshMessages() {
@@ -87,15 +112,20 @@ async function doTakedown(r: Record<string, unknown>) {
     await ElMessageBox.confirm(`下架 @${r.username || '用户'} 的这条评价？下架后官网将不再显示。`, '确认', { type: 'warning' })
   } catch { return }
   const ok = await takedownReview(id)
-  ElMessage[ok ? 'success' : 'error'](ok ? '已下架' : failTip())
+  report(ok, '已下架')
 }
 
 async function sendReply(toUser: string, text: string,主动 = false) {
   if (!toUser || !text || !text.trim()) { ElMessage.warning('回复内容不能为空'); return }
-  const ok = await sendCommand({
-    op: 主动 ? 'support_send' : 'support_reply', target: toUser, text: text.trim(),
+  // v5.4：走 sendSupportMessage —— 直接写 data/support/<uid>.json，App 才收得到
+  const hit = messages.value.find((m) => String(m.username || '') === toUser && m.uid)
+  const r = await sendSupportMessage({
+    user: toUser,
+    uid: hit ? String(hit.uid) : '',
+    text: text.trim(),
   })
-  ElMessage[ok ? 'success' : 'error'](ok ? '已发送' : '发送失败')
+  if (r.ok) ElMessage.success(主动 ? '已主动私信该用户' : '已发送')
+  else ElMessage.error(`发送失败：${r.detail || failTip()}`)
 }
 
 async function quickReply() {
@@ -106,7 +136,7 @@ async function quickReply() {
 
 async function doGrantAll() {
   const ok = await grantAll(50000, '补贴', 'subsidy-' + Date.now())
-  ElMessage[ok ? 'success' : 'error'](ok ? '已下发全员补贴 5 万积分（备注：补贴）' : failTip())
+  report(ok, '已下发全员补贴 5 万积分（备注：补贴）')
 }
 
 // v4.6.9：均衡模型限时免费（未开破甲使用均衡免费）
@@ -118,15 +148,15 @@ async function startFree() {
   try {
     const ok = await sendCommand({ op: 'free_activity', hours: h, action: 'start' })
     if (ok) { freeActive.value = true; ElMessage.success(`已开启均衡免费 ${h} 小时（云端计时，防调时区）`) }
-    else failTip()
-  } catch { failTip() }
+    else report(false, '')
+  } catch { report(false, '') }
 }
 async function stopFree() {
   try {
     const ok = await sendCommand({ op: 'free_activity', hours: 0, action: 'stop' })
     if (ok) { freeActive.value = false; ElMessage.success('已关闭均衡免费，恢复按积分计费') }
-    else failTip()
-  } catch { failTip() }
+    else report(false, '')
+  } catch { report(false, '') }
 }
 
 onMounted(refreshMessages)
@@ -136,12 +166,17 @@ onMounted(refreshMessages)
   <div class="page">
     <!-- v5.3：下发凭证配置（ntfy 已拦截浏览器跨域，统一走 GitHub data/commands.json） -->
     <div class="panel-card" style="border-color:#4f8cff">
-      <div class="panel-title" style="color:#7fa8ff">下发通道设置 {{ ghTokenReady ? '· 已就绪' : '· 未配置' }}</div>
-      <div class="hint">管理端所有操作通过 GitHub 数据面下发到 App。请填写具备 dsh-admin 仓库写权限的 GitHub Token（仅存本机浏览器）。</div>
-      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
-        <el-input v-model="ghToken" type="password" show-password placeholder="github_pat_…" style="max-width:420px" />
-        <el-button type="primary" @click="saveGhToken">保存凭证</el-button>
+      <div class="panel-title" style="color:#7fa8ff">下发通道设置 {{ ghTokenReady ? '· 已就绪' : '· 未配置（此时所有下发都会失败）' }}</div>
+      <div class="hint">
+        管理端所有操作（暂停、封禁、积分、私信、限时免费）都通过 GitHub 仓库 <b>MRStudioGame/dsh-admin</b> 的 <b>data</b> 分支下发到 App，浏览器直连 ntfy 会被来源拦截，所以必须有一个具备 <b>Contents: Read and write</b> 权限的 Token。
+        Token 只存在本机浏览器，不会进公开仓库和公开产物。
       </div>
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <el-input v-model="ghToken" type="password" show-password placeholder="github_pat_… 或 ghp_…" style="max-width:420px" />
+        <el-button type="primary" @click="saveGhToken">保存凭证</el-button>
+        <el-button :loading="probing" @click="doProbe">一键自检下发通道</el-button>
+      </div>
+      <div v-if="probeResult" class="probe" :class="{ bad: probeResult.startsWith('❌') }">{{ probeResult }}</div>
     </div>
     <div class="panel-card">
       <div class="panel-title" style="color:#ffd166">用户评价（官网滚动墙数据源）</div>
@@ -237,11 +272,11 @@ onMounted(refreshMessages)
         <el-input v-model="chatUser" placeholder="按用户名筛选" style="width:200px" /></div>
       <div v-for="(c, i) in filteredChats" :key="i" class="box" style="margin-top:8px">
         <div><b>{{ c.username }}</b> · {{ c.title }} · {{ new Date(Number(c.at)).toLocaleString() }}</div>
-        <div v-for="(m, j) in (c.messages || [])" :key="j" style="padding:4px 8px;font-size:12px;color:#5b6472">
-          <b :style="{color: m.role==='user' ? '#2f54eb' : '#13a8a8'}">{{ m.role==='user' ? '用户' : 'AI' }}：</b>{{ m.text }}
+        <div v-for="(m, j) in ((c.messages as Array<Record<string, unknown>>) || [])" :key="j" style="padding:4px 8px;font-size:12.5px;color:#d6dee9">
+          <b :style="{color: m.role==='user' ? '#7fa8ff' : '#3fd6c9'}">{{ m.role==='user' ? '用户' : 'AI' }}：</b>{{ m.text }}
         </div>
       </div>
-      <div v-if="!chats.length" style="color:#98a2b3;font-size:12px;margin-top:8px">暂无云端聊天记录，点击刷新拉取</div>
+      <div v-if="!chats.length" style="color:#9aa7b8;font-size:12.5px;margin-top:8px">暂无云端聊天记录，点击刷新拉取</div>
     </div>
 
   </div>
@@ -250,5 +285,11 @@ onMounted(refreshMessages)
 <style scoped>
 .row{display:flex;gap:10px;align-items:center;margin:10px 0;flex-wrap:wrap}
 .box{background:#0f1420;border:1px solid #1f2937;border-radius:10px;padding:12px;margin:10px 0}
-.hint{font-size:11px;color:#6b7280;margin-top:10px}
+.hint{font-size:12px;color:#9aa7b8;margin-top:10px;line-height:1.65}
+.hint b{color:#c9d6ff}
+.probe{
+  margin-top:10px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.6;
+  background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.45);color:#b7f0c2;word-break:break-all;
+}
+.probe.bad{background:rgba(248,81,73,.12);border-color:rgba(248,81,73,.5);color:#ffc9c5}
 </style>

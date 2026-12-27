@@ -9,15 +9,32 @@ import {
   hasGitHubToken,
   pushAllToCloud,
   pullAllFromCloud,
+  probeDataWrite,
+  credentialSource,
 } from '@/mock/ghStore'
 
 // v3.7.25：GitHub 数据面 —— 填入自己的 GitHub token 后，
 // 管理端的所有写操作都会真实落库到仓库 data 分支（无需自建服务器），
 // 换电脑打开也能看到，客户端 App 也能读到。
 const ghToken = ref(getGitHubToken())
-const ghOn = ref(hasGitHubToken())
+const ghOn = ref(hasGitHubToken() || credentialSource() === 'env')
 const syncing = ref(false)
 const ghMsg = ref('')
+const probing = ref(false)
+const probeMsg = ref('')
+
+async function doProbe(): Promise<void> {
+  probing.value = true
+  probeMsg.value = '正在检测 token / 仓库 / data 分支 / 写入 / 回读…'
+  try {
+    const r = await probeDataWrite()
+    probeMsg.value = (r.ok ? '✅ ' : '❌ ') + r.detail
+  } catch (e) {
+    probeMsg.value = '❌ 自检异常：' + String(e)
+  } finally {
+    probing.value = false
+  }
+}
 
 function saveToken(): void {
   setGitHubToken(ghToken.value)
@@ -128,9 +145,17 @@ onMounted(() => {
           >
             检查云端数据
           </el-button>
+          <el-button :loading="probing" style="margin-left: 8px" @click="doProbe">
+            一键自检
+          </el-button>
           <el-button type="primary" style="margin-left: 8px" @click="saveToken">
             保存 Token
           </el-button>
+        </el-form-item>
+        <el-form-item v-if="probeMsg" label="自检结果">
+          <span style="font-size: 13px" :style="{ color: probeMsg.startsWith('❌') ? '#f85149' : '#3fb950' }">
+            {{ probeMsg }}
+          </span>
         </el-form-item>
         <el-form-item v-if="ghMsg" label="云端状态">
           <span style="font-size: 13px; color: #6b7280">{{ ghMsg }}</span>

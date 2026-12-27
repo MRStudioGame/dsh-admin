@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
-import { pullUserMessages, sendCommand } from '@/mock/controlBus'
+import { pullUserMessages, sendSupportMessage, lastDispatchError } from '@/mock/controlBus'
 
 type Msg = { id: string; from: 'user' | 'admin'; text: string; image?: string; at: number }
 type Conv = { user: string; msgs: Msg[]; lastAt: number; unread: number }
@@ -20,6 +20,16 @@ const filteredConvs = computed(() =>
 )
 
 function keyOf(u: string) { return `wxconv_${u}` }
+// v5.4：App 侧客服文件按 uid 命名（data/support/<uid>.json），
+// 所以这里必须记住每个用户名对应的 uid，才能真正把回复送到用户手机上。
+function uidKeyOf(u: string) { return `wxuid_${u}` }
+function uidOf(u: string): string {
+  try { return localStorage.getItem(uidKeyOf(u)) || '' } catch { return '' }
+}
+function saveUid(u: string, uid: string) {
+  if (!u || !uid) return
+  try { localStorage.setItem(uidKeyOf(u), uid) } catch { /* ignore */ }
+}
 
 function loadLocal(user: string): Msg[] {
   try { return JSON.parse(localStorage.getItem(keyOf(user)) || '[]') as Msg[] } catch { return [] }
@@ -34,6 +44,7 @@ async function refresh() {
   for (const r of rows) {
     const u = String(r.username || '').trim()
     if (!u) continue
+    saveUid(u, String(r.uid || ''))
     const text = String(r.text || '')
     const image = typeof r.imageUrl === 'string' && r.imageUrl
       ? r.imageUrl
@@ -74,8 +85,15 @@ async function send() {
   saveLocal(c.user, c.msgs)
   draft.value = ''
   await scrollBottom()
-  const ok = await sendCommand({ op: 'support_send', target: c.user, text })
-  if (!ok) ElMessage.error('下发失败（本地已记录）')
+  const r = await sendSupportMessage({ user: c.user, uid: uidOf(c.user), text })
+  if (!r.ok) {
+    // v5.4：把通道返回的真实原因原样给管理员，不再只说「下发失败」
+    ElMessage.error(
+      `发送失败：${r.detail || lastDispatchError || '未配置下发凭证（GitHub Token）'}（本地已记录）`,
+    )
+  } else {
+    ElMessage.success('已发送到该用户 App 的客服会话')
+  }
 }
 
 function pick(u: string) {
@@ -154,32 +172,67 @@ onMounted(() => { refresh(); nextTick(scrollBottom) })
 </template>
 
 <style scoped>
-.wx { display: flex; height: 560px; border: 1px solid #e8ecf4; border-radius: 14px; overflow: hidden; background: #fff; }
-.wx-list { width: 280px; border-right: 1px solid #eef1f6; display: flex; flex-direction: column; background: #fafbfd; }
-.wx-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; font-weight: 700; border-bottom: 1px solid #eef1f6; }
+/* v5.4：本组件此前用浅色配色，但继承了全局深色主题的近白色字（#e6edf3），
+   于是白底 + 白字 → 用户发来的消息「根本看不见」。这里整体改为深色高对比配色，
+   并把每一处文字颜色显式写死，不再依赖继承。 */
+.wx {
+  display: flex; height: 560px; border: 1px solid var(--c-border, #1f2937);
+  border-radius: 14px; overflow: hidden; background: var(--c-surface, #111827);
+  color: #e6edf3;
+}
+.wx-list {
+  width: 280px; border-right: 1px solid #1f2937; display: flex;
+  flex-direction: column; background: #0f1420;
+}
+.wx-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; font-weight: 700; font-size: 14px; color: #f3f6fa;
+  border-bottom: 1px solid #1f2937;
+}
 .wx-search { margin: 10px 12px; }
 .wx-items { flex: 1; overflow-y: auto; }
 .wx-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; position: relative; }
-.wx-item:hover { background: #f2f5fb; }
-.wx-item.on { background: #eaf0ff; }
-.avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg,#ff9ec4,#ff69b4); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
+.wx-item:hover { background: #172033; }
+.wx-item.on { background: #1c2942; box-shadow: inset 3px 0 0 0 #4f8cff; }
+.avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, #ff9ec4, #ff69b4);
+  color: #fff; display: grid; place-items: center; font-weight: 700; flex: none;
+}
 .meta { flex: 1; min-width: 0; }
 .row1 { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-.row1 b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.time { font-size: 10px; color: #98a2b3; flex: none; }
-.preview { font-size: 11px; color: #98a2b3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; }
+.row1 b { font-size: 13.5px; color: #f0f4f8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.time { font-size: 11px; color: #93a1b1; flex: none; }
+.preview {
+  font-size: 12px; color: #a9b6c6; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; margin-top: 3px;
+}
 .badge { background: #f04438; color: #fff; font-size: 10px; border-radius: 9px; padding: 1px 6px; }
-.empty { padding: 30px 14px; text-align: center; color: #98a2b3; font-size: 12px; }
+.empty { padding: 30px 14px; text-align: center; color: #a9b6c6; font-size: 12.5px; }
+
 .wx-chat { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.chat-head { padding: 12px 16px; font-weight: 700; border-bottom: 1px solid #eef1f6; }
-.chat-body { flex: 1; overflow-y: auto; padding: 16px; background: #f6f8fc; display: flex; flex-direction: column; gap: 10px; }
+.chat-head {
+  padding: 12px 16px; font-weight: 700; font-size: 14px; color: #f3f6fa;
+  border-bottom: 1px solid #1f2937;
+}
+.chat-body {
+  flex: 1; overflow-y: auto; padding: 16px; background: #0b1018;
+  display: flex; flex-direction: column; gap: 10px;
+}
 .bubble-row { display: flex; flex-direction: column; align-items: flex-start; }
 .bubble-row.admin { align-items: flex-end; }
-.bubble { max-width: 70%; padding: 10px 13px; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(16,24,40,.06); font-size: 13px; line-height: 1.6; word-break: break-word; }
-.bubble-row.admin .bubble { background: #ff69b4; color: #fff; }
-.bubble-time { font-size: 10px; color: #b0b7c3; margin-top: 4px; }
+.bubble {
+  max-width: 74%; padding: 10px 13px; border-radius: 12px;
+  background: #1b2434; border: 1px solid #263244;
+  color: #eef3f8;                      /* 关键：显式深底浅字，杜绝继承到白字 */
+  font-size: 13.5px; line-height: 1.65; word-break: break-word; white-space: pre-wrap;
+}
+.bubble-row.admin .bubble {
+  background: #ff69b4; border-color: #ff69b4; color: #ffffff; font-weight: 500;
+}
+.bubble-time { font-size: 11px; color: #93a1b1; margin-top: 4px; }
 .chat-img { max-width: 240px; max-height: 200px; border-radius: 8px; display: block; }
-.chat-input { display: flex; gap: 10px; padding: 12px; border-top: 1px solid #eef1f6; }
+.chat-input { display: flex; gap: 10px; padding: 12px; border-top: 1px solid #1f2937; }
 .chat-input :deep(.el-input) { flex: 1; }
-.chat-placeholder { margin: auto; color: #98a2b3; }
+.chat-placeholder { margin: auto; color: #a9b6c6; font-size: 13px; }
 </style>

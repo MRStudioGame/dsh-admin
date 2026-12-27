@@ -7,8 +7,7 @@ const ADMIN_URL = `https://ntfy.sh/${ADMIN_TOPIC}`
 const GRANT_URL = `https://ntfy.sh/${GRANT_TOPIC}`
 const USER_URL = `https://ntfy.sh/${USER_TOPIC}`
 
-import { putDataFile, fetchDataFile } from './ghStore'
-
+import { putDataFileDetailed, fetchDataFile } from './ghStore'
 /** 最近一次下发失败原因（供 UI 显示，不再泛泛「下发失败」） */
 export let lastDispatchError = ''
 function setErr(msg: string) { lastDispatchError = msg }
@@ -21,7 +20,11 @@ async function pushViaGitHub(cmd: Record<string, unknown>): Promise<boolean> {
     const cur = await fetchDataFile<CommandItem[]>('data/commands.json') || []
     const item: CommandItem = { ...cmd, at: Date.now(), gid: `g_${Date.now()}_${Math.random().toString(36).slice(2, 8)}` }
     const next = [...cur, item].slice(-80)
-    return await putDataFile('data/commands.json', next)
+    // v5.4：直接拿详细结果，把「为什么失败」原样带到 UI
+    const r = await putDataFileDetailed('data/commands.json', next)
+    if (r.ok) { setErr(''); return true }
+    setErr(r.error)
+    return false
   } catch (e) {
     setErr('云端写入异常：' + String(e))
     return false
@@ -33,7 +36,8 @@ export async function sendCommand(cmd: Record<string, unknown>): Promise<boolean
   // v5.3：ntfy.sh 对浏览器 Origin 返回 40399 blocked，改走 GitHub data/commands.json 权威下发
   const ok = await pushViaGitHub(cmd)
   if (ok) { setErr(''); return true }
-  // 兜底尝试 ntfy（本地/无 Origin 环境可用）
+  const gitHubReason = lastDispatchError
+  // 兜底尝试 ntfy（仅无 Origin 的本地/Node 环境可用，浏览器下必被 40399 拦截）
   try {
     const res = await fetch(ADMIN_URL, {
       method: 'POST',
@@ -41,9 +45,10 @@ export async function sendCommand(cmd: Record<string, unknown>): Promise<boolean
       body: JSON.stringify({ ...cmd, at: Date.now() }),
     })
     if (res.ok) { setErr(''); return true }
-    setErr(`下发通道被拦截（HTTP ${res.status}），请设置 GitHub token`)
+    const body = await res.text().catch(() => '')
+    setErr(`${gitHubReason}；ntfy 兜底也被拦截（HTTP ${res.status}${body.includes('40399') ? '，浏览器来源被禁' : ''}）`)
   } catch (e) {
-    setErr('网络异常：' + String(e))
+    setErr(`${gitHubReason}；ntfy 兜底网络异常（${String(e)}）`)
   }
   return false
 }
@@ -51,6 +56,57 @@ export async function sendCommand(cmd: Record<string, unknown>): Promise<boolean
 /** 全员补贴：增量发放到独立 grant 队列，App 端去重领取 */
 export async function grantAll(delta: number, reason: string, grantId: string): Promise<boolean> {
   return sendCommand({ op: 'add_points', target: 'all', delta, reason, grantId })
+}
+
+/**
+ * v5.4：客服消息发送（真正能让 App 收到的那条路）。
+ *
+ * 背景（实测）：App 只在两处收客服消息 ——
+ *   ① 拉 `data` 分支的 `data/support/<uid>.json`（from='cs' 的条目）；
+ *   ② 轮询 ntfy 控制面（浏览器写入被 40399 拦，管理端用不了）。
+ * 所以只调 sendCommand 写 commands.json 是发不到用户的（App 的 _applyCommand
+ * 没有 support_* 分支）。这里改为：优先直接写用户客服文件，同时仍发一条
+ * commands.json 指令做兼容，任一路成功即视为成功。
+ */
+export type SupportSendResult = { ok: boolean; detail: string }
+
+export async function sendSupportMessage(opts: {
+  user: string
+  uid?: string
+  text: string
+}): Promise<SupportSendResult> {
+  const at = Date.now()
+  const text = opts.text.trim()
+  if (!opts.user || !text) return { ok: false, detail: '缺少用户名或内容' }
+  let fileOk = false
+  let fileErr = ''
+  if (opts.uid) {
+    const path = `data/support/${opts.uid}.json`
+    const cur = (await fetchDataFile<Record<string, unknown>>(path)) || {}
+    const msgs = Array.isArray(cur.messages) ? (cur.messages as Record<string, unknown>[]) : []
+    msgs.push({ id: `cs_${at}`, from: 'cs', text, at })
+    const payload = { ...cur, uid: opts.uid, updatedAt: at, messages: msgs.slice(-300) }
+    const r = await putDataFileDetailed(path, payload)
+    fileOk = r.ok
+    if (!r.ok) fileErr = r.error
+  }
+  const cmdOk = await sendCommand({
+    op: 'support_send',
+    target: opts.user,
+    text,
+    uid: opts.uid || '',
+  })
+  const ok = fileOk || cmdOk
+  const detail = ok
+    ? ''
+    : [
+        opts.uid ? '' : '缺少该用户的 uid（先在收件箱点一次「刷新」以同步 uid）',
+        fileErr ? `客服文件写入失败：${fileErr}` : '',
+        lastDispatchError ? `指令下发失败：${lastDispatchError}` : '',
+      ]
+        .filter(Boolean)
+        .join('；')
+  return { ok, detail }
 }
 
 /** v4.7.0：用户评价（官网滚动墙数据源） */
