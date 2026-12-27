@@ -7,28 +7,50 @@ const ADMIN_URL = `https://ntfy.sh/${ADMIN_TOPIC}`
 const GRANT_URL = `https://ntfy.sh/${GRANT_TOPIC}`
 const USER_URL = `https://ntfy.sh/${USER_TOPIC}`
 
-/** 下发控制指令（暂停服务 / 封禁 / 解封 / 客服回复 / 私信） */
+import { putDataFile, fetchDataFile } from './ghStore'
+
+/** 最近一次下发失败原因（供 UI 显示，不再泛泛「下发失败」） */
+export let lastDispatchError = ''
+function setErr(msg: string) { lastDispatchError = msg }
+
+type CommandItem = Record<string, unknown> & { at: number; gid?: string }
+
+/** 从 GitHub data/commands.json 追加一条指令（保留最近 80 条） */
+async function pushViaGitHub(cmd: Record<string, unknown>): Promise<boolean> {
+  try {
+    const cur = await fetchDataFile<CommandItem[]>('data/commands.json') || []
+    const item: CommandItem = { ...cmd, at: Date.now(), gid: `g_${Date.now()}_${Math.random().toString(36).slice(2, 8)}` }
+    const next = [...cur, item].slice(-80)
+    return await putDataFile('data/commands.json', next)
+  } catch (e) {
+    setErr('云端写入异常：' + String(e))
+    return false
+  }
+}
+
+/** 下发控制指令（暂停服务 / 封禁 / 解封 / 客服回复 / 私信 / 积分 / 限时免费） */
 export async function sendCommand(cmd: Record<string, unknown>): Promise<boolean> {
+  // v5.3：ntfy.sh 对浏览器 Origin 返回 40399 blocked，改走 GitHub data/commands.json 权威下发
+  const ok = await pushViaGitHub(cmd)
+  if (ok) { setErr(''); return true }
+  // 兜底尝试 ntfy（本地/无 Origin 环境可用）
   try {
     const res = await fetch(ADMIN_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain', 'X-Title': 'dshctrl' },
+      headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({ ...cmd, at: Date.now() }),
     })
-    return res.ok
-  } catch { return false }
+    if (res.ok) { setErr(''); return true }
+    setErr(`下发通道被拦截（HTTP ${res.status}），请设置 GitHub token`)
+  } catch (e) {
+    setErr('网络异常：' + String(e))
+  }
+  return false
 }
 
 /** 全员补贴：增量发放到独立 grant 队列，App 端去重领取 */
 export async function grantAll(delta: number, reason: string, grantId: string): Promise<boolean> {
-  try {
-    const res = await fetch(GRANT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain', 'X-Title': 'dshgrant' },
-      body: JSON.stringify({ op: 'add_points', target: 'all', delta, reason, grantId, at: Date.now() }),
-    })
-    return res.ok
-  } catch { return false }
+  return sendCommand({ op: 'add_points', target: 'all', delta, reason, grantId })
 }
 
 /** v4.7.0：用户评价（官网滚动墙数据源） */

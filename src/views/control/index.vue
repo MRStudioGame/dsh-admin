@@ -3,7 +3,12 @@ import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/store/auth'
 import WxInbox from './WxInbox.vue'
-import { sendCommand, pullUserMessages, pullRedeems, grantAll, pullChats, pullReviews, takedownReview } from '@/mock/controlBus'
+import { sendCommand, pullUserMessages, pullRedeems, grantAll, pullChats, pullReviews, takedownReview, lastDispatchError } from '@/mock/controlBus'
+import { hasGitHubToken, setGitHubToken, getGitHubToken } from '@/mock/ghStore'
+const ghToken = ref(getGitHubToken())
+const ghTokenReady = computed(() => hasGitHubToken())
+function saveGhToken() { setGitHubToken(ghToken.value); ElMessage.success('已保存下发凭证') }
+function failTip() { ElMessage.error(`下发失败：${lastDispatchError || '请先在下方填写 GitHub token'}`) }
 
 // v4.0.7：全局控制台 —— 暂停服务 / 封禁 / 客服私信
 const auth = useAuthStore()
@@ -39,7 +44,7 @@ async function applyPause() {
     title: pauseTitle.value,
     body: pauseBody.value,
   })
-  ElMessage[ok ? 'success' : 'error'](ok ? (pauseOn.value ? '暂停服务已开启' : '暂停服务已关闭') : '下发失败')
+  ElMessage[ok ? 'success' : 'error'](ok ? (pauseOn.value ? '暂停服务已开启' : '暂停服务已关闭') : failTip())
 }
 
 async function doBan() {
@@ -50,13 +55,13 @@ async function doBan() {
     op: 'ban', target: banUser.value, reason: banReason.value.trim(),
     until: banPermanent.value ? '永久封禁' : banUntil.value,
   })
-  ElMessage[ok ? 'success' : 'error'](ok ? '封禁已生效' : '下发失败')
+  ElMessage[ok ? 'success' : 'error'](ok ? '封禁已生效' : failTip())
 }
 
 async function doUnban() {
   if (!banUser.value) { ElMessage.warning('请填写用户名'); return }
   const ok = await sendCommand({ op: 'unban', target: banUser.value })
-  ElMessage[ok ? 'success' : 'error'](ok ? '已解封' : '下发失败')
+  ElMessage[ok ? 'success' : 'error'](ok ? '已解封' : failTip())
 }
 
 async function refreshMessages() {
@@ -82,7 +87,7 @@ async function doTakedown(r: Record<string, unknown>) {
     await ElMessageBox.confirm(`下架 @${r.username || '用户'} 的这条评价？下架后官网将不再显示。`, '确认', { type: 'warning' })
   } catch { return }
   const ok = await takedownReview(id)
-  ElMessage[ok ? 'success' : 'error'](ok ? '已下架' : '下发失败')
+  ElMessage[ok ? 'success' : 'error'](ok ? '已下架' : failTip())
 }
 
 async function sendReply(toUser: string, text: string,主动 = false) {
@@ -101,7 +106,7 @@ async function quickReply() {
 
 async function doGrantAll() {
   const ok = await grantAll(50000, '补贴', 'subsidy-' + Date.now())
-  ElMessage[ok ? 'success' : 'error'](ok ? '已下发全员补贴 5 万积分（备注：补贴）' : '下发失败')
+  ElMessage[ok ? 'success' : 'error'](ok ? '已下发全员补贴 5 万积分（备注：补贴）' : failTip())
 }
 
 // v4.6.9：均衡模型限时免费（未开破甲使用均衡免费）
@@ -113,15 +118,15 @@ async function startFree() {
   try {
     const ok = await sendCommand({ op: 'free_activity', hours: h, action: 'start' })
     if (ok) { freeActive.value = true; ElMessage.success(`已开启均衡免费 ${h} 小时（云端计时，防调时区）`) }
-    else ElMessage.error('下发失败')
-  } catch { ElMessage.error('下发失败') }
+    else failTip()
+  } catch { failTip() }
 }
 async function stopFree() {
   try {
     const ok = await sendCommand({ op: 'free_activity', hours: 0, action: 'stop' })
     if (ok) { freeActive.value = false; ElMessage.success('已关闭均衡免费，恢复按积分计费') }
-    else ElMessage.error('下发失败')
-  } catch { ElMessage.error('下发失败') }
+    else failTip()
+  } catch { failTip() }
 }
 
 onMounted(refreshMessages)
@@ -129,6 +134,15 @@ onMounted(refreshMessages)
 
 <template>
   <div class="page">
+    <!-- v5.3：下发凭证配置（ntfy 已拦截浏览器跨域，统一走 GitHub data/commands.json） -->
+    <div class="panel-card" style="border-color:#4f8cff">
+      <div class="panel-title" style="color:#7fa8ff">下发通道设置 {{ ghTokenReady ? '· 已就绪' : '· 未配置' }}</div>
+      <div class="hint">管理端所有操作通过 GitHub 数据面下发到 App。请填写具备 dsh-admin 仓库写权限的 GitHub Token（仅存本机浏览器）。</div>
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <el-input v-model="ghToken" type="password" show-password placeholder="github_pat_…" style="max-width:420px" />
+        <el-button type="primary" @click="saveGhToken">保存凭证</el-button>
+      </div>
+    </div>
     <div class="panel-card">
       <div class="panel-title" style="color:#ffd166">用户评价（官网滚动墙数据源）</div>
       <div class="hint">用户在 App 填写的评价会实时同步到官网滚动墙。这里可查看并下架不当评价（不审核、不编辑，只可下架）。</div>

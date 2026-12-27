@@ -44,6 +44,7 @@ jobs:
           # 从 GitHub Secrets 注入（禁止硬编码到代码）
           VITE_API_BASE: ${{ secrets.VITE_API_BASE }}
           VITE_BASE_PATH: ${{ secrets.VITE_BASE_PATH }}
+          VITE_GH_TOKEN: ${{ secrets.VITE_GH_TOKEN }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
