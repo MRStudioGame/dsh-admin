@@ -2,8 +2,8 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.7",
-  "build": 490700,
+  "version": "4.9.8",
+  "build": 490800,
   "minSdk": 26,
   "date": "2026-12-28",
   "notes": "v4.9.7：应用内「检查更新」下载提速——12 线程并行分段（原 8 线程）、每段重试 4 次、单段超时放宽到 28 秒；官网下载页底部线路①~④改为同样的并行分段下载，页面直链自动跟随 version.json。",
@@ -13,14 +13,14 @@
     "官网下载页线路①~④不再走浏览器原生单连接，统一进入并行分段下载",
     "官网下载页版本号与直链不再硬编码，自动跟随 version.json，发版不会再让用户拿到旧包"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.7-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.8-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.7-arm64.apk",
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.7-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.8-arm64.apk",
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.8-arm64.apk"
   ],
-  "md5": "3694e0cae3c34db7cccacf62158ba2fb",
-  "sha256": "5492eeb741ebdad3fa9b549860ca1bea8807d5227103ff01f8f8aae147e81b23",
-  "size": 48471521,
+  "md5": "2507f30ca1ba27935583a02f4ff68257",
+  "sha256": "5bdc0dd649d349b3c4ddc19e41ce832215cf8c01c8e5b248586fd1bf83b6cb2d",
+  "size": 48477909,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
