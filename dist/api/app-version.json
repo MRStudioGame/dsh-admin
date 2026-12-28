@@ -2,28 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.8.7",
-  "build": 480700,
+  "version": "4.9.7",
+  "build": 490700,
   "minSdk": 26,
-  "date": "2026-12-27",
-  "notes": "v4.8.7：管理端下发/DS导入v3/活动规则/输入框展开/多key热更（最后一次需重下版本）。",
+  "date": "2026-12-28",
+  "notes": "v4.9.7：应用内「检查更新」下载提速——12 线程并行分段（原 8 线程）、每段重试 4 次、单段超时放宽到 28 秒；官网下载页底部线路①~④改为同样的并行分段下载，页面直链自动跟随 version.json。",
   "changelog": [
-    "修复管理端全部下发失败：改走 GitHub data/commands.json 通道",
-    "DS聊天记录导入支持官方v3多文件zip + 本地JSON/ZIP文件导入，实测139会话2105条",
-    "修复「告别20\\\"26\\\"」倒计时多算24小时（32小时→12小时内）",
-    "输入框超5字左上角出现展开按钮，全屏编辑，右上角下拉收起",
-    "均衡内置API换新并支持多key自动轮换+热配置增删",
-    "隐藏抽屉「模型」入口（代码保留）",
-    "不含音乐/角色墙"
+    "应用内更新下载改为 12 线程并行分段，弱网下把对端单连接限速叠加起来",
+    "每个分段最多重试 4 次，单段超时 28 秒，减少半路失败后回退单连接（约 1MB/s）的情况",
+    "官网下载页线路①~④不再走浏览器原生单连接，统一进入并行分段下载",
+    "官网下载页版本号与直链不再硬编码，自动跟随 version.json，发版不会再让用户拿到旧包"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.8.7-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.7-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.8.7-arm64.apk",
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.8.7-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.7-arm64.apk",
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.7-arm64.apk"
   ],
-  "md5": "af9b52e5aea226acd54416bbcba19074",
-  "sha256": "80fbf111516963c8a1aa30bbc86503d4108432e2c5eef095acbc5588b5d87d48",
-  "size": 48521821,
+  "md5": "3a15fa875ac73220a4c2eba6f1665057",
+  "sha256": "349bb781d98ead2474327eda1c74e324c6e37018773730b8c51059f83e223054",
+  "size": 48470489,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }

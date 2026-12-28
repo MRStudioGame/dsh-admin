@@ -2,28 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.6",
-  "build": 490600,
+  "version": "4.9.7",
+  "build": 490700,
   "minSdk": 26,
   "date": "2026-12-28",
-  "notes": "v4.9.6：均衡通道接通七牛 Conatus Free（首次没回复自动重试，直到成功）、等待模型时显示已等秒数、超 30 秒弹窗三选一（继续等待 / 切换网络 / 重新发送）、语言切换真实生效、均衡图标固定不随底层型号变化。",
+  "notes": "v4.9.7：应用内「检查更新」下载提速——12 线程并行分段（原 8 线程）、每段重试 4 次、单段超时放宽到 28 秒；官网下载页底部线路①~④改为同样的并行分段下载，页面直链自动跟随 version.json。",
   "changelog": [
-    "均衡通道改为七牛 Conatus Free 单通道，内置新 key，不再使用自填 key",
-    "七牛免费模型偶发 429 排队：自动重试 12 次（每次间隔 2 秒），成功即返回，不再跳到已失效的 DeepSeek 兜底",
-    "等待模型输出时显示计时秒数，超过 30 秒弹出「模型回复貌似有些问题」，可选继续等待 / 切换网络 / 重新发送",
-    "切换网络按钮直达系统网络设置；重新发送会先停止当前请求再重抛上一条消息",
-    "语言切换真实生效（简中 / English），首启与主界面文案全部随语言变化",
-    "「均衡」图标固定为均衡 SVG，不随底层模型名变化",
-    "工作模式入口保持隐藏（代码保留），其余菜单与功能未改动"
+    "应用内更新下载改为 12 线程并行分段，弱网下把对端单连接限速叠加起来",
+    "每个分段最多重试 4 次，单段超时 28 秒，减少半路失败后回退单连接（约 1MB/s）的情况",
+    "官网下载页线路①~④不再走浏览器原生单连接，统一进入并行分段下载",
+    "官网下载页版本号与直链不再硬编码，自动跟随 version.json，发版不会再让用户拿到旧包"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.6-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.7-arm64.apk",
   "apkFallbackUrls": [
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.6-arm64.apk",
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.6-arm64.apk"
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.7-arm64.apk",
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.7-arm64.apk"
   ],
-  "md5": "9a2e75a2a28a564c656a0e093315f2cc",
-  "sha256": "8b3371c479ac63f55d3d30351834ee1f0da908c0494c619a4ec4ec9fae4469a6",
-  "size": 48470705,
+  "md5": "3a15fa875ac73220a4c2eba6f1665057",
+  "sha256": "349bb781d98ead2474327eda1c74e324c6e37018773730b8c51059f83e223054",
+  "size": 48470489,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
