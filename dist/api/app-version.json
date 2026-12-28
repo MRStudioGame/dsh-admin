@@ -2,25 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.13",
-  "build": 490913,
+  "version": "4.9.14",
+  "build": 490914,
   "minSdk": 26,
   "date": "2026-12-29",
-  "notes": "v4.9.13：以用户视角连走 5 轮后修掉侧栏入口打不开的老问题。插件、插件市场、工作区文件、兑换码兑换、积分签到、积分充值、积分消耗记录、积分明细、兑换记录、设置、关于、归档会话这 12 个入口，此前点了只把抽屉关掉、目标页根本进不去（登录与游客都一样），现在全部能正常打开。4.9.12 的修复保留：游客点发送取消登录后文字原样保留、毕业领奖弹窗先关窗再发奖。4.9.11 的本地化修复保留，中文环境输入框不再变灰块。",
+  "notes": "v4.9.14：登录弹窗里点「先以游客身份浏览」以前等于点取消，只回聊天页，插件市场、工作区文件、积分明细一个都进不去；现在按明确选择处理，只读页面直接放行，实测三项都能正常打开。写操作仍照旧拦截。4.9.13 侧栏 12 入口、4.9.12 游客打字不丢、4.9.11 中文输入框不再是灰块，全部保留。",
   "changelog": [
-    "修掉侧栏 12 个入口点了没反应：插件、插件市场、工作区文件、兑换码兑换、积分签到、积分充值、积分消耗记录、积分明细、兑换记录、设置、关于、归档会话，此前点完只关抽屉、页面不打开（登录用户与游客同样命中），根因是抽屉关闭后自身上下文立即失效、跳转被提前拦掉；现在统一先取根导航上下文再关抽屉",
-    "以用户视角连走 5 轮验证：冷启动首屏、抽屉全部条目逐项点入、聊天页三个入口、角色面板与引导页，异常日志计数 0；修复后实测设置页、关于页、插件市场登录拦截均可正常进入",
-    "保留上一版修复：游客打字点发送、取消登录后文字原样保留；毕业领奖弹窗先关窗再发奖，不会被关不掉的弹窗锁死",
-    "保留 4.9.11 内建不挑语言的本地化代理，中文环境输入框不再变灰块、不再反复重画；启动守卫、15 模块逐项容错、崩溃堆栈落盘、均衡通道 60 秒窗口每秒抢一个请求、非强制升级全部保留"
+    "修掉「先以游客身份浏览」等于取消：以前游客点完只回到聊天页，插件市场、工作区文件、积分明细等页面永远进不去；现在该按钮被当作明确选择，只读页面直接放行，实测三页均可打开",
+    "写操作仍照旧拦截：游客浏览不放开发送消息、签到、充值、兑换这类会改数据或耗积分的动作",
+    "以用户视角连走五轮复核：冷启动首屏、抽屉分组展开、设置页各组条目（已配置模型、权限中心、关于、检查更新）、关于页检查更新拉到线上版本并提示已是最新，异常日志计数 0",
+    "保留 4.9.13 修复：侧栏 12 个入口先取根导航上下文再关抽屉，点击可正常进入；保留 4.9.12 游客打字不丢与毕业弹窗先关窗再发奖；保留 4.9.11 不挑语言的本地化代理"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.13-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.14-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.13-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.13-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.14-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.14-arm64.apk"
   ],
-  "md5": "877213fe5de01a2dfb46f3681bca17ad",
-  "sha256": "eed1506b3dee43d1b0986363744575b0e4f65160f2f3b4d1f208535488e1b7e9",
-  "size": 47958493,
+  "md5": "fd0c27dc49beb8a88fc92993303b0eef",
+  "sha256": "c7ddc26dda1f13df26f3306edd3045ff4418e09166f8740b82f8dfa36eb9a48f",
+  "size": 47958549,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
