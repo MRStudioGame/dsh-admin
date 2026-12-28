@@ -2,25 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.10",
-  "build": 490910,
+  "version": "4.9.11",
+  "build": 490911,
   "minSdk": 26,
   "date": "2026-12-28",
-  "notes": "v4.9.10：新增启动守卫——服务没备好时先显示准备页，任何页面都不再在空服务上构建，从源头消掉一类「这块没画出来 / Null check operator」；启动初始化改为服务对象先挂载、15 个模块逐项容错，单个模块加载失败只丢那一项功能；崩溃占位会把完整堆栈写进本地调试日志（设置→调试日志可导出）并显示最外层框架函数名。",
+  "notes": "v4.9.11：修掉聊天页输入框变灰块「这块没画出来 / Null check operator used on a null value」。根因是应用只声明了中文/英文语言列表却没有多语言资源，中文环境下系统本地化资源没能装载，输入框构建时强解包空值直接抛异常——中文用户必中、英文正常、只有输入框崩。现已内建不挑语言的本地化代理，中文环境输入框恢复正常；已在安卓 15 中文系统实机跑通验证。",
   "changelog": [
-    "新增启动守卫：服务未就绪时先显示准备页，任何页面都不在空服务上构建（消除一类 Null check 崩溃）",
-    "启动初始化改为「服务对象先挂载」+ 15 个模块逐项容错，单项失败只丢该项功能，不再拖垮整个 App",
-    "崩溃占位把完整堆栈写入本地调试日志，并显示最外层框架函数名，便于一次定位",
-    "上一版全部保留：均衡通道 60 秒窗口每秒抢一个请求、等待提示与重新发送 60 秒、不再强制升级"
+    "修掉中文环境下聊天页输入框变灰块「这块没画出来 / Null check operator used on a null value」：根因是多语言资源缺失导致输入框构建时强解包空值，中文用户必中、英文正常",
+    "内建不挑语言的本地化代理，中文环境输入框恢复完整渲染，不再变灰块、不再自动重画",
+    "已在安卓 15 中文系统实机（900×1600）跑通完整引导与聊天页，异常日志计数为 0",
+    "上一版全部保留：启动守卫、15 模块逐项容错、崩溃堆栈落盘；均衡通道 60 秒窗口每秒抢一个请求、不再强制升级"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.10-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.11-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.10-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.10-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.11-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.11-arm64.apk"
   ],
-  "md5": "d53598e8a83b4bc2256d26e16091acfa",
-  "sha256": "9c2b207ae6cf4ace8eec2b94e64b004bd9e67f6eff3f319878325273f4d3f1fd",
-  "size": 48484977,
+  "md5": "3b1d47797c2b01affb1bacd38c7b50ac",
+  "sha256": "7de60f68e398f28fd9736225376706e85e40b0e54f96507398f281d57ad9641c",
+  "size": 48495081,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
