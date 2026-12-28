@@ -2,25 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.12",
-  "build": 490912,
+  "version": "4.9.13",
+  "build": 490913,
   "minSdk": 26,
-  "date": "2026-12-28",
-  "notes": "v4.9.12：以用户视角连走 5 轮后修掉两处。①游客打字点发送，弹登录后取消回来文字被清空——现在发送先过登录门禁，取消即原样保留。②毕业阶段领奖弹窗不可点外部关闭，发奖链路卡住就会把用户锁死——现在先关窗再发奖。4.9.11 的内建本地化代理全部保留，中文环境输入框不再变灰块。",
+  "date": "2026-12-29",
+  "notes": "v4.9.13：以用户视角连走 5 轮后修掉侧栏入口打不开的老问题。插件、插件市场、工作区文件、兑换码兑换、积分签到、积分充值、积分消耗记录、积分明细、兑换记录、设置、关于、归档会话这 12 个入口，此前点了只把抽屉关掉、目标页根本进不去（登录与游客都一样），现在全部能正常打开。4.9.12 的修复保留：游客点发送取消登录后文字原样保留、毕业领奖弹窗先关窗再发奖。4.9.11 的本地化修复保留，中文环境输入框不再变灰块。",
   "changelog": [
-    "修掉游客模式输入丢失：打了一段话点发送，弹登录面板、取消回来后文字已被清空，只能重打一遍；现在发送先过登录门禁，取消即原样保留",
-    "修掉毕业阶段领奖弹窗锁死风险：弹窗不可点外部关闭，发奖励的异步链路一旦卡住，关窗动作就永远执行不到；现在先关窗再发奖",
-    "以用户视角连走 5 轮验证：冷启动、输入发送、侧栏各页、中英双语切换、超长文本与旋转，异常日志计数均为 0",
-    "上一版全部保留：内建不挑语言的本地化代理（中文输入框不再变灰块）、启动守卫、15 模块逐项容错、崩溃堆栈落盘、均衡通道 60 秒窗口每秒抢一个请求、不再强制升级"
+    "修掉侧栏 12 个入口点了没反应：插件、插件市场、工作区文件、兑换码兑换、积分签到、积分充值、积分消耗记录、积分明细、兑换记录、设置、关于、归档会话，此前点完只关抽屉、页面不打开（登录用户与游客同样命中），根因是抽屉关闭后自身上下文立即失效、跳转被提前拦掉；现在统一先取根导航上下文再关抽屉",
+    "以用户视角连走 5 轮验证：冷启动首屏、抽屉全部条目逐项点入、聊天页三个入口、角色面板与引导页，异常日志计数 0；修复后实测设置页、关于页、插件市场登录拦截均可正常进入",
+    "保留上一版修复：游客打字点发送、取消登录后文字原样保留；毕业领奖弹窗先关窗再发奖，不会被关不掉的弹窗锁死",
+    "保留 4.9.11 内建不挑语言的本地化代理，中文环境输入框不再变灰块、不再反复重画；启动守卫、15 模块逐项容错、崩溃堆栈落盘、均衡通道 60 秒窗口每秒抢一个请求、非强制升级全部保留"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.12-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.13-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.12-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.12-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.13-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.13-arm64.apk"
   ],
-  "md5": "feeb19a828a3b27f7c9faeba8c58d4be",
-  "sha256": "7ec66d96822137143895414528f2a96de725fb57022c8d39cc94b047d0c79bd7",
-  "size": 47958161,
+  "md5": "877213fe5de01a2dfb46f3681bca17ad",
+  "sha256": "eed1506b3dee43d1b0986363744575b0e4f65160f2f3b4d1f208535488e1b7e9",
+  "size": 47958493,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
