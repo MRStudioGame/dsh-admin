@@ -2,26 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.9",
-  "build": 490900,
+  "version": "4.9.10",
+  "build": 490910,
   "minSdk": 26,
   "date": "2026-12-28",
-  "notes": "v4.9.9：「均衡」通道改为 60 秒窗口内每秒发一个请求、谁先成功就用谁，其余立刻取消；等待提示与「重新发送」阈值放宽到 60 秒；不再因云端有新版本就强制升级，提示给出当前版本与两个更新入口。官网下载页主按钮改为 6 线程并行（实测比单连接快 20 倍以上），15 秒无进展自动回退浏览器直接下载。",
+  "notes": "v4.9.10：新增启动守卫——服务没备好时先显示准备页，任何页面都不再在空服务上构建，从源头消掉一类「这块没画出来 / Null check operator」；启动初始化改为服务对象先挂载、15 个模块逐项容错，单个模块加载失败只丢那一项功能；崩溃占位会把完整堆栈写进本地调试日志（设置→调试日志可导出）并显示最外层框架函数名。",
   "changelog": [
-    "「均衡」请求：60 秒窗口内每秒发一个，先成功者立刻采用并取消其余（免费用量被挤爆时也能更快拿到回复）",
-    "等待提示与「重新发送」从 30 秒放宽到 60 秒，不再过早打扰",
-    "移除「云端有新版本就强制升级」的门控，报错改成带当前版本与两个更新入口的说明",
-    "官网下载主按钮走 6 线程并行分段（6 优于 12，实测 12 线程反而更慢），15 秒无字节增长自动中止并回退原生下载",
-    "官网线路①~④保留浏览器原生下载作为手动兜底"
+    "新增启动守卫：服务未就绪时先显示准备页，任何页面都不在空服务上构建（消除一类 Null check 崩溃）",
+    "启动初始化改为「服务对象先挂载」+ 15 个模块逐项容错，单项失败只丢该项功能，不再拖垮整个 App",
+    "崩溃占位把完整堆栈写入本地调试日志，并显示最外层框架函数名，便于一次定位",
+    "上一版全部保留：均衡通道 60 秒窗口每秒抢一个请求、等待提示与重新发送 60 秒、不再强制升级"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.9-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.10-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.9-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.9-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.10-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.10-arm64.apk"
   ],
-  "md5": "08edeeae2678aa4b7f0cd385319e6102",
-  "sha256": "807f0841b561ad73f7a7688b146d950fa087bfd317500f9fe944088a9d7b8a0c",
-  "size": 48482917,
+  "md5": "d53598e8a83b4bc2256d26e16091acfa",
+  "sha256": "9c2b207ae6cf4ace8eec2b94e64b004bd9e67f6eff3f319878325273f4d3f1fd",
+  "size": 48484977,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
