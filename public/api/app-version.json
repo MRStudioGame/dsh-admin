@@ -2,25 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.14",
-  "build": 490914,
+  "version": "4.9.15",
+  "build": 490915,
   "minSdk": 26,
   "date": "2026-12-29",
-  "notes": "v4.9.14：登录弹窗里点「先以游客身份浏览」以前等于点取消，只回聊天页，插件市场、工作区文件、积分明细一个都进不去；现在按明确选择处理，只读页面直接放行，实测三项都能正常打开。写操作仍照旧拦截。4.9.13 侧栏 12 入口、4.9.12 游客打字不丢、4.9.11 中文输入框不再是灰块，全部保留。",
+  "notes": "v4.9.15：修掉英文模式的漏译。切到 English 后，顶栏会话标题、模型名「均衡」、底部权限档位、活动倒计时以前仍是中文，现在分别显示 New chat / Balanced / Ask on risk / Ends in …；模型选择列表、模型设置页、积分明细里的「均衡」也一并显示为 Balanced，首屏九项文案实测全英文。4.9.14 游客浏览放行、4.9.13 侧栏入口、4.9.12 输入不丢、4.9.11 输入框灰块修复全部保留。",
   "changelog": [
-    "修掉「先以游客身份浏览」等于取消：以前游客点完只回到聊天页，插件市场、工作区文件、积分明细等页面永远进不去；现在该按钮被当作明确选择，只读页面直接放行，实测三页均可打开",
-    "写操作仍照旧拦截：游客浏览不放开发送消息、签到、充值、兑换这类会改数据或耗积分的动作",
-    "以用户视角连走五轮复核：冷启动首屏、抽屉分组展开、设置页各组条目（已配置模型、权限中心、关于、检查更新）、关于页检查更新拉到线上版本并提示已是最新，异常日志计数 0",
-    "保留 4.9.13 修复：侧栏 12 个入口先取根导航上下文再关抽屉，点击可正常进入；保留 4.9.12 游客打字不丢与毕业弹窗先关窗再发奖；保留 4.9.11 不挑语言的本地化代理"
+    "修掉英文模式漏译：切到 English 后首屏顶栏标题显示 New chat、右上模型名显示 Balanced、底部权限档位显示 Ask on risk、活动倒计时显示 Ends in …，实测首屏九项文案全英文",
+    "同步翻译模型名：模型选择列表、模型设置页已配置模型、积分明细里的「均衡」在英文下均显示为 Balanced",
+    "补充词条：始终询问 / 全部允许 / 自定义模型 / 删除模型确认文案一并进词典，未覆盖文案仍按原文兜底不出现空串",
+    "保留 4.9.14 游客浏览放行（只读页可进、写操作拦截）；保留 4.9.13 侧栏 12 入口可点、4.9.12 游客打字不丢与毕业弹窗先关窗再发奖、4.9.11 不挑语言的本地化代理"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.14-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.15-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.14-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.14-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.15-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.15-arm64.apk"
   ],
-  "md5": "fd0c27dc49beb8a88fc92993303b0eef",
-  "sha256": "c7ddc26dda1f13df26f3306edd3045ff4418e09166f8740b82f8dfa36eb9a48f",
-  "size": 47958549,
+  "md5": "0cccd3e56b06a03628c630ab555822cd",
+  "sha256": "a79eddb88b7a1501650fd1b4a5ba9fca217c96f15d937e77cb76833cfab01b85",
+  "size": 47958905,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
