@@ -2,25 +2,25 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.15",
-  "build": 490915,
+  "version": "4.9.16",
+  "build": 490916,
   "minSdk": 26,
   "date": "2026-12-29",
-  "notes": "v4.9.15：修掉英文模式的漏译。切到 English 后，顶栏会话标题、模型名「均衡」、底部权限档位、活动倒计时以前仍是中文，现在分别显示 New chat / Balanced / Ask on risk / Ends in …；模型选择列表、模型设置页、积分明细里的「均衡」也一并显示为 Balanced，首屏九项文案实测全英文。4.9.14 游客浏览放行、4.9.13 侧栏入口、4.9.12 输入不丢、4.9.11 输入框灰块修复全部保留。",
+  "notes": "v4.9.16：专治「账号登不上、提示没有该账号」。①登录碰到这个提示不再干瞪眼——登录面板自动切到注册页，用户名和密码已填好，点一次「注册」就用回原账号名；②账号重建前先按用户名去云端取回原积分，取不到才发新账号奖励，不再一重建就归零；③云端凭证读取改为全量拉取（since=all、limit=600）并自动重试两次，减少「凭证在却读不到」；④热更新已下发公告，旧版本按公告操作也能恢复。4.9.15 英文全量翻译与 4.9.11–4.9.14 全部修复保留。",
   "changelog": [
-    "修掉英文模式漏译：切到 English 后首屏顶栏标题显示 New chat、右上模型名显示 Balanced、底部权限档位显示 Ask on risk、活动倒计时显示 Ends in …，实测首屏九项文案全英文",
-    "同步翻译模型名：模型选择列表、模型设置页已配置模型、积分明细里的「均衡」在英文下均显示为 Balanced",
-    "补充词条：始终询问 / 全部允许 / 自定义模型 / 删除模型确认文案一并进词典，未覆盖文案仍按原文兜底不出现空串",
-    "保留 4.9.14 游客浏览放行（只读页可进、写操作拦截）；保留 4.9.13 侧栏 12 入口可点、4.9.12 游客打字不丢与毕业弹窗先关窗再发奖、4.9.11 不挑语言的本地化代理"
+    "登录提示「本机没有这个账号的记录」时，登录面板自动切到注册页，用户名与密码已预填，点一次「注册」即可继续用原账号名",
+    "账号重建时先按用户名从云端状态取回原积分，取不到才发新账号限时奖励，不再重建即归零",
+    "云端凭证读取改为全量拉取（since=all、limit=600）并自动重试两次，不再因队列截断误判账号不存在",
+    "热更新公告已下发「账号提示不存在时这样处理」，未升级用户按公告用原用户名原密码注册一次即可恢复；4.9.15 英文全量翻译与 4.9.11–4.9.14 全部保留"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.15-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.16-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.15-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.15-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.16-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.16-arm64.apk"
   ],
-  "md5": "0cccd3e56b06a03628c630ab555822cd",
-  "sha256": "a79eddb88b7a1501650fd1b4a5ba9fca217c96f15d937e77cb76833cfab01b85",
-  "size": 47958905,
+  "md5": "25fd3eb970a98ac9f4f2743636694285",
+  "sha256": "a89a3f6065e8d474d519c3c0cd4ffc7fdd2e42b3f0d9a338f002caa7de4c6dfc",
+  "size": 47960445,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
