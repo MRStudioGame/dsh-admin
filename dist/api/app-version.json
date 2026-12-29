@@ -2,25 +2,26 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.16",
-  "build": 490916,
+  "version": "4.9.17",
+  "build": 490917,
   "minSdk": 26,
   "date": "2026-12-29",
-  "notes": "v4.9.16：专治「账号登不上、提示没有该账号」。①登录碰到这个提示不再干瞪眼——登录面板自动切到注册页，用户名和密码已填好，点一次「注册」就用回原账号名；②账号重建前先按用户名去云端取回原积分，取不到才发新账号奖励，不再一重建就归零；③云端凭证读取改为全量拉取（since=all、limit=600）并自动重试两次，减少「凭证在却读不到」；④热更新已下发公告，旧版本按公告操作也能恢复。4.9.15 英文全量翻译与 4.9.11–4.9.14 全部修复保留。",
+  "notes": "v4.9.17：超长会话不再卡死、角色模式真正入戏、角色墙改贴吧。①从 DeepSeek 导入的上千轮旧对话改成窗口化渲染，点开 2 秒直达最后一轮，上滑自动续载，不再整机卡死；②角色设定以前被一个条件表达式吞掉、一个字都没进提示词，现已独立注入，并在底层提示词写明必须完整执行角色设定、严禁出戏；③角色墙改为贴吧形态：只能发帖子（标题+正文），可点赞、可评论，发帖与评论不再等网络；④长按文字的菜单跟随 App 语言，中文模式下是复制/分享/全选；⑤AI 与用户消息新增「编辑」，改完后续对话按这一版继续。4.9.16 账号恢复、4.9.15 英文翻译与 4.9.11–4.9.14 的修复全部保留。",
   "changelog": [
-    "登录提示「本机没有这个账号的记录」时，登录面板自动切到注册页，用户名与密码已预填，点一次「注册」即可继续用原账号名",
-    "账号重建时先按用户名从云端状态取回原积分，取不到才发新账号限时奖励，不再重建即归零",
-    "云端凭证读取改为全量拉取（since=all、limit=600）并自动重试两次，不再因队列截断误判账号不存在",
-    "热更新公告已下发「账号提示不存在时这样处理」，未升级用户按公告用原用户名原密码注册一次即可恢复；4.9.15 英文全量翻译与 4.9.11–4.9.14 全部保留"
+    "超长会话：从 DeepSeek 导入的上千轮旧对话改成窗口化渲染，点开 2 秒直达最后一轮，上滑自动续载，不再整机卡死",
+    "角色模式：角色设定改为独立注入（旧版被一个条件表达式吞掉，一个字都没进提示词），并在底层提示词强制「必须完整执行角色设定、严禁出戏」",
+    "角色墙改为贴吧形态：只能发帖（标题+正文），可点赞、可评论；发帖与评论不再等网络，本地先落盘",
+    "长按文字的菜单跟随 App 语言：中文模式下是「复制/分享/全选」",
+    "AI 与用户消息新增「编辑」：保存后，后续对话按修改后的这一版继续"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.16-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.17-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.16-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.16-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.17-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.17-arm64.apk"
   ],
-  "md5": "25fd3eb970a98ac9f4f2743636694285",
-  "sha256": "a89a3f6065e8d474d519c3c0cd4ffc7fdd2e42b3f0d9a338f002caa7de4c6dfc",
-  "size": 47960445,
+  "md5": "48aff2ef3c80614405bdc1f9f961516a",
+  "sha256": "5f68503ba7c2c5d499955df446ca8a9de3dc504b88609bd97a800becb3d3194c",
+  "size": 48014477,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
