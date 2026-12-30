@@ -2,26 +2,27 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.19",
-  "build": 490919,
+  "version": "4.9.20",
+  "build": 490920,
   "minSdk": 26,
   "date": "2026-12-31",
-  "notes": "v4.9.19：把界面再打磨一轮。①冷启动第一眼就是鲸鱼标，不再是一块白屏；②空白首页重新排布：logo 放大并加一圈品牌柔光，主按钮改实心蓝底，下一步点哪儿一眼可见；③发帖页标题和正文统一成圆角卡片，字数收进右上角实时变化，附件入口改成浅底胶囊，比一行灰色小字好点得多；④社区搜索框提示改短，不再被圆角切掉半句。功能与 4.9.18 一致：文件读取、社区附件、抖音式评论、全屏会话列表、彩色文字全部保留。",
+  "notes": "v4.9.20：又顺手磨了几处。①抽屉里的「新角色对话」改成浅粉描边，不再抢主按钮；②抽屉里重复的「社区」入口删掉，只留上面那一个；③每条消息后面的「重发」改主题蓝；④「思考过程」收起时只剩一行小字；⑤零评论帖子不再显示「最热/最新」；⑥帖子详情里重复的「N 条评论」删掉。4.9.19 的界面打磨与 4.9.18 的功能全部保留。",
   "changelog": [
-    "冷启动：系统闪屏直接显示鲸鱼标，不再先白一下",
-    "空白首页：logo 放大并加品牌柔光，主按钮改为实心蓝底胶囊，主次更清楚",
-    "发帖页：标题与正文统一为圆角卡片，字数靠右上角实时统计，接近上限变红提示",
-    "发帖页：附件入口改为浅底胶囊按钮，图标用品牌色，点击区域更大",
-    "社区搜索框：提示文案缩短，不再被圆角裁切"
+    "抽屉：重复的「社区」折叠组删除，只保留上方一级入口",
+    "抽屉：「新角色对话」由粉渐变实心按钮改为浅粉描边次级按钮，主按钮更突出",
+    "聊天：用户消息下的重发图标由粉色改为主题蓝",
+    "聊天：「思考过程」收起时只剩一行小字，展开才显示卡片，长对话更清爽",
+    "聊天：结束行不再显示「调用 0 次工具」这类空信息",
+    "社区：零评论的帖子不显示「最热/最新」，帖子详情删掉重复的「N 条评论」"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.19-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.20-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.19-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.19-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.20-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.20-arm64.apk"
   ],
-  "md5": "6eaa35283379fd8cbb4e88cd5fae8df2",
-  "sha256": "c5761c13d34e0dc9f3ae83e5d62aa703c1be7b835872e8eadefb25b1aa34358a",
-  "size": 48110701,
+  "md5": "705c5835ff6c638f2425e17fb9d7e652",
+  "sha256": "8523e377b4810f6448430330956565e84ad94bbff66fc53b2e893b29934e292b",
+  "size": 48111605,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
