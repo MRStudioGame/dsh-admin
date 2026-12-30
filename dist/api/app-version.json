@@ -1,27 +1,26 @@
 {
-  "app": "DeepSeek Harness Move",
+  "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.21",
-  "build": 490921,
+  "version": "4.9.22",
+  "build": 490922,
   "minSdk": 26,
   "date": "2026-12-31",
-  "notes": "v4.9.21：继续磨细节。①抽屉会话列表底部加了渐隐；②「我」区积分改成浅底小胶囊，三层信息不再挤成一团；③零评论帖子换成居中空态；④「内容由AI生成」原本白字看不见，改浅灰可见；⑤角色模式说明文字放到 11 号并放松行高。4.9.20、4.9.19 的打磨与 4.9.18 的功能全部保留。",
+  "notes": "v4.9.22：修一个真问题 —— 社区只能看到自己发的帖子。原因是社区云端原来只连一个地址，那个地址在国内连不上，云端一条都拉不到，所以你看到的全是本机存档。现在同时挂三条通道，读合并、写全投，任意一条通社区就是通的。中转列表放在云端热配置里，以后换通道不用再更新 App。另外云端全挂时社区顶部会提示「云同步暂时没连上」并给一个重试。",
   "changelog": [
-    "抽屉：会话列表底部加 24px 渐隐，不再被分割线硬切",
-    "抽屉：「我」区积分改为浅蓝底小胶囊，名字、登录态、积分层级分明",
-    "社区：零评论帖子换成居中小空态（图标 + 提示），不再左上角一行灰字",
-    "聊天：输入框下方「内容由AI生成」原本是白色字在浅底上不可见，改为可见浅灰",
-    "角色模式：卡片说明文字 10.5 号 → 11 号，行高放松，六张卡连读不糊"
+    "社区：云端通道从 1 条改成 3 条并发，读合并、写全投，任意一条通就能看到别人的帖子",
+    "社区：云端全挂时顶部提示「云同步暂时没连上，先显示本机存档」，右侧可点重试",
+    "社区：中转地址放进云端热配置 forum_bases，换通道不用再发版",
+    "请求：强制以纯文本读 ndjson，避免旧代码在 json 解析器上直接异常、一行都拿不到"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.21-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.21-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.21-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk"
   ],
-  "md5": "5d22ebe5dbbb4b8f885bfd3f7591b829",
-  "sha256": "2e7b650545a9593ee3fa436a6f779a43060944254a0accc001aa848f1954786f",
-  "size": 48112845,
+  "md5": "8954d6fe5a735700cb81444158cfb740",
+  "sha256": "9ec05cbbf866e2d5812500e5387c393d4ca3598fa828525d9d37976ad28d895e",
+  "size": 48115357,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
