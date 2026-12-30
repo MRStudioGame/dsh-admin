@@ -2,26 +2,29 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.17",
-  "build": 490917,
+  "version": "4.9.18",
+  "build": 490918,
   "minSdk": 26,
-  "date": "2026-12-29",
-  "notes": "v4.9.17：超长会话不再卡死、角色模式真正入戏、角色墙改贴吧。①从 DeepSeek 导入的上千轮旧对话改成窗口化渲染，点开 2 秒直达最后一轮，上滑自动续载，不再整机卡死；②角色设定以前被一个条件表达式吞掉、一个字都没进提示词，现已独立注入，并在底层提示词写明必须完整执行角色设定、严禁出戏；③角色墙改为贴吧形态：只能发帖子（标题+正文），可点赞、可评论，发帖与评论不再等网络；④长按文字的菜单跟随 App 语言，中文模式下是复制/分享/全选；⑤AI 与用户消息新增「编辑」，改完后续对话按这一版继续。4.9.16 账号恢复、4.9.15 英文翻译与 4.9.11–4.9.14 的修复全部保留。",
+  "date": "2026-12-31",
+  "notes": "v4.9.18：文件能发给 AI 了，社区能发文件，评论区照着抖音改。①给 AI 发 docx、Word、txt、md、xlsx、pptx 等文件，直接读出正文，不再是一堆二进制乱码（连 GBK 老编码的中文文本也能读）；②社区可以带附件发帖，点附件能全屏预览文字和表格；③社区顶部新增搜索框，帖子标题、正文、附件文件名都能搜；④评论区按抖音规则重做：一级评论、二级回复、回复某人时标注 @、评论可点赞、可按最热或最新排序；⑤侧边栏会话列表可放大成全屏页面，顶部能搜索会话并直接进入；⑥彩色文字正常上色显示，不再把颜色标签原样露在屏幕上；⑦输入框超过 5 个字时不再弹出按钮打断打字；⑧空白页发首条消息后不再白屏。4.9.17 的角色设定注入、贴吧形态与长文渲染全部保留。",
   "changelog": [
-    "超长会话：从 DeepSeek 导入的上千轮旧对话改成窗口化渲染，点开 2 秒直达最后一轮，上滑自动续载，不再整机卡死",
-    "角色模式：角色设定改为独立注入（旧版被一个条件表达式吞掉，一个字都没进提示词），并在底层提示词强制「必须完整执行角色设定、严禁出戏」",
-    "角色墙改为贴吧形态：只能发帖（标题+正文），可点赞、可评论；发帖与评论不再等网络，本地先落盘",
-    "长按文字的菜单跟随 App 语言：中文模式下是「复制/分享/全选」",
-    "AI 与用户消息新增「编辑」：保存后，后续对话按修改后的这一版继续"
+    "文档读取：docx、Word、txt、md、csv、json、xlsx、pptx、rtf、odt 等文件发给 AI 直接读正文，不再是一堆二进制乱码；编码自动识别 UTF-8 / UTF-16 / GBK",
+    "社区发文件：帖子可带附件，点附件全屏预览正文与表格（docx 表格还原成可读文本）",
+    "社区搜索：顶部搜索框支持帖子标题、正文、附件文件名三类匹配",
+    "抖音式评论区：一级评论 + 二级回复 + 回复某人时标注 @、评论可点赞、最热/最新排序、评论数实时更新",
+    "全屏会话列表：侧边栏会话列表可放大全屏，顶部搜索会话名，点条目直接进入，左上角可退出",
+    "彩色文字：模型输出的颜色标签正常上色，不再把标签原样显示在屏幕上",
+    "输入体验：输入超过 5 个字时不再弹出展开按钮打断中文打字，按钮常驻只做淡入淡出",
+    "空态发送：空白页发首条消息后不再白屏，直接进入正常对话"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.17-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.18-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.17-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.17-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.18-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.18-arm64.apk"
   ],
-  "md5": "48aff2ef3c80614405bdc1f9f961516a",
-  "sha256": "5f68503ba7c2c5d499955df446ca8a9de3dc504b88609bd97a800becb3d3194c",
-  "size": 48014477,
+  "md5": "1950149c4fccc5edafe3d628100e6e9b",
+  "sha256": "c89887526940a39a05e74b8c4e5146ef907a371dd0e4c76ca29778d6d4ecde01",
+  "size": 48109413,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
