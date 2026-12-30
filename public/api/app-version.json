@@ -2,27 +2,26 @@
   "app": "DeepSeek Harness Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.20",
-  "build": 490920,
+  "version": "4.9.21",
+  "build": 490921,
   "minSdk": 26,
   "date": "2026-12-31",
-  "notes": "v4.9.20：又顺手磨了几处。①抽屉里的「新角色对话」改成浅粉描边，不再抢主按钮；②抽屉里重复的「社区」入口删掉，只留上面那一个；③每条消息后面的「重发」改主题蓝；④「思考过程」收起时只剩一行小字；⑤零评论帖子不再显示「最热/最新」；⑥帖子详情里重复的「N 条评论」删掉。4.9.19 的界面打磨与 4.9.18 的功能全部保留。",
+  "notes": "v4.9.21：继续磨细节。①抽屉会话列表底部加了渐隐；②「我」区积分改成浅底小胶囊，三层信息不再挤成一团；③零评论帖子换成居中空态；④「内容由AI生成」原本白字看不见，改浅灰可见；⑤角色模式说明文字放到 11 号并放松行高。4.9.20、4.9.19 的打磨与 4.9.18 的功能全部保留。",
   "changelog": [
-    "抽屉：重复的「社区」折叠组删除，只保留上方一级入口",
-    "抽屉：「新角色对话」由粉渐变实心按钮改为浅粉描边次级按钮，主按钮更突出",
-    "聊天：用户消息下的重发图标由粉色改为主题蓝",
-    "聊天：「思考过程」收起时只剩一行小字，展开才显示卡片，长对话更清爽",
-    "聊天：结束行不再显示「调用 0 次工具」这类空信息",
-    "社区：零评论的帖子不显示「最热/最新」，帖子详情删掉重复的「N 条评论」"
+    "抽屉：会话列表底部加 24px 渐隐，不再被分割线硬切",
+    "抽屉：「我」区积分改为浅蓝底小胶囊，名字、登录态、积分层级分明",
+    "社区：零评论帖子换成居中小空态（图标 + 提示），不再左上角一行灰字",
+    "聊天：输入框下方「内容由AI生成」原本是白色字在浅底上不可见，改为可见浅灰",
+    "角色模式：卡片说明文字 10.5 号 → 11 号，行高放松，六张卡连读不糊"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.20-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.21-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.20-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.20-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.21-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.21-arm64.apk"
   ],
-  "md5": "705c5835ff6c638f2425e17fb9d7e652",
-  "sha256": "8523e377b4810f6448430330956565e84ad94bbff66fc53b2e893b29934e292b",
-  "size": 48111605,
+  "md5": "5d22ebe5dbbb4b8f885bfd3f7591b829",
+  "sha256": "2e7b650545a9593ee3fa436a6f779a43060944254a0accc001aa848f1954786f",
+  "size": 48112845,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
