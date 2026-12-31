@@ -2,25 +2,23 @@
   "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.22",
-  "build": 490922,
+  "version": "4.9.23",
+  "build": 490923,
   "minSdk": 26,
   "date": "2026-12-31",
-  "notes": "v4.9.22：修一个真问题 —— 社区只能看到自己发的帖子。原因是社区云端原来只连一个地址，那个地址在国内连不上，云端一条都拉不到，所以你看到的全是本机存档。现在同时挂三条通道，读合并、写全投，任意一条通社区就是通的。中转列表放在云端热配置里，以后换通道不用再更新 App。另外云端全挂时社区顶部会提示「云同步暂时没连上」并给一个重试。",
+  "notes": "v4.9.23：抽屉两处调整。会话列表的展开按钮从「会话」标题左边挪到「导入历史会话」这一行右端，会话标题现在顶格；列表底部那条白色渐隐亮条删掉了，最后一条会话的时间不再被糊白。4.9.22 的社区三通道修复与其后所有打磨全部保留。",
   "changelog": [
-    "社区：云端通道从 1 条改成 3 条并发，读合并、写全投，任意一条通就能看到别人的帖子",
-    "社区：云端全挂时顶部提示「云同步暂时没连上，先显示本机存档」，右侧可点重试",
-    "社区：中转地址放进云端热配置 forum_bases，换通道不用再发版",
-    "请求：强制以纯文本读 ndjson，避免旧代码在 json 解析器上直接异常、一行都拿不到"
+    "抽屉：会话列表展开按钮挪到「导入历史会话」行右端，会话标题恢复顶格",
+    "抽屉：删除会话列表底部那条白色渐隐亮条，最后一条会话时间不再被糊白"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk"
   ],
-  "md5": "8954d6fe5a735700cb81444158cfb740",
-  "sha256": "9ec05cbbf866e2d5812500e5387c393d4ca3598fa828525d9d37976ad28d895e",
-  "size": 48115357,
+  "md5": "5149018aa4fb0ca07893b1bfca541018",
+  "sha256": "8fbf3b868dcd0313eb16e9063c52a741a276d1f60ca2230c9be1bcf22076a2af",
+  "size": 48115213,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
