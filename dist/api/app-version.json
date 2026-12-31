@@ -2,23 +2,25 @@
   "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.25",
-  "build": 490925,
+  "version": "4.9.26",
+  "build": 490926,
   "minSdk": 26,
   "date": "2026-12-31",
-  "notes": "v4.9.25：四个体验问题。模型输出的字号/颜色标记（[[+2]]、<font>）之前原样漏在屏幕上，现在真正生效、标记不再显示；只发附件的帖子不再多出「（附图/附件）」白卡；会话列表滑到底时最后一条时间不再被切；社区搜索空态补图标、零评论不再重复写「共 0 条评论」。",
+  "notes": "v4.9.26：先把「数据别丢在软件里」做了一半。新版第一次进来会问一次要不要开本地备份，可以关掉不拦着用；点一下开启后，聊天记录、设置、角色与社区存档会写到手机内部存储的「DSH-Move 备份」文件夹，每次聊完几秒后自动跟着更新，只留最近 5 份，写盘先写临时文件、校验通过才改名。以后每次进软件后台自动对一次账，对得上就不打扰，对不上才问「重新备份」还是「找客服」。积分与流水不进备份，丢了仍按管理端最后记录核对补发。社区新增「我」标签：只看自己发的帖子，自己的帖子可修改、可删除，改完标「已编辑」，删掉的帖子有本地墓碑不会被云端旧消息复活。",
   "changelog": [
-    "抽屉：会话列表与四个功能分组合成一个滚动区，展开分组不再出现残边、末尾分组不再被挤出窗口",
-    "外观：主题卡按可用宽度五等分铺满整行，预览气泡等比缩放，右侧不再留大片空白"
+    "本地备份：首次进入询问一次（可关闭），开启后自动备份到手机内部存储「DSH-Move 备份」，改完 6 秒内增量更新，保留最近 5 份",
+    "备份对账：每次进软件后台比对软件数据与备份，不一致时提供「重新备份」或「找客服」两条路",
+    "备份内容：聊天记录、设置、角色与社区存档；积分与积分流水不写入备份文件，防篡改",
+    "社区「我」标签：只列出本人帖子，右上角「…」可修改或删除，二次确认，删除后本地墓碑防复活"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk"
   ],
-  "md5": "4bf4512c167f02575b51f3a8de81eda1",
-  "sha256": "58cd7d431f7bfa2e6d8fbc5ec275b86ef88563445da4c8786d9bf9f5b109a576",
-  "size": 48118977,
+  "md5": "985a4b51d71e213567d5a87492ae7b93",
+  "sha256": "f78390c48c85f1ac1db2e7896f2ddd1a211b3e1bd9a6bed877a3cee6a8f21a30",
+  "size": 48167897,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
