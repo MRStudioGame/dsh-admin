@@ -2,25 +2,27 @@
   "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.26",
-  "build": 490926,
+  "version": "4.9.28",
+  "build": 490928,
   "minSdk": 26,
-  "date": "2026-12-31",
-  "notes": "v4.9.26：先把「数据别丢在软件里」做了一半。新版第一次进来会问一次要不要开本地备份，可以关掉不拦着用；点一下开启后，聊天记录、设置、角色与社区存档会写到手机内部存储的「DSH-Move 备份」文件夹，每次聊完几秒后自动跟着更新，只留最近 5 份，写盘先写临时文件、校验通过才改名。以后每次进软件后台自动对一次账，对得上就不打扰，对不上才问「重新备份」还是「找客服」。积分与流水不进备份，丢了仍按管理端最后记录核对补发。社区新增「我」标签：只看自己发的帖子，自己的帖子可修改、可删除，改完标「已编辑」，删掉的帖子有本地墓碑不会被云端旧消息复活。",
+  "date": "2027-01-01",
+  "notes": "v4.9.28：抽屉收干净，备份不再把人丢进系统设置。抽屉里「插件生态 / 资源与自定义 / 积分 / 账号与系统」四组收进一个「更多功能」大入口，跟「社区」「活动」同级，点开弹窗四组都在；积分的六个入口改成两列小方块，一屏看完。修掉了弹窗把顶部标题和底部「收起」按钮吞掉的老毛病，现在标题、内容滚动区和收起按钮都在。备份流程重做：点「开启备份」不再直接弹出系统文件夹选择器、也不再直接跳系统权限页，先把备份静默写进手机，再问要不要给「所有文件访问权限」换到卸载也还在的位置；权限给上了但该机型仍只能写软件目录时，会照实说明，不再显示「已换到手机存储」。语言只保留简体中文与 English，页面不再宣称支持八大语言。",
   "changelog": [
-    "本地备份：首次进入询问一次（可关闭），开启后自动备份到手机内部存储「DSH-Move 备份」，改完 6 秒内增量更新，保留最近 5 份",
-    "备份对账：每次进软件后台比对软件数据与备份，不一致时提供「重新备份」或「找客服」两条路",
-    "备份内容：聊天记录、设置、角色与社区存档；积分与积分流水不写入备份文件，防篡改",
-    "社区「我」标签：只列出本人帖子，右上角「…」可修改或删除，二次确认，删除后本地墓碑防复活"
+    "抽屉四组合并：插件生态、资源与自定义、积分、账号与系统收进「更多功能」，与社区、活动同级",
+    "更多功能弹窗重做：渐变图标标题+副标题，积分六项改两列小方块，底部固定「收起」",
+    "弹窗全局修复：传 child 的弹窗不再丢弃 title 与 actions，标题与按钮都在，内容可滚动",
+    "备份兜底重写：四级目录依次尝试（手机内部存储 / 自选文件夹 / 软件专用目录 / 私有目录），写盘成功才算开启",
+    "备份不再劝退：点开启后先落盘再询问权限，权限给了但仍在软件目录时如实告知，不谎报已迁移",
+    "语言诚实：只保留简体中文与 English 两项，移除「八大语言」相关宣传"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.28-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.28-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.28-arm64.apk"
   ],
-  "md5": "985a4b51d71e213567d5a87492ae7b93",
-  "sha256": "f78390c48c85f1ac1db2e7896f2ddd1a211b3e1bd9a6bed877a3cee6a8f21a30",
-  "size": 48167897,
+  "md5": "f89f433899b0d404325e165d00295488",
+  "sha256": "09e28abaad81b215995444229c3c011ca2109f8b6bbfab01584b93b754434397",
+  "size": 48178941,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
