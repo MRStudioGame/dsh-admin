@@ -2,28 +2,26 @@
   "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.29",
-  "build": 490929,
+  "version": "4.9.30",
+  "build": 490930,
   "minSdk": 26,
   "date": "2027-01-01",
-  "notes": "v4.9.29：专治「假备份」。备份有没有写成功改以盘上文件为准：写完立刻回查文件在不在、大小对不对，数不到就照实报「写完了但文件夹里找不到那份备份文件」，成功提示带真实大小与落点。进软件对账只比会话指纹（会话数、最后更新时间、消息条数），改主题、看公告、换设备号不再误判「对不上」，该刷新静默刷新。备份目录内写 .dshmove-state.json，设置丢失可按候选目录把备份认回来；换号清库不再清备份状态；退到后台立刻 flush；「换个文件夹」真正调用系统选择器；本机会话为空但备份有会话时只提醒一次，避免空数据覆盖备份。",
+  "notes": "v4.9.30：备份状态改为以盘为准。「上次备份 时间/大小/路径」不再读设置里的旧数字，一律按手机里最新那份备份文件算；修掉显示大小偏小的问题（以前记字符数，汉字算 1，文件按 UTF-8 落盘，页面永远比真文件小），现在直接记盘上字节数。继续保留 4.9.29 的三项：写完立即回查文件存在与大小、对账只比会话指纹、.dshmove-state.json 让设置丢失也能认回备份。",
   "changelog": [
-    "备份成功改为盘上复查：写入后 stat 文件并比对大小，失败如实报错",
-    "对账签名改会话指纹（id/updatedAt/消息条数），易变设置项不再触发「对不上」弹窗",
-    "新增 .dshmove-state.json 状态文件与候选目录 discover/adopt，设置丢失可认回备份",
-    "换号清库保留 backup.* 状态键，不再让备份文件变孤儿",
-    "退到后台立即 flush，避免防抖未落盘被系统杀掉",
-    "「换个文件夹」改为真弹系统文件夹选择器",
-    "本机聊天记录为空但备份有会话时只提醒一次，避免用空数据覆盖备份"
+    "备份页「上次备份」改为从盘上最新文件读取时间/大小/路径",
+    "写入大小改为盘上真实字节数，不再比真文件小一圈",
+    "（延续）写入后 stat 复查，失败如实报错",
+    "（延续）对账只比会话指纹，易变设置项不触发弹窗",
+    "（延续）.dshmove-state.json 与候选目录认领，换号清库保留备份状态"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.29-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.30-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.29-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.29-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.30-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.30-arm64.apk"
   ],
-  "md5": "973b1ab61e6dde62f1a0dc0414667364",
-  "sha256": "4cba86791213534ffd1cf6425ec2d630668a3628a48e3bef64b31be41953e286",
-  "size": 48184261,
+  "md5": "5199b475b2e3f7585298383ba75106e2",
+  "sha256": "3c69318f34feb20c82cf6039617040b34cba0d67ec70b400ec72f86ab2731c73",
+  "size": 48184973,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
