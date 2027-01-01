@@ -2,26 +2,26 @@
   "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.30",
-  "build": 490930,
+  "version": "4.9.33",
+  "build": 490933,
   "minSdk": 26,
   "date": "2027-01-01",
-  "notes": "v4.9.30：备份状态改为以盘为准。「上次备份 时间/大小/路径」不再读设置里的旧数字，一律按手机里最新那份备份文件算；修掉显示大小偏小的问题（以前记字符数，汉字算 1，文件按 UTF-8 落盘，页面永远比真文件小），现在直接记盘上字节数。继续保留 4.9.29 的三项：写完立即回查文件存在与大小、对账只比会话指纹、.dshmove-state.json 让设置丢失也能认回备份。",
+  "notes": "v4.9.33：修掉「备份总是失败」的真凶。以前写完拿字符串「字符数」跟盘上「字节数」比，中文一个字算 1、落盘 3 字节，所以只要备份里有中文（永远有）就必然判失败：文件写好了却弹「备份文件大小对不上」，状态也不更新，下次进来就像备份没了。现在两边都按 UTF-8 字节数比，真机实测点一下立刻提示「已备份 4.9 KB」。社区每次进软件后台自动刷一次；去掉必然超时的中转，首屏不再干等六秒。官网下载按钮改为点了立刻走浏览器原生下载。注册遇到同名提示改成「该用户名已被注册」。",
   "changelog": [
-    "备份页「上次备份」改为从盘上最新文件读取时间/大小/路径",
-    "写入大小改为盘上真实字节数，不再比真文件小一圈",
-    "（延续）写入后 stat 复查，失败如实报错",
-    "（延续）对账只比会话指纹，易变设置项不触发弹窗",
-    "（延续）.dshmove-state.json 与候选目录认领，换号清库保留备份状态"
+    "备份写入校验改为 UTF-8 字节数比较，不再把成功判成失败",
+    "备份成功后立刻同步盘上最新文件的时间/大小/路径",
+    "社区每次进软件在后台自动刷新一次",
+    "社区通道移除国内必然超时的中转，首屏更快",
+    "官网下载按钮点了立刻原生下载，不再拼内存 Blob"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.30-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.33-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.30-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.30-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.33-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.33-arm64.apk"
   ],
-  "md5": "5199b475b2e3f7585298383ba75106e2",
-  "sha256": "3c69318f34feb20c82cf6039617040b34cba0d67ec70b400ec72f86ab2731c73",
-  "size": 48184973,
+  "md5": "729af2e511f3010115d22ed83923cd53",
+  "sha256": "47c66b93750e64f3d7d72e4e9a47503f859e823dbe56f5f2bb575bc0f3e5b7b3",
+  "size": 48186217,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
