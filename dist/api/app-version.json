@@ -2,25 +2,28 @@
   "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.26",
-  "build": 490926,
+  "version": "4.9.29",
+  "build": 490929,
   "minSdk": 26,
-  "date": "2026-12-31",
-  "notes": "v4.9.26：先把「数据别丢在软件里」做了一半。新版第一次进来会问一次要不要开本地备份，可以关掉不拦着用；点一下开启后，聊天记录、设置、角色与社区存档会写到手机内部存储的「DSH-Move 备份」文件夹，每次聊完几秒后自动跟着更新，只留最近 5 份，写盘先写临时文件、校验通过才改名。以后每次进软件后台自动对一次账，对得上就不打扰，对不上才问「重新备份」还是「找客服」。积分与流水不进备份，丢了仍按管理端最后记录核对补发。社区新增「我」标签：只看自己发的帖子，自己的帖子可修改、可删除，改完标「已编辑」，删掉的帖子有本地墓碑不会被云端旧消息复活。",
+  "date": "2027-01-01",
+  "notes": "v4.9.29：专治「假备份」。备份有没有写成功改以盘上文件为准：写完立刻回查文件在不在、大小对不对，数不到就照实报「写完了但文件夹里找不到那份备份文件」，成功提示带真实大小与落点。进软件对账只比会话指纹（会话数、最后更新时间、消息条数），改主题、看公告、换设备号不再误判「对不上」，该刷新静默刷新。备份目录内写 .dshmove-state.json，设置丢失可按候选目录把备份认回来；换号清库不再清备份状态；退到后台立刻 flush；「换个文件夹」真正调用系统选择器；本机会话为空但备份有会话时只提醒一次，避免空数据覆盖备份。",
   "changelog": [
-    "本地备份：首次进入询问一次（可关闭），开启后自动备份到手机内部存储「DSH-Move 备份」，改完 6 秒内增量更新，保留最近 5 份",
-    "备份对账：每次进软件后台比对软件数据与备份，不一致时提供「重新备份」或「找客服」两条路",
-    "备份内容：聊天记录、设置、角色与社区存档；积分与积分流水不写入备份文件，防篡改",
-    "社区「我」标签：只列出本人帖子，右上角「…」可修改或删除，二次确认，删除后本地墓碑防复活"
+    "备份成功改为盘上复查：写入后 stat 文件并比对大小，失败如实报错",
+    "对账签名改会话指纹（id/updatedAt/消息条数），易变设置项不再触发「对不上」弹窗",
+    "新增 .dshmove-state.json 状态文件与候选目录 discover/adopt，设置丢失可认回备份",
+    "换号清库保留 backup.* 状态键，不再让备份文件变孤儿",
+    "退到后台立即 flush，避免防抖未落盘被系统杀掉",
+    "「换个文件夹」改为真弹系统文件夹选择器",
+    "本机聊天记录为空但备份有会话时只提醒一次，避免用空数据覆盖备份"
   ],
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.29-arm64.apk",
   "apkFallbackUrls": [
-    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
-    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk"
+    "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.29-arm64.apk",
+    "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.29-arm64.apk"
   ],
-  "md5": "985a4b51d71e213567d5a87492ae7b93",
-  "sha256": "f78390c48c85f1ac1db2e7896f2ddd1a211b3e1bd9a6bed877a3cee6a8f21a30",
-  "size": 48167897,
+  "md5": "973b1ab61e6dde62f1a0dc0414667364",
+  "sha256": "4cba86791213534ffd1cf6425ec2d630668a3628a48e3bef64b31be41953e286",
+  "size": 48184261,
   "supportEmail": "abcdefg1230852@qq.com",
   "force": false
 }
