@@ -98,6 +98,8 @@ let currentAdmin: AdminUser = admins[0]
 // ─────────── 业务数据：空库起步（机器人账号已全部清除）───────────
 let users: UserAccount[] = loadRows<UserAccount>('users').map((u) => ({ ...u, points: Number(u.points) || 0 }))
 let devices: DeviceBinding[] = loadRows<DeviceBinding>('devices')
+// 解绑只做「管理端本地隐藏」，落盘记住被隐藏的设备，免得刷新后又被真实数据拉回来显得像没生效
+let hiddenDevices: string[] = loadRows<string>('devicesHidden')
 let tasks: TaskLog[] = loadRows<TaskLog>('tasks')
 let audits: AuditLog[] = loadRows<AuditLog>('audits')
 let alerts: AlertItem[] = loadRows<AlertItem>('alerts')
@@ -243,6 +245,8 @@ function genDashboard(): DashboardData {
     return false
   }
   const visibleUsers = users.filter((u) => !isOldVersion((u as any).clientVersion || (u as any).version))
+  // v4.2.0：被口径过滤掉的旧版账号单独计数并显式展示，不再静默消失（云上有账号、页面显示 0 会被当成假的）
+  const hiddenLegacyUsers = users.length - visibleUsers.length
   const onlineNow = onlineFromCache().length
   const activeUsers = visibleUsers.filter((u) => u.status === 'active').length
   const taskTotal = tasks.length
@@ -251,7 +255,8 @@ function genDashboard(): DashboardData {
   const runningTasks = tasks.filter((t) => t.status === 'running').length
 
   const kpis: KpiCard[] = [
-    { key: 'totalUsers', label: '总注册账号数', value: visibleUsers.length, trend: 0, trendLabel: '当前', compareType: 'mom' },
+    { key: 'totalUsers', label: '总注册账号数（仅 v4.4.1 及以上）', value: visibleUsers.length, trend: 0, trendLabel: '当前', compareType: 'mom' },
+    { key: 'legacyUsers', label: '旧版账号（低于 v4.4.1，未计入上方统计）', value: hiddenLegacyUsers, unit: '个', trend: 0, trendLabel: '当前', compareType: 'mom' },
     { key: 'online', label: '真实在线用户（5分钟内上报）', value: onlineNow, unit: '人', trend: 0, trendLabel: '当前', compareType: 'mom' },
     { key: 'activeUsers', label: '正常状态账号', value: activeUsers, trend: 0, trendLabel: '当前', compareType: 'mom' },
     { key: 'taskTotal', label: '任务总执行量', value: taskTotal, trend: 0, trendLabel: '当前', compareType: 'mom' },
@@ -535,10 +540,23 @@ export const mockApi = {
     return true
   },
 
-  // 设备绑定
+  // 设备绑定：以 data/users 的真实设备信息（uid / 机型 / 客户端版本 / lastSeenAt）为准，
+  // 不再只读管理员浏览器缓存里的 devices，否则云端有设备、页面却显示 0 台。
   async devices(query: Record<string, unknown>): Promise<PageResult<DeviceBinding>> {
     await sleep(300)
-    let list = [...devices]
+    await refreshPresence()
+    const cutoff = Date.now() - ONLINE_WINDOW_MIN * 60 * 1000
+    const real: DeviceBinding[] = presence.map((p) => ({
+      deviceId: p.uid,
+      deviceShort: p.uid.slice(-8) || p.uid,
+      username: p.username,
+      boundAt: '',
+      lastActiveAt: p.seenMs ? tsText(p.seenMs) : '',
+      clientVersion: p.version,
+      online: p.seenMs > 0 && p.seenMs >= cutoff,
+    }))
+    // 云端读不到时回落到本机历史记录，避免把「网络失败」显示成「0 台设备」
+    let list = (real.length ? real : [...devices]).filter((d) => !hiddenDevices.includes(d.deviceId))
     if (query.username) list = list.filter((d) => d.username.includes(String(query.username)))
     if (query.online !== undefined && query.online !== '') list = list.filter((d) => d.online === (query.online === 'true'))
     const page = Number(query.page) || 1
@@ -550,9 +568,12 @@ export const mockApi = {
 
   async unbindDevice(deviceId: string) {
     await sleep(300)
+    if (!hiddenDevices.includes(deviceId)) hiddenDevices = [...hiddenDevices, deviceId]
+    saveRows('devicesHidden', hiddenDevices)
     devices = devices.filter((d) => d.deviceId !== deviceId)
     saveRows('devices', devices)
-    audit('解绑设备', deviceId)
+    // 静态站没有服务端会话，这里只能在本机隐藏，不能真解绑客户端，如实记录
+    audit('隐藏设备', deviceId, '仅在管理端隐藏该设备（无服务端会话，未下发客户端）')
     return true
   },
 

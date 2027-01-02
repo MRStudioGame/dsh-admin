@@ -129,8 +129,9 @@ onMounted(load)
       <div class="kpi"><span>已上架</span><b>{{ stats.published }}</b></div>
       <div class="kpi"><span>灰度中</span><b>{{ stats.gray }}</b></div>
       <div class="kpi"><span>待发布</span><b>{{ stats.draft }}</b></div>
-      <div class="kpi"><span>累计安装</span><b>{{ fmtNum(stats.installs) }}</b></div>
+      <div class="kpi"><span>累计安装（示例数据）</span><b>{{ fmtNum(stats.installs) }}</b></div>
     </div>
+    <div style="font-size:11.5px;color:#98a2b3;margin:0 0 10px 2px">插件目录与安装量、评分是管理端内置的示例数据，客户端还没有安装量上报通道，这些数字不能当成真实统计；接入上报后会换成真实值。</div>
 
     <el-card shadow="never" class="card">
       <div class="toolbar">

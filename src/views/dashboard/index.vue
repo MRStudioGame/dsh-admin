@@ -353,11 +353,12 @@ const usageByDay = computed(() => {
       <div style="font-size:11.5px;color:#98a2b3;margin-top:6px">数据来源：App 心跳写入 data 分支 data/users/*.json 的 lastSeenAt；每 90 秒重拉一次，超过 5 分钟无上报即退回离线。</div>
     </div>
     <div class="panel-card" style="margin-bottom:16px;cursor:pointer" @click="usageOpen=!usageOpen">
-      <div class="panel-title">免费模型 Token 消耗 · 点击查看每日明细</div>
+      <div class="panel-title">免费模型 Token 消耗 · 点击查看缓存内每日明细</div>
       <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:6px">
         <div><div style="font-size:12px;color:#98a2b3">当日消耗</div><div style="font-size:24px;font-weight:700;color:#ff69b4">{{ todayTokens.toLocaleString() }} token</div></div>
-        <div><div style="font-size:12px;color:#98a2b3">历史总消耗</div><div style="font-size:24px;font-weight:700;color:#4f8cff">{{ totalTokens.toLocaleString() }} token</div></div>
+        <div><div style="font-size:12px;color:#98a2b3">缓存内累计（不是全部历史）</div><div style="font-size:24px;font-weight:700;color:#4f8cff">{{ totalTokens.toLocaleString() }} token</div></div>
       </div>
+      <div style="font-size:11.5px;color:#98a2b3;margin-top:6px">数据来源：App 上报到 ntfy 主题 dshusage 的消耗记录。公共实例只保留约 12 小时、过期即清，所以这里统计的是「缓存窗口内的累计」，不是开服以来的总消耗。</div>
       <div v-if="usageOpen" style="margin-top:12px">
         <div v-for="(v,k) in usageByDay" :key="k" style="padding:4px 0;font-size:13px">{{ k }} 消耗 {{ Number(v).toLocaleString() }} token</div>
       </div>

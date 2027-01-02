@@ -72,7 +72,9 @@ onMounted(load)
       <el-table v-loading="loading" :data="list">
         <el-table-column prop="deviceShort" label="DeviceId" min-width="130" />
         <el-table-column prop="username" label="绑定账号" min-width="120" />
-        <el-table-column prop="boundAt" label="绑定时间" width="160" sortable />
+        <el-table-column prop="boundAt" label="绑定时间" width="160" sortable>
+          <template #default="{ row }">{{ row.boundAt || '未上报' }}</template>
+        </el-table-column>
         <el-table-column prop="lastActiveAt" label="最后活跃" width="160" />
         <el-table-column prop="clientVersion" label="客户端版本" width="110" />
         <el-table-column label="在线状态" width="100">
@@ -86,6 +88,8 @@ onMounted(load)
           </template>
         </el-table-column>
       </el-table>
+
+      <div style="font-size:11.5px;color:#98a2b3;margin-top:8px">数据来源：data 分支 data/users/*.json 的 deviceId / model / version / lastSeenAt（每 90 秒重拉一次）；没上报的字段显示「未上报」，不补造。这里的「解绑」只是管理端本地隐藏，静态站没有服务端会话，不会真的把客户端踢下线。</div>
 
       <div class="pager">
         <el-pagination
