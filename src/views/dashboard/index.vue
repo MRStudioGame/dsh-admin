@@ -243,7 +243,10 @@ onMounted(async () => {
       alerts.value = a as AlertItem[]
     }),
     subscribe('online', (o) => {
+      // v4.1.0：实时快照也要同步大数字，否则清单变了、人数不跟着变，看起来就是假的
       onlineUsers.value = o as OnlineUser[]
+      onlineCount.value = (o as OnlineUser[]).length
+      onlineUpdatedAt.value = new Date().toLocaleTimeString('zh-CN', { hour12: false })
     }),
   )
 })
@@ -274,7 +277,7 @@ async function markRead(a: AlertItem) {
 // ── 在线用户强制下线 ──
 async function kickUser(u: OnlineUser) {
   await api.forceLogout(u.sessionId)
-  ElMessage.success(`已强制下线 ${u.username}`)
+  ElMessage.success(`已在管理端隐藏 ${u.username} 的会话（未下发客户端）`)
   onlineUsers.value = await api.onlineUsers()
 }
 
@@ -330,10 +333,10 @@ const usageByDay = computed(() => {
 </div>
 <div style="font-size:12px;color:#98a2b3;margin-top:8px">以上功能在左侧「运营控制 · 客服/关服/封禁」页面</div>
 </div>
-    <!-- v4.7.5：当前在线人数（可刷新） -->
+    <!-- v4.1.0：当前在线人数（只按真实 lastSeenAt 算，不再读本地 devices.online） -->
     <div class="panel-card" style="margin-bottom:16px;border-color:#16a34a">
       <div class="panel-title" style="display:flex;align-items:center;gap:12px">
-        <span>当前在线人数</span>
+        <span>当前在线人数（最近 5 分钟有上报）</span>
         <el-button size="small" type="success" :loading="onlineRefreshing" @click="refreshOnlineCount">刷新</el-button>
       </div>
       <div style="display:flex;align-items:baseline;gap:14px;margin-top:6px;flex-wrap:wrap">
@@ -346,7 +349,8 @@ const usageByDay = computed(() => {
         <el-tag v-for="u in onlineUsers.slice(0,12)" :key="u.sessionId" size="small" type="success">{{ u.username || u.deviceShort }}</el-tag>
         <span v-if="onlineUsers.length>12" style="font-size:12px;color:#98a2b3">…等 {{ onlineUsers.length }} 人</span>
       </div>
-      <div v-else style="font-size:12px;color:#98a2b3;margin-top:8px">当前没有在线用户</div>
+      <div v-else style="font-size:12px;color:#98a2b3;margin-top:8px">最近 5 分钟没有任何客户端上报（静态站没有服务端会话，没上报就是 0，不做补数）</div>
+      <div style="font-size:11.5px;color:#98a2b3;margin-top:6px">数据来源：App 心跳写入 data 分支 data/users/*.json 的 lastSeenAt；每 90 秒重拉一次，超过 5 分钟无上报即退回离线。</div>
     </div>
     <div class="panel-card" style="margin-bottom:16px;cursor:pointer" @click="usageOpen=!usageOpen">
       <div class="panel-title">免费模型 Token 消耗 · 点击查看每日明细</div>

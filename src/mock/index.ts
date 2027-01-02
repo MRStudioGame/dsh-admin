@@ -9,7 +9,7 @@
 import { putStoreFile, putUserFile, hasGitHubToken } from './ghStore'
 import { sendCommand, pullBannedUsers } from './controlBus'
 import { fetchAccountEvents, mergeAccountEvents } from './accountSync'
-import { fetchAllAccountsFromGitHub, mergeAccounts } from './cloudAccounts'
+import { fetchAllAccountsFromGitHub, fetchPresence, mergeAccounts, type PresenceRow } from './cloudAccounts'
 
 import type {
   AdminUser,
@@ -31,6 +31,13 @@ const pad = (n: number) => `${n}`.padStart(2, '0')
 
 function nowText(): string {
   const d = new Date()
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+}
+
+/** 毫秒时间戳 → 'YYYY-MM-DD HH:mm:ss'（0 返回空串，不拿当前时间冒充） */
+function tsText(ms: number): string {
+  if (!ms) return ''
+  const d = new Date(ms)
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
 }
 
@@ -236,7 +243,7 @@ function genDashboard(): DashboardData {
     return false
   }
   const visibleUsers = users.filter((u) => !isOldVersion((u as any).clientVersion || (u as any).version))
-  const onlineNow = devices.filter((d) => d.online).length
+  const onlineNow = onlineFromCache().length
   const activeUsers = visibleUsers.filter((u) => u.status === 'active').length
   const taskTotal = tasks.length
   const taskSuccess = tasks.filter((t) => t.status === 'success').length
@@ -245,7 +252,7 @@ function genDashboard(): DashboardData {
 
   const kpis: KpiCard[] = [
     { key: 'totalUsers', label: '总注册账号数', value: visibleUsers.length, trend: 0, trendLabel: '当前', compareType: 'mom' },
-    { key: 'online', label: '实时在线设备', value: onlineNow, unit: '台', trend: 0, trendLabel: '当前', compareType: 'mom' },
+    { key: 'online', label: '真实在线用户（5分钟内上报）', value: onlineNow, unit: '人', trend: 0, trendLabel: '当前', compareType: 'mom' },
     { key: 'activeUsers', label: '正常状态账号', value: activeUsers, trend: 0, trendLabel: '当前', compareType: 'mom' },
     { key: 'taskTotal', label: '任务总执行量', value: taskTotal, trend: 0, trendLabel: '当前', compareType: 'mom' },
     { key: 'taskSuccess', label: '任务成功量', value: taskSuccess, trend: 0, trendLabel: '当前', compareType: 'mom' },
@@ -256,7 +263,7 @@ function genDashboard(): DashboardData {
   return {
     kpis,
     onlineTrend: realSeries(
-      onlineUsers.map((u) => ({ time: isoMs((u as any).lastHeartbeat || (u as any).lastSeenAt) })),
+      onlineFromCache().map((u) => ({ time: isoMs(u.lastHeartbeat) })),
       24,
       (d) => `${pad(d.getHours())}:00`,
     ),
@@ -313,8 +320,11 @@ export function startRealtime() {
   if (wsStarted) return
   wsStarted = true
   wsTimer = setInterval(() => {
-    emit('kpi', genDashboard())
-    emit('online', genOnlineUsers())
+    // v4.1.0：每轮先拉真实 lastSeenAt，再推快照；不再推送本地 devices 里的假在线
+    void refreshPresence().then(() => {
+      emit('kpi', genDashboard())
+      emit('online', onlineFromCache())
+    })
   }, 3000)
 }
 
@@ -329,19 +339,56 @@ export function stopRealtime() {
   wsStarted = false
 }
 
-/** 在线会话：仅来自真实设备绑定，无绑定即为空 */
-function genOnlineUsers(): OnlineUser[] {
-  return devices.filter((d) => d.online).map((d) => ({
-    sessionId: `s_${d.deviceId.slice(-8)}`,
-    username: d.username,
-    deviceId: d.deviceId,
-    deviceShort: d.deviceShort,
-    loginAt: d.lastActiveAt,
-    clientVersion: d.clientVersion,
-    ipRegion: '—',
-    lastHeartbeat: nowText(),
-  }))
+// ─────────── 真实在线口径（v4.1.0）───────────
+// 依据：App 心跳写入 data/users/<uid>.json 的 lastSeenAt（lib/core/cloud.dart heartbeat）。
+// 判定：lastSeenAt 落在最近 ONLINE_WINDOW_MIN 分钟内即视为在线；没有上报就是 0，不编造。
+export const ONLINE_WINDOW_MIN = 5
+
+let presence: PresenceRow[] = []
+let presenceFetchedAt = 0
+let presenceLoading: Promise<void> | null = null
+/** GitHub 匿名接口限流 60 次/小时，所以最快 90 秒拉一次；期间靠已存时间戳自然判离线 */
+const PRESENCE_MIN_REFRESH_MS = 90 * 1000
+
+function onlineFromCache(): OnlineUser[] {
+  const cutoff = Date.now() - ONLINE_WINDOW_MIN * 60 * 1000
+  return presence
+    .filter((p) => p.seenMs > 0 && p.seenMs >= cutoff)
+    .sort((a, b) => b.seenMs - a.seenMs)
+    .map((p) => ({
+      sessionId: `s_${p.uid.slice(-8)}`,
+      username: p.username,
+      deviceId: p.uid,
+      deviceShort: p.model,
+      loginAt: tsText(p.seenMs),
+      clientVersion: p.version,
+      ipRegion: '—',
+      lastHeartbeat: tsText(p.seenMs),
+    }))
 }
+
+/** 拉一次真实在线数据（data/users 的 lastSeenAt）。并发去重、限频，失败保留旧快照。 */
+export async function refreshPresence(force = false): Promise<void> {
+  if (presenceLoading) return presenceLoading
+  if (!force && presenceFetchedAt && Date.now() - presenceFetchedAt < PRESENCE_MIN_REFRESH_MS) return
+  presenceLoading = (async () => {
+    try {
+      const rows = await fetchPresence()
+      presence = rows
+      presenceFetchedAt = Date.now()
+    } catch {
+      /* 网络失败：保留上一次真实快照 */
+    } finally {
+      presenceLoading = null
+    }
+  })()
+  return presenceLoading
+}
+
+export function presenceSnapshot(): { rows: OnlineUser[]; fetchedAt: number; windowMin: number } {
+  return { rows: onlineFromCache(), fetchedAt: presenceFetchedAt, windowMin: ONLINE_WINDOW_MIN }
+}
+
 
 // ─────────── 数据引擎 API（与真实后端同签名）───────────
 export const mockApi = {
@@ -381,20 +428,17 @@ export const mockApi = {
   },
 
   async onlineUsers(): Promise<OnlineUser[]> {
-    await sleep(100)
-    return genOnlineUsers()
+    await refreshPresence(true)
+    return onlineFromCache()
   },
 
   async forceLogout(sessionId: string) {
-    await sleep(300)
-    const target = genOnlineUsers().find((u) => u.sessionId === sessionId)
-    if (target) {
-      devices = devices.map((d) =>
-        d.deviceId === target.deviceId ? { ...d, online: false } : d,
-      )
-      saveRows('devices', devices)
-    }
-    audit('强制下线', sessionId, '远程强制下线会话')
+    await sleep(200)
+    // v4.1.0：静态站没有服务端会话可踢。这里只把该会话从管理端在线列表里摘掉，
+    // 并在审计里写明「仅管理端隐藏，未下发到客户端」，不再假装踢下线成功。
+    const before = presence.length
+    presence = presence.filter((p) => `s_${p.uid.slice(-8)}` !== sessionId)
+    audit('强制下线', sessionId, `管理端本地隐藏该会话（未下发客户端，${before - presence.length} 条）`)
     return true
   },
 
