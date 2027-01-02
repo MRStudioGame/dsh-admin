@@ -45,8 +45,8 @@ async function unbind(row: DeviceBinding) {
 
 function exportFile() {
   exportCsv(
-    ['DeviceId', '账号', '绑定时间', '最后活跃', '版本', '在线状态'],
-    list.value.map((d) => [d.deviceId, d.username, d.boundAt, d.lastActiveAt, d.clientVersion, d.online ? '在线' : '离线']),
+    ['设备ID', '机型', '账号', '绑定时间', '最后活跃', '版本', '在线状态'],
+    list.value.map((d) => [d.deviceId || '未上报', d.deviceShort, d.username, d.boundAt, d.lastActiveAt, d.clientVersion, d.online ? '在线' : '离线']),
     'devices',
   )
 }
@@ -70,7 +70,10 @@ onMounted(load)
       </div>
 
       <el-table v-loading="loading" :data="list">
-        <el-table-column prop="deviceShort" label="DeviceId" min-width="130" />
+        <el-table-column label="设备ID" min-width="130">
+          <template #default="{ row }">{{ row.deviceId || '未上报' }}</template>
+        </el-table-column>
+        <el-table-column prop="deviceShort" label="机型" min-width="110" />
         <el-table-column prop="username" label="绑定账号" min-width="120" />
         <el-table-column prop="boundAt" label="绑定时间" width="160" sortable>
           <template #default="{ row }">{{ row.boundAt || '未上报' }}</template>

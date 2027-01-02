@@ -86,15 +86,18 @@ export async function fetchAllAccountsFromGitHub(): Promise<UserAccount[]> {
   return rows.map((r) => ({
     id: r.uid,
     username: r.username,
-    deviceId: r.model,
-    deviceShort: r.model,
+    // 真实设备号取 data/users/*.json 的 deviceId；旧代码把 model（机型）填进 DeviceId 列，属错位
+    deviceId: String(r.json.deviceId || ''),
+    deviceShort: r.model || '未上报机型',
     status: r.json.frozen === true ? 'frozen' : 'active',
     createdAt: ts(r.createdMs),
     lastLoginAt: ts(r.seenMs),
-    taskCount: Number(r.json.taskCount) || 0,
+    // 客户端一直没上报任务数：显示「未上报」，不再用 0 冒充
+    taskCount: r.json.taskCount === undefined || r.json.taskCount === null ? '未上报' : Number(r.json.taskCount),
     points: Number(r.json.points) || 0,
     clientVersion: r.version,
-    ipRegion: '—',
+    // 客户端不上报 IP 属地，如实标「未上报」（此前写死「—」）
+    ipRegion: '未上报',
   }) as UserAccount)
 }
 

@@ -18,7 +18,8 @@ const query = reactive({
   ipRegion: '',
 })
 
-const regions = ['广东·深圳', '北京', '上海', '浙江·杭州', '四川·成都', '湖北·武汉', '江苏·南京', '海外']
+// 客户端不上报 IP 属地，data/users 里没有这个字段，筛选项只保留真实的「未上报」一档
+const regions = ['未上报']
 
 const syncing = ref(false)
 async function syncAccounts() {
@@ -137,15 +138,15 @@ async function batchFreeze() {
 
 function exportCsvFile() {
   exportCsv(
-    ['账号', 'DeviceId', '状态', '积分', '注册时间', '最后登录', '任务数', '版本', 'IP 属地'],
-    list.value.map((u) => [u.username, u.deviceId, u.status === 'active' ? '正常' : '冻结', u.points ?? 0, u.createdAt, u.lastLoginAt, u.taskCount, u.clientVersion, u.ipRegion]),
+    ['账号', '设备ID', '机型', '状态', '积分', '注册时间', '最后登录', '任务数', '版本', 'IP 属地'],
+    list.value.map((u) => [u.username, u.deviceId || '未上报', u.deviceShort, u.status === 'active' ? '正常' : '冻结', u.points ?? 0, u.createdAt, u.lastLoginAt, u.taskCount, u.clientVersion, u.ipRegion]),
     'users',
   )
 }
 
 function detail(row: UserAccount) {
   ElMessageBox.alert(
-    `账号：${row.username}\n设备：${row.deviceShort}\n状态：${row.status === 'active' ? '正常' : '冻结'}\n积分：${row.points ?? 0}\n注册：${row.createdAt}\n最后登录：${row.lastLoginAt}\n任务数：${row.taskCount}\n版本：${row.clientVersion}\nIP 属地：${row.ipRegion}`,
+    `账号：${row.username}\n设备ID：${row.deviceId || '未上报'}\n机型：${row.deviceShort}\n状态：${row.status === 'active' ? '正常' : '冻结'}\n积分：${row.points ?? 0}\n注册：${row.createdAt}\n最后登录：${row.lastLoginAt}\n任务数：${row.taskCount}\n版本：${row.clientVersion}\nIP 属地：${row.ipRegion}`,
     '账号详情',
     { confirmButtonText: '关闭' },
   )
@@ -178,7 +179,10 @@ onMounted(load)
       <el-table v-loading="loading" :data="list" @selection-change="selection = $event">
         <el-table-column type="selection" width="46" />
         <el-table-column prop="username" label="账号" min-width="120" />
-        <el-table-column prop="deviceShort" label="DeviceId" min-width="110" />
+        <el-table-column label="设备ID" min-width="130">
+          <template #default="{ row }">{{ row.deviceId || '未上报' }}</template>
+        </el-table-column>
+        <el-table-column prop="deviceShort" label="机型" min-width="110" />
         <el-table-column label="状态" width="90">
           <template #default="{ row }">
             <el-tag :type="row.status === 'active' ? 'success' : 'danger'" size="small">
@@ -207,6 +211,8 @@ onMounted(load)
           </template>
         </el-table-column>
       </el-table>
+
+      <div style="font-size:11.5px;color:#98a2b3;margin-top:8px">数据来源：data 分支 data/users/*.json 的 username / deviceId / model / version / points / createdAt / lastSeenAt。「设备ID」取真实 deviceId，机型单列显示；客户端从未上报任务数与 IP 属地，这两列显示「未上报」而不是 0 或城市名。按 v4.5.7 口径，低于 v4.4.1 的账号不在此表，数量见看板「旧版账号」卡片。</div>
 
       <div class="pager">
         <el-pagination

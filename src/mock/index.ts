@@ -87,10 +87,11 @@ function saveObject<T>(key: string, value: T): void {
 // ─────────── 管理员登录凭证（非机器人账号，保留）───────────
 const ADMIN_PASSWORD = '201301' // 静态站点演示口令；接入真实后端后走哈希 + Secrets
 
+// 初始「最后登录」留空：只有真的调用过 login() 才写入时间，不在加载时拿当前时间冒充
 const admins: AdminUser[] = [
-  { id: 'a1', username: 'admin', nickname: '超级管理员', role: 'super', roleName: '超级管理员', lastLoginAt: nowText(), status: 'active' },
-  { id: 'a2', username: 'operator', nickname: '运营管理员', role: 'operator', roleName: '运营管理员', lastLoginAt: nowText(), status: 'active' },
-  { id: 'a3', username: 'viewer', nickname: '只读观察员', role: 'viewer', roleName: '只读观察员', lastLoginAt: nowText(), status: 'active' },
+  { id: 'a1', username: 'admin', nickname: '超级管理员', role: 'super', roleName: '超级管理员', lastLoginAt: '', status: 'active' },
+  { id: 'a2', username: 'operator', nickname: '运营管理员', role: 'operator', roleName: '运营管理员', lastLoginAt: '', status: 'active' },
+  { id: 'a3', username: 'viewer', nickname: '只读观察员', role: 'viewer', roleName: '只读观察员', lastLoginAt: '', status: 'active' },
 ]
 
 let currentAdmin: AdminUser = admins[0]

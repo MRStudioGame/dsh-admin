@@ -28,7 +28,8 @@ export interface UserAccount {
   status: 'active' | 'frozen'
   createdAt: string
   lastLoginAt: string
-  taskCount: number
+  /** 客户端没上报过任务数时是字符串「未上报」，不再拿 0 冒充「0 个任务」 */
+  taskCount: number | string
   points: number
   clientVersion: string
   ipRegion: string

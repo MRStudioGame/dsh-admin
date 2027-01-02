@@ -102,11 +102,12 @@ export function mergeAccountEvents(
         points: e.points,
         clientVersion: e.version || existing.clientVersion,
         deviceShort: e.model || existing.deviceShort,
-        deviceId: e.model || existing.deviceId,
+        // ntfy 账号事件只带 model（机型），不带设备号；不能拿机型冒充 deviceId
+        deviceId: existing.deviceId || '',
         lastLoginAt: newer ? last : existing.lastLoginAt,
-        taskCount: existing.taskCount || 0,
+        taskCount: existing.taskCount ?? '未上报',
         status: existing.status || 'active',
-        ipRegion: existing.ipRegion || '—',
+        ipRegion: existing.ipRegion || '未上报',
         createdAt: existing.createdAt || last,
       })
       updated++
@@ -114,15 +115,15 @@ export function mergeAccountEvents(
       byId.set(e.uid, {
         id: e.uid,
         username: e.username,
-        deviceId: e.model || '—',
-        deviceShort: e.model || '—',
+        deviceId: '',
+        deviceShort: e.model || '未上报机型',
         status: 'active',
         createdAt: last,
         lastLoginAt: last,
-        taskCount: 0,
+        taskCount: '未上报',
         points: e.points,
         clientVersion: e.version,
-        ipRegion: '—',
+        ipRegion: '未上报',
       })
       added++
     }
