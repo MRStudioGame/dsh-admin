@@ -24,35 +24,75 @@ let plugins: PluginItem[] = [
   { id: 'agi_trace', name: '全链路追踪', category: 'AGI 架构探索', author: 'MR Studio', version: '0.7.1', status: 'draft', statusName: '待发布', installs: 0, rating: 0, grayPercent: 0, updatedAt: '2026-11-15', desc: '结构化调试日志矩阵与终态核对表。' },
 ]
 
-let releases: ReleaseRecord[] = [
-  {
-    version: '2.4.0', build: 2400, date: '2026-11-15', channel: 'stable', status: 'released', statusName: '已发布',
-    apkUrl: 'https://ghfast.top/https://github.com/MRStudioGame/dsh-move/releases/download/v2.4.0/DeepSeek-Harness-Move-2.4.0-arm64.apk',
-    md5: '1b62ca8c9b992dc79bc44df6d4fe8ab7',
-    sha256: 'b9755abee893fa5870717e2a98833537b9057550fe510ad01fba14af70f8739b',
-    size: 39460843, force: false,
-    notes: '全局登录状态分流与自研用户信息面板；全应用统一自研弹窗容器；App 内更新。',
-    changelog: ['账号入口分流', '统一自研弹窗容器', 'App 内更新链路'],
-  },
-  {
-    version: '2.3.0', build: 2300, date: '2026-11-15', channel: 'stable', status: 'archived', statusName: '已归档',
-    apkUrl: 'https://ghfast.top/https://github.com/MRStudioGame/dsh-move/releases/download/v2.3.0/DeepSeek-Harness-Move-2.3.0-arm64.apk',
-    md5: 'a1c4e7f90b2d58361a1c4e7f90b2d5836',
-    sha256: '369f099dc0bf967392141110d8f8753fc86005148e319f820962ef1dffac1eec',
-    size: 39420318, force: false,
-    notes: '固化 Agent 常驻能力规约。',
-    changelog: ['能力状态持久化', '前置三权限探针', '控件失败重试与上报'],
-  },
-  {
-    version: '2.2.2', build: 2202, date: '2026-11-14', channel: 'stable', status: 'archived', statusName: '已归档',
-    apkUrl: 'https://ghfast.top/https://github.com/MRStudioGame/dsh-move/releases/download/v2.2.2/DeepSeek-Harness-Move-2.2.2-arm64.apk',
-    md5: '2f020725d4e8b391f6a0c5d7e14b3f8a92',
-    sha256: '2f020725d4e8b391f6a0c5d7e14b3f8a92f31c6b0d9e4a7f18c2d5b6e9301aa4c7',
-    size: 39380112, force: false,
-    notes: '注册密码规则调整为 4 位以上字母或数字。',
-    changelog: ['密码规则调整'],
-  },
-]
+// ── 版本发布记录：不再内置任何示例发布单 ────────────────
+// 真实数据源 = 线上 api/app-version.json（客户端真正读取的那份清单）。
+// 管理员在本页点「发布」生成的记录只落在本机 localStorage（静态站没有服务端），
+// 刷新不会丢，但换台电脑看不到；真正上线仍靠替换 public/api/app-version.json 后部署。
+const RELEASE_LS_KEY = 'dsh_admin_real_v2_releases'
+
+function loadLocalReleases(): ReleaseRecord[] {
+  try {
+    const raw = localStorage.getItem(RELEASE_LS_KEY)
+    if (!raw) return []
+    const parsed: unknown = JSON.parse(raw)
+    return Array.isArray(parsed) ? (parsed as ReleaseRecord[]) : []
+  } catch {
+    return []
+  }
+}
+
+function saveLocalReleases(rows: ReleaseRecord[]): void {
+  try {
+    localStorage.setItem(RELEASE_LS_KEY, JSON.stringify(rows))
+  } catch {
+    // 隐私模式 / 配额不足：内存态仍可用
+  }
+}
+
+interface RawManifest {
+  version?: string
+  build?: number
+  channel?: string
+  date?: string
+  apkUrl?: string
+  md5?: string
+  sha256?: string
+  size?: number
+  force?: boolean
+  notes?: string
+  changelog?: string[]
+}
+
+/** 读线上真实版本清单；读不到返回 null（页面会如实显示「清单不可用」） */
+async function fetchLiveManifest(): Promise<RawManifest | null> {
+  try {
+    const base = new URL(import.meta.env.BASE_URL || '/', window.location.href)
+    const url = new URL('api/app-version.json', base).toString()
+    const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
+    if (!res.ok) return null
+    return (await res.json()) as RawManifest
+  } catch {
+    return null
+  }
+}
+
+function manifestToRecord(m: RawManifest): ReleaseRecord {
+  return {
+    version: String(m.version || ''),
+    build: Number(m.build) || 0,
+    date: String(m.date || ''),
+    channel: String(m.channel || ''),
+    status: 'released',
+    statusName: '当前线上',
+    apkUrl: String(m.apkUrl || ''),
+    md5: String(m.md5 || ''),
+    sha256: String(m.sha256 || ''),
+    size: Number(m.size) || 0,
+    force: m.force === true,
+    notes: String(m.notes || ''),
+    changelog: Array.isArray(m.changelog) ? m.changelog.map(String) : [],
+  }
+}
 
 function sleep(ms = 200) {
   return new Promise<void>((resolve) => setTimeout(resolve, ms))
@@ -76,18 +116,32 @@ export const catalogApi = {
 
   async releases(): Promise<ReleaseRecord[]> {
     await sleep()
-    return releases.map((r) => ({ ...r }))
+    // 第一条永远是线上真实清单，后面是本机点「发布」留下的记录
+    const list = loadLocalReleases()
+    const live = await fetchLiveManifest()
+    if (live && live.version) {
+      const rec = manifestToRecord(live)
+      const idx = list.findIndex((r) => r.version === rec.version && r.build === rec.build)
+      if (idx >= 0) list.splice(idx, 1)
+      list.unshift(rec)
+    }
+    return list.map((r) => ({ ...r }))
   },
 
   async publishRelease(payload: ReleasePayload): Promise<boolean> {
     await sleep(300)
-    releases = releases.map((r) => ({ ...r, status: 'archived' as ReleaseStatus, statusName: '已归档' }))
-    releases.unshift({
+    const list = loadLocalReleases().map((r) => ({
+      ...r,
+      status: 'archived' as ReleaseStatus,
+      statusName: '已归档',
+    }))
+    list.unshift({
       ...payload,
       date: new Date().toISOString().slice(0, 10),
       status: 'released',
-      statusName: '已发布',
+      statusName: '已发布（本机记录）',
     })
+    saveLocalReleases(list)
     return true
   },
 }

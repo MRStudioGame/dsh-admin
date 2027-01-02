@@ -179,8 +179,11 @@ onMounted(() => {
         <el-form-item label="会话超时（分钟）">
           <el-input-number v-model="form.sessionTimeoutMin" :min="5" :max="1440" />
         </el-form-item>
-        <el-form-item label="允许远程强制下线">
+        <el-form-item label="允许在管理端隐藏会话">
           <el-switch v-model="form.allowRemoteLogout" />
+          <span style="margin-left: 10px; font-size: 12px; color: #98a2b3">
+            仅记录配置偏好。这个静态站没有服务端会话，「隐藏会话 / 解绑设备」只在管理端本地生效，没有下发客户端的通道，所以这里不是真正的远程强制下线。
+          </span>
         </el-form-item>
         <el-form-item>
           <el-button v-perm="'config:edit'" type="primary" :loading="saving" @click="save">保存配置</el-button>

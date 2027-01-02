@@ -186,6 +186,9 @@ onMounted(load)
     <!-- 发布记录 -->
     <el-card shadow="never" class="card">
       <template #header><span>版本发布记录</span></template>
+      <div style="font-size: 11.5px; color: #98a2b3; margin-bottom: 8px">
+        第一条是线上 api/app-version.json 的真实清单（标「当前线上」，只读）；后面是本机在这个页面点「发布」留下的记录（只存本机 localStorage，换设备看不到，也不代表已上线）。此前内置的 2.4.0 / 2.3.0 / 2.2.2 三条示例记录已删除，它们不是真实版本。
+      </div>
       <el-table :data="history" size="small" stripe>
         <el-table-column prop="version" label="版本" width="100" />
         <el-table-column prop="build" label="构建号" width="90" />
