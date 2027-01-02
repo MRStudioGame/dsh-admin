@@ -395,12 +395,17 @@ const usageByDay = computed(() => {
         <div class="kpi-label">{{ k.label }}</div>
         <div class="kpi-value">{{ k.value.toLocaleString() }}<span v-if="k.unit" class="kpi-unit">{{ k.unit }}</span></div>
         <div class="kpi-trend">
-          <span :class="['trend-tag', trendClass(k.trend)]">
-            {{ k.trend >= 0 ? '↑' : '↓' }} {{ Math.abs(k.trend) }}%
+          <!-- trend=0 时不能画成向上的箭头，那等于宣称「在涨」；直接显示「持平」 -->
+          <span v-if="k.trend === 0" class="trend-tag flat">— 持平</span>
+          <span v-else :class="['trend-tag', trendClass(k.trend)]">
+            {{ k.trend > 0 ? '↑' : '↓' }} {{ Math.abs(k.trend) }}%
           </span>
           <span class="trend-label">{{ k.trendLabel }}</span>
         </div>
       </div>
+    </div>
+    <div v-if="data" style="font-size:11.5px;color:#98a2b3;margin:-6px 0 16px">
+      口径：账号/在线 4 张卡来自 data 分支 data/users/*.json（在线=lastSeenAt 落在最近 5 分钟内，0 就是 0）；任务 4 张卡只统计管理端本地任务表，客户端还没有任务上报通道，本地没有记录时就是 0，不代表没人跑过任务。所有卡的环比暂时不可算（没有历史快照），所以统一显示「持平 / 当前」而不是编一个百分比。
     </div>
 
     <!-- 图表组件集 -->
@@ -558,6 +563,11 @@ const usageByDay = computed(() => {
 .trend-tag.down {
   color: #389e0d;
   background: #f6ffed;
+}
+
+.trend-tag.flat {
+  color: #6b7280;
+  background: #f3f4f6;
 }
 
 .trend-label {

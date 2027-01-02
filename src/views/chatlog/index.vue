@@ -62,7 +62,7 @@ onMounted(load)
   <div class="page">
     <div class="panel-card">
       <div class="panel-title">聊天记录审计（用户 → 会话 → 消息）</div>
-      <div class="hint">云端真实数据：每条消息显示发送时间、消耗 token 与积分。点用户看会话，点会话看逐条消息。</div>
+      <div class="hint">云端真实数据：点用户看会话，点会话看逐条消息。消息自带发送时间 / token / 积分的才显示，缺的留空不补造。口径：App 低于 v4.4.1 的账号不上报聊天正文，这里不列出（它们计入看板「旧版账号」卡片），所以「用户」数量可能少于账号总数。</div>
       <div class="row"><el-button @click="load" :loading="loading">刷新聊天记录</el-button></div>
 
       <div class="three-col">
@@ -73,7 +73,7 @@ onMounted(load)
             <b>{{ u.name }}</b>
             <span class="sub">{{ u.sessions.length }} 个会话 · {{ u.lastAt ? time(u.lastAt) : '' }}</span>
           </div>
-          <div v-if="!users.length" class="empty">暂无用户数据</div>
+          <div v-if="!users.length" class="empty">暂无用户数据（云端没有任何 v4.4.1 及以上账号上报过会话；更旧的版本不上报正文，计数见看板「旧版账号」）</div>
         </div>
 
         <!-- 第二级：会话列表 -->
