@@ -368,7 +368,8 @@ function onlineFromCache(): OnlineUser[] {
       deviceShort: p.model,
       loginAt: tsText(p.seenMs),
       clientVersion: p.version,
-      ipRegion: '—',
+      // 客户端不上报 IP 属地（data/users 里没有该字段），如实标「未上报」，不写破折号混过去
+      ipRegion: '未上报',
       lastHeartbeat: tsText(p.seenMs),
     }))
 }
