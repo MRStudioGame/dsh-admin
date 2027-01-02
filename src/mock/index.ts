@@ -550,7 +550,8 @@ export const mockApi = {
     const cutoff = Date.now() - ONLINE_WINDOW_MIN * 60 * 1000
     const real: DeviceBinding[] = presence.map((p) => ({
       deviceId: p.uid,
-      deviceShort: p.uid.slice(-8) || p.uid,
+      // 机型列必须显示真实 model（data/users 的 model 字段），不能拿 deviceId 末 8 位冒充机型
+      deviceShort: p.model || '未上报机型',
       username: p.username,
       boundAt: '',
       lastActiveAt: p.seenMs ? tsText(p.seenMs) : '',

@@ -346,7 +346,7 @@ const usageByDay = computed(() => {
         <div style="font-size:12px;color:#6b7280">{{ onlineUpdatedAt ? '更新于 '+onlineUpdatedAt : '' }}</div>
       </div>
       <div v-if="onlineUsers.length" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-        <el-tag v-for="u in onlineUsers.slice(0,12)" :key="u.sessionId" size="small" type="success">{{ u.username || u.deviceShort }}</el-tag>
+        <el-tag v-for="u in onlineUsers.slice(0,12)" :key="u.sessionId" size="small" type="success">{{ u.username || u.deviceId || '未知账号' }}</el-tag>
         <span v-if="onlineUsers.length>12" style="font-size:12px;color:#98a2b3">…等 {{ onlineUsers.length }} 人</span>
       </div>
       <div v-else style="font-size:12px;color:#98a2b3;margin-top:8px">最近 5 分钟没有任何客户端上报（静态站没有服务端会话，没上报就是 0，不做补数）</div>
@@ -479,8 +479,11 @@ const usageByDay = computed(() => {
         <div class="panel-title">在线用户实时清单</div>
         <el-table :data="onlineUsers" size="small" height="320">
           <el-table-column prop="username" label="账号" width="110" />
-          <el-table-column prop="deviceShort" label="DeviceId" width="100" />
-          <el-table-column prop="loginAt" label="登录时间" width="150" />
+          <el-table-column label="设备ID" width="140">
+            <template #default="{ row }">{{ row.deviceId || '未上报' }}</template>
+          </el-table-column>
+          <el-table-column prop="deviceShort" label="机型" width="110" />
+          <el-table-column prop="loginAt" label="最近心跳" width="150" />
           <el-table-column prop="clientVersion" label="版本" width="80" />
           <el-table-column prop="ipRegion" label="IP 属地" width="110" />
           <el-table-column label="操作" width="90">
