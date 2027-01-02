@@ -69,7 +69,8 @@ async function applyPause() {
     title: pauseTitle.value,
     body: pauseBody.value,
   })
-  report(ok, pauseOn.value ? '暂停服务已开启' : '暂停服务已关闭')
+  // 静态站没有服务端会话：成功只代表命令已写进 data/commands.json 队列，是否生效取决于客户端拉取
+  report(ok, pauseOn.value ? '暂停命令已写入 data 分支命令队列（客户端拉取后生效）' : '解除暂停命令已写入队列（客户端拉取后生效）')
 }
 
 async function doBan() {
@@ -80,13 +81,13 @@ async function doBan() {
     op: 'ban', target: banUser.value, reason: banReason.value.trim(),
     until: banPermanent.value ? '永久封禁' : banUntil.value,
   })
-  report(ok, '封禁已生效')
+  report(ok, '封禁命令已写入 data 分支命令队列（客户端拉取后生效，管理端无法确认已拉取）')
 }
 
 async function doUnban() {
   if (!banUser.value) { ElMessage.warning('请填写用户名'); return }
   const ok = await sendCommand({ op: 'unban', target: banUser.value })
-  report(ok, '已解封')
+  report(ok, '解封命令已写入命令队列（客户端拉取后生效）')
 }
 
 async function refreshMessages() {
@@ -112,7 +113,7 @@ async function doTakedown(r: Record<string, unknown>) {
     await ElMessageBox.confirm(`下架 @${r.username || '用户'} 的这条评价？下架后官网将不再显示。`, '确认', { type: 'warning' })
   } catch { return }
   const ok = await takedownReview(id)
-  report(ok, '已下架')
+  report(ok, '下架命令已写入命令队列（官网/客户端拉取后不再显示）')
 }
 
 async function sendReply(toUser: string, text: string,主动 = false) {
@@ -136,7 +137,7 @@ async function quickReply() {
 
 async function doGrantAll() {
   const ok = await grantAll(50000, '补贴', 'subsidy-' + Date.now())
-  report(ok, '已下发全员补贴 5 万积分（备注：补贴）')
+  report(ok, '补贴命令已写入命令队列（5 万积分 · 备注「补贴」，待客户端按 grantId 去重领取）')
 }
 
 // v4.6.9：均衡模型限时免费（未开破甲使用均衡免费）
@@ -147,14 +148,14 @@ async function startFree() {
   if (!h || h <= 0 || h > 168) { ElMessage.warning('请输入 1~168 小时'); return }
   try {
     const ok = await sendCommand({ op: 'free_activity', hours: h, action: 'start' })
-    if (ok) { freeActive.value = true; ElMessage.success(`已开启均衡免费 ${h} 小时（云端计时，防调时区）`) }
+    if (ok) { freeActive.value = true; ElMessage.success(`免费活动命令已写入队列（${h} 小时，客户端拉取后生效）`) }
     else report(false, '')
   } catch { report(false, '') }
 }
 async function stopFree() {
   try {
     const ok = await sendCommand({ op: 'free_activity', hours: 0, action: 'stop' })
-    if (ok) { freeActive.value = false; ElMessage.success('已关闭均衡免费，恢复按积分计费') }
+    if (ok) { freeActive.value = false; ElMessage.success('关闭免费活动的命令已写入队列（客户端拉取后恢复按积分计费）') }
     else report(false, '')
   } catch { report(false, '') }
 }
@@ -195,7 +196,7 @@ onMounted(refreshMessages)
     </div>
 
     <div class="panel-card">
-      <div class="panel-title">全员补贴（真实发放）</div>
+      <div class="panel-title">全员补贴（写入命令队列，App 拉取后发放）</div>
       <div class="hint">给所有已注册用户增量发放 5 万积分，备注「补贴」；App 端按补贴ID去重，每人只领一次。</div>
       <div class="row"><el-button type="success" @click="doGrantAll">发放全员补贴 50,000</el-button></div>
     </div>
