@@ -33,13 +33,15 @@ function search() {
 }
 
 async function unbind(row: DeviceBinding) {
+  // 静态站没有服务端会话，也没有下发解绑的命令通道：
+  // 这个动作只会把设备从管理端列表里隐藏，客户端那边的绑定关系不会变。
   await ElMessageBox.confirm(
-    `解绑设备「${row.deviceShort}」？解绑后该设备需重新注册绑定账号。`,
+    `从管理端移除设备「${row.deviceId || '未上报'}」？注意：这只是在管理端本地隐藏，客户端不会收到通知，绑定关系也不会解除，该设备仍会用原账号继续上报。`,
     '确认',
     { type: 'warning' },
   )
   await api.unbindDevice(row.deviceId)
-  ElMessage.success('已解绑')
+  ElMessage.warning('已从管理端列表移除（仅本地隐藏，未下发客户端，客户端绑定不变）')
   load()
 }
 
@@ -92,7 +94,7 @@ onMounted(load)
         </el-table-column>
       </el-table>
 
-      <div style="font-size:11.5px;color:#98a2b3;margin-top:8px">数据来源：data 分支 data/users/*.json 的 deviceId / model / version / lastSeenAt（每 90 秒重拉一次）；没上报的字段显示「未上报」，不补造。这里的「解绑」只是管理端本地隐藏，静态站没有服务端会话，不会真的把客户端踢下线。</div>
+      <div style="font-size:11.5px;color:#98a2b3;margin-top:8px">数据来源：data 分支 data/users/*.json 的 deviceId / model / version / lastSeenAt（每 90 秒重拉一次）；没上报的字段显示「未上报」，不补造。在线判定口径：lastSeenAt 落在最近 5 分钟内。「设备ID」列取心跳上报的账号标识（心跳里没有单独的硬件设备号，绑定时间同样由客户端上报，未上报就显示「未上报」）。这里的「解绑」只是管理端本地隐藏，静态站没有服务端会话，不会真的把客户端踢下线，客户端绑定不变。</div>
 
       <div class="pager">
         <el-pagination

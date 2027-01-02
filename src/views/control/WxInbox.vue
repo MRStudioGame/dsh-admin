@@ -49,7 +49,9 @@ async function refresh() {
     const image = typeof r.imageUrl === 'string' && r.imageUrl
       ? r.imageUrl
       : (typeof r.imageBase64 === 'string' && r.imageBase64 ? r.imageBase64 : undefined)
-    const at = Number(r.at || r.createdAt || Date.now())
+    // 缺时间字段就是缺，不要用当前时间冒充（否则客户端只上报正文、没带时间的历史消息
+    // 会显示成「刚刚发的」）。0 表示未上报，气泡上如实标「未上报时间」。
+    const at = Number(r.at || r.createdAt || 0)
     if (!grouped.has(u)) grouped.set(u, [])
     const localIds = new Set(loadLocal(u).map((m) => m.id))
     if (localIds.has(String(r.id || `${u}_${at}_${text}`))) continue
@@ -155,7 +157,7 @@ onMounted(() => { refresh(); nextTick(scrollBottom) })
               <img v-if="m.image" :src="m.image" class="chat-img" />
               <span v-if="m.text && m.text !== '[图片]'">{{ m.text }}</span>
             </div>
-            <div class="bubble-time">{{ time(m.at).slice(5, 16) }}</div>
+            <div class="bubble-time">{{ m.at ? time(m.at).slice(5, 16) : '未上报时间' }}</div>
           </div>
           <div v-if="!activeConv.msgs.length" class="empty">还没有消息，发送第一条吧</div>
         </div>

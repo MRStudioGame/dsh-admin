@@ -50,10 +50,10 @@ async function pushCloud(): Promise<void> {
     return
   }
   syncing.value = true
-  ghMsg.value = '正在推送…'
+  ghMsg.value = '正在读取云端数据…'
   try {
-    const snap = await api.exportTasks() // 占位：真正快照在 mock 层内部同步
-    void snap
+    // 这里只做读取校验：看 data 分支里现在有没有数据。
+    // 本机改动由各写操作自己同步上去，这里不需要、也没有"推送快照"这个动作。
     const store = await pullAllFromCloud()
     ghMsg.value = store
       ? `云端已有数据（${Object.keys(store).length} 项），本机改动会自动覆盖同步`
