@@ -500,10 +500,13 @@ export const mockApi = {
     return true
   },
 
+  // 重置密码：静态站没有服务端会话，也没有下发客户端的密码命令通道，
+  // 所以这里根本改不了客户端上的密码。以前返回固定值 '1234' 并弹「新密码：1234」，
+  // 等于伪造一个「已重置」的结果；现在如实返回 applied:false，只写审计记录。
   async resetPassword(id: string) {
     await sleep(300)
-    audit('重置密码', id, '密码已重置为初始密码')
-    return { newPassword: '1234' }
+    audit('重置密码', id, '未执行：管理端无法修改客户端密码（无服务端、无密码下发命令），仅记录本条审计')
+    return { newPassword: '', applied: false }
   },
 
   async setUserPoints(id: string, points: number) {
@@ -528,17 +531,44 @@ export const mockApi = {
     // 都通过 ntfy 控制面下发 set_points，App 轮询后真实应用。
     await sendCommand({ op: 'set_points', target: u.username, points: next,
       reason: '管理员调整积分' })
-    audit('调整积分', u.username, `${before} → ${next}（已下发到 App${okCloud ? ' + 云端' : ''}）`)
-    return { points: next, cloudSynced: okCloud || true }
+    // 口径纠正：写 data 分支 = 命令/数据已入队，客户端拉取后才生效；管不到是否已拉取。
+    // cloudSynced 以前写成 `okCloud || true` 恒为 true，会让「仅本地」也显示成「已同步」。
+    audit('调整积分', u.username,
+      `${before} → ${next}（` +
+      (okCloud ? '已写入 data 分支 data/users，客户端拉取后生效' : '仅本机，未写入云端') +
+      '）')
+    return { points: next, cloudSynced: okCloud === true }
   },
 
+  // 批量冻结/解封：以前只改本机内存 + 审计里写「N 个账号」，客户端毫无变化却像执行成功。
+  // 现在和单个冻结一样逐个写 data/users/<uid>.json，审计里如实写明云端成功/失败个数。
   async batchFreeze(ids: string[], freeze: boolean) {
     await sleep(400)
-    users.forEach((u) => {
-      if (ids.includes(u.id)) u.status = freeze ? 'frozen' : 'active'
+    const targets = users.filter((u) => ids.includes(u.id))
+    targets.forEach((u) => {
+      u.status = freeze ? 'frozen' : 'active'
     })
     saveRows('users', users)
-    audit(freeze ? '批量冻结' : '批量解封', `${ids.length} 个账号`)
+    let okCloud = 0
+    for (const u of targets) {
+      const ok = await putUserFile(u.id, {
+        uid: u.id,
+        username: u.username,
+        points: u.points,
+        pointsAt: new Date().toISOString(),
+        frozen: freeze,
+        updatedAt: new Date().toISOString(),
+      })
+      if (ok) okCloud++
+    }
+    const act = freeze ? '批量冻结' : '批量解封'
+    const detail =
+      targets.length === 0
+        ? '没有匹配到账号，未做任何改动'
+        : okCloud === targets.length
+          ? `已写入 data/users/*.json（${okCloud} 个），客户端拉取后生效`
+          : `${targets.length} 个账号：云端写入成功 ${okCloud} 个、失败 ${targets.length - okCloud} 个（未配置 GitHub token 或权限不足）；失败部分仅本机生效，客户端拉取前不会有变化`
+    audit(act, `${targets.length} 个账号`, detail)
     return true
   },
 

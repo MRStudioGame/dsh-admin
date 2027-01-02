@@ -97,6 +97,16 @@ async function toggleFreeze(row: UserAccount) {
 async function resetPassword(row: UserAccount) {
   await ElMessageBox.confirm(`将「${row.username}」的密码重置为初始密码？`, '确认', { type: 'warning' })
   const r = await api.resetPassword(row.id)
+  // 如实反馈：静态站没有服务端，也没有下发客户端的密码命令，这个按钮改不了客户端密码。
+  if ((r as any).applied === false || !r.newPassword) {
+    ElMessageBox.alert(
+      '这个操作没有生效：管理端是静态站，没有服务端会话，也没有下发「重置密码」的命令通道，客户端上的密码不会被改动。\n' +
+        '本次只在「操作审计日志」里留下一条记录。真要重置，请在 App 内用「忘记密码」，或由客户端侧自行处理。',
+      '未执行（未改动客户端密码）',
+      { confirmButtonText: '知道了', type: 'warning' },
+    )
+    return
+  }
   ElMessageBox.alert(`新密码：${r.newPassword}`, '密码已重置', { confirmButtonText: '知道了' })
 }
 
@@ -117,10 +127,12 @@ async function adjustPoints(row: UserAccount) {
     ? Number(row.points ?? 0) + Number(raw)
     : Number(raw)
   const r = await api.setUserPoints(row.id, next)
-  const cloud = (r as any).cloudSynced
+  const cloud = (r as any).cloudSynced === true
   ElMessage.success(
     `已调整为 ${r.points} 积分` +
-    (cloud ? '（已同步到客户端）' : '（仅本地：请到「系统配置 → GitHub 数据面」填写 token 后才会同步到客户端）')
+    (cloud
+      ? '（已写入 data 分支 data/users，客户端拉取后生效）'
+      : '（仅本地：请到「系统配置 → GitHub 数据面」填写 token 后才会写入云端、被客户端拉到）')
   )
   load()
 }
@@ -132,7 +144,7 @@ async function batchFreeze() {
   }
   await ElMessageBox.confirm(`批量冻结 ${selection.value.length} 个账号？`, '确认', { type: 'warning' })
   await api.batchFreeze(selection.value.map((s) => s.id), true)
-  ElMessage.success('批量冻结完成')
+  ElMessage.success('已按勾选更新状态，云端写入成功/失败明细见「操作审计日志」')
   load()
 }
 

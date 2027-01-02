@@ -42,7 +42,8 @@ export interface Api {
   users(query: Record<string, unknown>): Promise<PageResult<UserAccount>>
   syncAccounts(): Promise<{ added: number; updated: number; total: number }>
   freezeUser(id: string, freeze: boolean): Promise<boolean>
-  resetPassword(id: string): Promise<{ newPassword: string }>
+  // applied=false 表示这次「重置密码」没有真正作用到客户端（静态站无服务端、无密码下发通道）
+  resetPassword(id: string): Promise<{ newPassword: string; applied?: boolean }>
   setUserPoints(id: string, points: number): Promise<{ points: number }>
   batchFreeze(ids: string[], freeze: boolean): Promise<boolean>
   devices(query: Record<string, unknown>): Promise<PageResult<DeviceBinding>>
